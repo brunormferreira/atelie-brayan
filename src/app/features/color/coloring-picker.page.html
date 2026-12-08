@@ -1,0 +1,92 @@
+<main class="page picker">
+  <div class="picker__blob picker__blob--sun" aria-hidden="true"></div>
+  <div class="picker__blob picker__blob--mint" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a
+      class="icon-btn icon-btn--sm"
+      routerLink="/"
+      aria-label="Voltar para o início"
+      (click)="playPage()"
+    >
+      <app-icon name="home" />
+    </a>
+
+    <div class="topbar__title">
+      <span class="topbar__emoji" aria-hidden="true">🖍️</span>
+      <div>
+        <h1>Livro de colorir</h1>
+        <p class="topbar__sub">Toque em uma figura</p>
+      </div>
+    </div>
+
+    <div class="topbar__actions">
+      <app-sound-toggle [compact]="true" />
+    </div>
+  </header>
+
+  <section class="picker__hero">
+    <p class="picker__eyebrow">Um desenho de cada vez</p>
+    <h2>Qual figura vai ganhar cor hoje?</h2>
+    <p class="picker__hint">Toque em uma figura para começar. O progresso fica guardado.</p>
+  </section>
+
+  <section class="picker__grid" aria-label="Figuras para colorir">
+    @for (item of store.catalog(); track item.page.id) {
+      <a
+        class="figure-card"
+        [routerLink]="['/color', item.page.id]"
+        [style.--accent]="item.page.accent"
+        (click)="playPage()"
+      >
+        <span class="figure-card__badge" aria-hidden="true">{{ item.page.emoji }}</span>
+
+        @if (item.complete) {
+          <span class="figure-card__done">
+            <app-icon name="check" />
+            Pronto!
+          </span>
+        } @else if (item.painted > 0) {
+          <span class="figure-card__progress">{{ item.painted }}/{{ item.page.regionCount }}</span>
+        }
+
+        <span class="figure-card__art">
+          <app-coloring-art
+            [page]="item.page"
+            [fills]="store.fillsFor(item.page.id)"
+            [interactive]="false"
+          />
+        </span>
+
+        <span class="figure-card__label">
+          <strong>{{ item.page.name }}</strong>
+          <small>{{ item.page.description }}</small>
+        </span>
+
+        <span class="figure-card__meter" aria-hidden="true">
+          <span [style.width.%]="(item.painted / item.page.regionCount) * 100"></span>
+        </span>
+      </a>
+    }
+  </section>
+
+  <section class="picker__cta">
+    <div class="picker__cta-copy">
+      <span class="picker__cta-emoji" aria-hidden="true">🎨</span>
+      <div>
+        <strong>Quer rabiscar do zero?</strong>
+        <p>O quadro livre está sempre esperando por você.</p>
+      </div>
+    </div>
+    <a class="btn btn--sun" routerLink="/draw" (click)="playPage()">
+      <app-icon name="brush" />
+      Abrir quadro
+    </a>
+  </section>
+
+  <footer class="picker__footer">
+    <span>Feito para dedinhos curiosos</span>
+    <span aria-hidden="true">•</span>
+    <span>{{ store.catalog().length }} figuras para colorir</span>
+  </footer>
+</main>

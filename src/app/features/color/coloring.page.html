@@ -1,0 +1,135 @@
+<main class="page page--app color-page">
+  <header class="topbar">
+    <a
+      class="icon-btn icon-btn--sm"
+      routerLink="/color"
+      aria-label="Voltar para as figuras"
+      (click)="playPage()"
+    >
+      <app-icon name="arrowLeft" />
+    </a>
+
+    @if (store.page(); as page) {
+      <div class="topbar__title">
+        <span class="topbar__emoji" aria-hidden="true">{{ page.emoji }}</span>
+        <div>
+          <h1>{{ page.name }}</h1>
+          <p class="topbar__sub">Toque nas partes para colorir</p>
+        </div>
+      </div>
+    }
+
+    <div class="topbar__actions">
+      <button
+        type="button"
+        class="icon-btn icon-btn--sm icon-btn--mint"
+        aria-label="Desfazer"
+        title="Desfazer"
+        [disabled]="!store.canUndo()"
+        (click)="undo()"
+      >
+        <app-icon name="undo" />
+      </button>
+
+      <button
+        type="button"
+        class="icon-btn icon-btn--sm icon-btn--grape"
+        aria-label="Colorir tudo com mágica"
+        title="Colorir tudo com mágica"
+        [disabled]="!store.page()"
+        (click)="magic()"
+      >
+        <app-icon name="wand" />
+      </button>
+
+      <button
+        type="button"
+        class="icon-btn icon-btn--sm icon-btn--coral"
+        aria-label="Recomeçar a figura"
+        title="Recomeçar a figura"
+        [disabled]="store.paintedCount() === 0"
+        (click)="requestClear()"
+      >
+        <app-icon name="trash" />
+      </button>
+
+      <button
+        type="button"
+        class="icon-btn icon-btn--sm icon-btn--sun"
+        aria-label="Salvar na galeria"
+        title="Salvar na galeria"
+        [disabled]="store.paintedCount() === 0 || saving()"
+        (click)="save()"
+      >
+        <app-icon name="save" />
+      </button>
+
+      <app-sound-toggle [compact]="true" />
+    </div>
+  </header>
+
+  @if (store.page(); as page) {
+    <div class="color-page__body">
+      <div class="color-caption">
+        <span class="color-caption__emoji" aria-hidden="true">{{ page.emoji }}</span>
+        <strong>{{ page.name }}</strong>
+
+        <span class="color-caption__progress" role="status">
+          <app-icon name="star" />
+          {{ store.paintedCount() }} de {{ page.regionCount }}
+        </span>
+
+        @if (store.isComplete()) {
+          <span class="color-caption__done">
+            <app-icon name="check" />
+            Pronto!
+          </span>
+        }
+      </div>
+
+      <div class="color-page__stage">
+        <div class="color-page__paper paper-card">
+          <app-coloring-art
+            [page]="page"
+            [fills]="store.currentFills()"
+            (regionTap)="onRegion($event)"
+          />
+        </div>
+      </div>
+
+      <div class="color-dock">
+        <app-color-palette
+          [colors]="colors"
+          [selected]="store.paletteColor()"
+          (pick)="chooseColor($event)"
+        />
+
+        <div class="color-dock__row">
+          <button
+            type="button"
+            class="eraser-chip"
+            [class.eraser-chip--active]="store.erasing()"
+            [attr.aria-pressed]="store.erasing()"
+            (click)="toggleEraser()"
+          >
+            <app-icon name="eraser" />
+            <span>Borracha</span>
+          </button>
+
+          <p class="color-dock__hint">
+            {{
+              store.erasing() ? 'Toque em uma parte para apagar' : 'Toque nas partes para colorir'
+            }}
+          </p>
+
+          <span
+            class="color-dock__current"
+            [style.--current]="store.paletteColor()"
+            aria-label="Cor atual"
+            role="img"
+          ></span>
+        </div>
+      </div>
+    </div>
+  }
+</main>
