@@ -1,0 +1,142 @@
+<main class="page gallery">
+  <header class="topbar">
+    <a
+      class="icon-btn icon-btn--sm"
+      routerLink="/"
+      aria-label="Voltar para o início"
+      (click)="playPage()"
+    >
+      <app-icon name="home" />
+    </a>
+
+    <div class="topbar__title">
+      <span class="topbar__emoji" aria-hidden="true">🖼️</span>
+      <div>
+        <h1>Meus desenhos</h1>
+        <p class="topbar__sub">Guardados neste aparelho</p>
+      </div>
+    </div>
+
+    <div class="topbar__actions">
+      <app-sound-toggle [compact]="true" />
+    </div>
+  </header>
+
+  @if (gallery.isEmpty()) {
+    <section class="gallery__empty">
+      <div class="empty-frame" aria-hidden="true">
+        <span class="empty-frame__star">✨</span>
+        <span class="empty-frame__emoji">🖼️</span>
+        <span class="empty-frame__dot empty-frame__dot--one"></span>
+        <span class="empty-frame__dot empty-frame__dot--two"></span>
+      </div>
+      <h2>A galeria está esperando!</h2>
+      <p>Crie sua primeira obra e ela vai aparecer aqui.</p>
+      <div class="gallery__empty-actions">
+        <a class="btn btn--sun" routerLink="/draw" (click)="playPage()">
+          <app-icon name="brush" />
+          Quadro livre
+        </a>
+        <a class="btn btn--mint" routerLink="/color" (click)="playPage()">
+          <app-icon name="palette" />
+          Colorir
+        </a>
+      </div>
+      <span class="gallery__empty-note">Nada sai do seu aparelho. Prometido! 🔒</span>
+    </section>
+  } @else {
+    <section class="gallery__hero">
+      <div>
+        <p class="gallery__eyebrow">Portfólio do artista</p>
+        <h2>
+          {{ gallery.count() }}
+          {{ gallery.count() === 1 ? 'obra guardada' : 'obras guardadas' }}
+        </h2>
+      </div>
+      <p class="gallery__hint">
+        Toque em um desenho para ver grande. Baixe ou apague quando quiser.
+      </p>
+    </section>
+
+    <section class="gallery__grid" aria-label="Desenhos salvos">
+      @for (artwork of gallery.items(); track artwork.id) {
+        <article class="art-card">
+          <button
+            type="button"
+            class="art-card__preview"
+            [attr.aria-label]="'Ver ' + artwork.title + ' em tamanho grande'"
+            (click)="open(artwork)"
+          >
+            <img [src]="artwork.image" [alt]="artwork.title" loading="lazy" />
+            <span class="art-card__kind">{{ kindLabel(artwork) }}</span>
+          </button>
+
+          <div class="art-card__meta">
+            <div class="art-card__copy">
+              <strong>{{ artwork.title }}</strong>
+              <span>{{ artwork.createdAt | date: 'dd/MM/yyyy' }}</span>
+            </div>
+
+            <div class="art-card__actions">
+              <button
+                type="button"
+                class="mini-btn"
+                aria-label="Baixar imagem"
+                title="Baixar imagem"
+                (click)="download(artwork, $event)"
+              >
+                <app-icon name="download" />
+              </button>
+              <button
+                type="button"
+                class="mini-btn mini-btn--danger"
+                aria-label="Apagar desenho"
+                title="Apagar desenho"
+                (click)="remove(artwork, $event)"
+              >
+                <app-icon name="trash" />
+              </button>
+            </div>
+          </div>
+        </article>
+      }
+    </section>
+  }
+
+  <footer class="gallery__footer">
+    <app-icon name="heart" />
+    <span>Feito com carinho para o Brayan</span>
+  </footer>
+
+  @if (selected(); as artwork) {
+    <div class="lightbox" (click)="closeLightbox()">
+      <div
+        class="lightbox__card"
+        #lightbox
+        tabindex="-1"
+        role="dialog"
+        aria-modal="true"
+        [attr.aria-label]="artwork.title"
+        (keydown)="onLightboxKeyDown($event)"
+        (click)="$event.stopPropagation()"
+      >
+        <button type="button" class="lightbox__close" aria-label="Fechar" (click)="closeLightbox()">
+          <app-icon name="close" />
+        </button>
+
+        <img class="lightbox__image" [src]="artwork.image" [alt]="artwork.title" />
+
+        <div class="lightbox__bar">
+          <div>
+            <strong>{{ artwork.title }}</strong>
+            <span>{{ artwork.createdAt | date: 'dd/MM/yyyy HH:mm' }}</span>
+          </div>
+          <button type="button" class="btn btn--sun" (click)="download(artwork, $event)">
+            <app-icon name="download" />
+            Baixar
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+</main>
