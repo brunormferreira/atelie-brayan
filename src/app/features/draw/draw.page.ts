@@ -1,0 +1,142 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  inject,
+  signal,
+  viewChild,
+} from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { AudioService } from '../../core/audio/audio.service';
+import { DialogService } from '../../core/dialog/dialog.service';
+import { FeedbackService } from '../../core/feedback/feedback.service';
+import { Icon } from '../../shared/icon/icon';
+import { SoundToggle } from '../../shared/sound-toggle/sound-toggle';
+import { GalleryStore } from '../gallery/state/gallery.store';
+import { PaintCanvas } from './components/paint-canvas';
+import { PaintDock } from './components/paint-dock';
+import { StudioStore } from './state/studio.store';
+
+/** Capture is synchronous, so keep the button locked briefly after saving. */
+const SAVE_COOLDOWN = 700;
+
+@Component({
+  selector: 'app-draw-page',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [RouterLink, Icon, SoundToggle, PaintCanvas, PaintDock],
+  providers: [StudioStore],
+  templateUrl: './draw.page.html',
+  styleUrl: './draw.page.scss',
+})
+export class DrawPage {
+  protected readonly store = inject(StudioStore);
+  private readonly audio = inject(AudioService);
+  private readonly dialog = inject(DialogService);
+  private readonly feedback = inject(FeedbackService);
+  private readonly gallery = inject(GalleryStore);
+
+  private readonly canvas = viewChild(PaintCanvas);
+
+  protected readonly saving = signal(false);
+
+  private saveTimer: ReturnType<typeof setTimeout> | null = null;
+
+  constructor() {
+    inject(DestroyRef).onDestroy(() => {
+      if (this.saveTimer) {
+        clearTimeout(this.saveTimer);
+      }
+    });
+  }
+
+  protected playPage(): void {
+    this.audio.play('page');
+  }
+
+  protected undo(): void {
+    if (this.store.undo()) {
+      this.audio.play('undo');
+    }
+  }
+
+  protected redo(): void {
+    if (this.store.redo()) {
+      this.audio.play('redo');
+    }
+  }
+
+  protected async requestClear(): Promise<void> {
+    if (!this.store.hasArtwork()) {
+      return;
+    }
+
+    const confirmed = await this.dialog.confirm({
+      title: 'Apagar o quadro?',
+      message: 'Tudo o que está desenhado vai sair da tela. Não tem problema: você pode desfazer!',
+      emoji: '🧽',
+      confirmLabel: 'Apagar',
+      cancelLabel: 'Continuar',
+      danger: true,
+    });
+
+    if (!confirmed) {
+      return;
+    }
+
+    if (this.store.clear()) {
+      this.audio.play('clear');
+      this.feedback.showToast('Quadro limpinho!', '🧽');
+    }
+  }
+
+  protected save(): void {
+    if (this.saving()) {
+      return;
+    }
+
+    if (!this.store.hasArtwork()) {
+      this.audio.play('error');
+      this.feedback.showToast('Pinte algo primeiro!', '🖍️');
+      return;
+    }
+
+    this.saving.set(true);
+    const image = this.canvas()?.capture();
+    if (!image) {
+      this.saving.set(false);
+      this.audio.play('error');
+      this.feedback.showToast('Ops! Tente de novo.', '😅');
+      return;
+    }
+
+    const result = this.gallery.save({
+      kind: 'drawing',
+      image,
+      title: 'Meu quadro',
+    });
+
+    if (result.saved) {
+      this.audio.play('save');
+      this.feedback.celebrate('Guardado na galeria!');
+      if (result.dropped > 0) {
+        this.feedback.showToast(
+          `Guardado! ${result.dropped} ${
+            result.dropped === 1 ? 'obra antiga saiu' : 'obras antigas saíram'
+          } para liberar espaço.`,
+          '📦',
+        );
+      }
+
+      // Hold the button briefly so a double tap can't save twice.
+      this.saveTimer = setTimeout(() => {
+        this.saveTimer = null;
+        this.saving.set(false);
+      }, SAVE_COOLDOWN);
+      return;
+    }
+
+    this.saving.set(false);
+    this.audio.play('error');
+    this.feedback.showToast('A galeria está cheia. Apague um desenho antigo.', '📦');
+  }
+}

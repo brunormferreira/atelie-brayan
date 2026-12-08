@@ -1,0 +1,76 @@
+<main class="page page--app studio">
+  <header class="topbar">
+    <a
+      class="icon-btn icon-btn--sm"
+      routerLink="/"
+      aria-label="Voltar para o início"
+      (click)="playPage()"
+    >
+      <app-icon name="home" />
+    </a>
+
+    <div class="topbar__title">
+      <span class="topbar__emoji" aria-hidden="true">🎨</span>
+      <div>
+        <h1>Meu quadro</h1>
+        <p class="topbar__sub">Salvo sozinho enquanto você pinta</p>
+      </div>
+    </div>
+
+    <div class="topbar__actions">
+      <button
+        type="button"
+        class="icon-btn icon-btn--sm icon-btn--mint"
+        aria-label="Desfazer"
+        title="Desfazer"
+        [disabled]="!store.canUndo()"
+        (click)="undo()"
+      >
+        <app-icon name="undo" />
+      </button>
+
+      <button
+        type="button"
+        class="icon-btn icon-btn--sm icon-btn--sky"
+        aria-label="Refazer"
+        title="Refazer"
+        [disabled]="!store.canRedo()"
+        (click)="redo()"
+      >
+        <app-icon name="redo" />
+      </button>
+
+      <button
+        type="button"
+        class="icon-btn icon-btn--sm icon-btn--coral"
+        aria-label="Apagar o quadro"
+        title="Apagar o quadro"
+        [disabled]="!store.hasArtwork()"
+        (click)="requestClear()"
+      >
+        <app-icon name="trash" />
+      </button>
+
+      <button
+        type="button"
+        class="icon-btn icon-btn--sm icon-btn--sun"
+        aria-label="Salvar na galeria"
+        title="Salvar na galeria"
+        [disabled]="saving()"
+        (click)="save()"
+      >
+        <app-icon name="save" />
+      </button>
+
+      <app-sound-toggle [compact]="true" />
+    </div>
+  </header>
+
+  <div class="studio__body">
+    <div class="studio__paper paper-card">
+      <app-paint-canvas />
+    </div>
+
+    <app-paint-dock />
+  </div>
+</main>
