@@ -1,0 +1,98 @@
+# 🗺️ Roadmap — Pinta, Brayan!
+
+Este documento organiza o que já está pronto e o que vem depois. A ordem prioriza **diversão para a criança**, **tranquilidade para os pais** e **qualidade de portfólio** (arquitetura, testes e acessibilidade).
+
+## ✅ Concluído — v1.0
+
+- [x] Quadro livre com pincel, arco-íris, carimbos, borracha e tamanhos de traço
+- [x] Desenho salvo automaticamente, com desfazer/refazer e limite de traços
+- [x] Livro de colorir com 8 figuras em SVG e progresso por figura
+- [x] Preenchimento por região, borracha, desfazer e "colorir com mágica"
+- [x] Sons sintetizados com Web Audio (sem arquivos) e botão de mudo persistente
+- [x] Galeria local com lightbox, download e exclusão com confirmação
+- [x] Painel "Para os pais" com explicações e limpeza de dados
+- [x] Layout responsivo, safe areas, alvos de toque grandes e modo paisagem
+- [x] Testes de stores e catálogo com Vitest, rodando no CI antes do deploy
+- [x] Deploy automatizado no GitHub Pages com hash routing
+- [x] Ícones PWA em PNG e manifest completo
+- [x] Regiões do colorir e lightbox/diálogo navegáveis por teclado, com foco visível
+- [x] Transições de rota suaves, sem piscar a barra de rolagem
+- [x] Confete respeita `prefers-reduced-motion` e o toast tem entrada/saída suave
+
+## 🎯 Próximos passos
+
+### 1. PWA offline de verdade
+
+- [ ] Adicionar `@angular/service-worker` e cache do app shell
+- [ ] Estratégia de cache para as fontes do Google (ou self-host das fontes)
+- [ ] Prompt amigável de "instalar na tela inicial"
+- [ ] Tela offline com o mascote
+
+**Por quê:** o app já é local por natureza; offline fecha o ciclo e permite usar no carro/avião sem sustos.
+
+### 2. Mais conteúdo para colorir
+
+- [ ] Pacotes temáticos: dinossauros, unicórnios, castelo, fundo do mar, fazenda
+- [ ] Figuras sazonais (Natal, Páscoa, festa junina)
+- [ ] Indicação visual de "novidade" no seletor
+- [ ] Miniaturas coloridas mostrando o progresso real da criança
+
+**Por quê:** conteúdo é o que traz a criança de volta. A estrutura `data-region` já permite adicionar páginas sem tocar na store.
+
+### 3. Camada de adesivos
+
+- [ ] Arrastar e soltar adesivos sobre a figura colorida
+- [ ] Adesivos autorais em SVG (olhos, chapéus, estrelas, balões)
+- [ ] Desfazer/refazer compartilhado com os preenchimentos
+- [ ] Exportação incluindo os adesivos
+
+**Por quê:** dá agência criativa sem exigir coordenação motora fina de desenhar.
+
+### 4. Qualidade e acessibilidade
+
+- [ ] Testes E2E com Playwright: desenhar, colorir, salvar, recarregar e apagar
+- [x] Navegação por teclado e foco visível nas regiões, diálogos e lightbox
+- [x] Rótulos e instruções para leitores de tela nas regiões do colorir
+- [x] Revisar `prefers-reduced-motion` em confetes e animações
+- [ ] Testes em iOS Safari e Android Chrome reais
+
+### 5. Proteções extras para os pais
+
+- [ ] "Modo pais" com toque longo para evitar exclusões acidentais
+- [ ] Exportar/importar todas as obras em um arquivo JSON
+- [ ] Indicador de espaço usado no armazenamento
+- [ ] Migração versionada dos dados locais
+
+## 🌱 Médio prazo
+
+- [ ] **Histórias para colorir:** sequência de 3–4 figuras com uma pequena narração e final surpresa
+- [ ] **Voz em português:** nomes das cores e formas via `SpeechSynthesis`, sem arquivos externos
+- [ ] **Desenho multitoque:** duas crianças pintando ao mesmo tempo no mesmo tablet
+- [ ] **Imprimir a obra:** layout A4 com moldura e assinatura do artista
+- [ ] **Fundos e texturas:** papel pontilhado, céu, grama, espaço
+- [ ] **Temas sazonais** que trocam cores e enfeites da home
+- [ ] **Coleção de conquistas** discreta (ex.: "coloriu 5 figuras"), sem pressão ou notificações
+
+## 🔭 Longo prazo / experimentos
+
+- [ ] Sincronização opcional entre aparelhos via arquivo (sem servidor)
+- [ ] Modo "dois jogadores" local com tabuleiro compartilhado
+- [ ] Internacionalização PT/EN/ES
+- [ ] Figuras criadas pela comunidade com um formato aberto de SVG
+- [ ] Analytics local, opt-in e anônimo para os pais entenderem o uso
+
+## 🧹 Dívidas técnicas conhecidas
+
+- A galeria usa JPEG em `localStorage` e tem limite de 12 obras. Para crescer, migrar para **IndexedDB** com compressão e miniaturas.
+- Os ícones PNG do manifest são gerados manualmente a partir de `favicon.svg`; vale um script `npm run icons`.
+- Cobertura de testes concentrada nas stores; faltam testes de componentes e de interação por ponteiro.
+- O orçamento de estilos por componente precisou subir para acomodar as telas ricas; revisar se algum SCSS pode virar utilitário global.
+- O `ColoringArt` aplica `fill` de forma imperativa por design; se a complexidade crescer, avaliar um renderer baseado em template com `@for`.
+
+## 📌 Critérios de "pronto" para cada entrega
+
+1. Funciona no celular em retrato e paisagem, com toque e mouse.
+2. Não quebra com som desligado, storage cheio ou modo privado.
+3. Tem teste automatizado para a regra de estado envolvida.
+4. Passa em `npm run build` e `npm run test:ci`.
+5. O README e este roadmap continuam contando a verdade.

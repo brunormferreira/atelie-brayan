@@ -1,0 +1,135 @@
+# 🎨 Pinta, Brayan!
+
+> Um ateliê digital para pequenos artistas: quadro livre, livro de colorir, sons fofos e uma galeria para guardar as obras.
+
+Feito com **Angular 22**, **signals** e muito carinho para o Brayan, de 3 anos. A interface foi desenhada para dedinhos curiosos: botões grandes, pouca leitura, cores alegres e nenhuma forma de errar.
+
+![Pinta, Brayan! — tela inicial](docs/screenshots/home.jpg)
+
+## ✨ O que tem dentro
+
+| Quadro livre                               | Livro de colorir                                   | Uma figura pronta                                |
+| ------------------------------------------ | -------------------------------------------------- | ------------------------------------------------ |
+| ![Quadro livre](docs/screenshots/draw.jpg) | ![Escolha de figuras](docs/screenshots/picker.jpg) | ![Peixinho colorido](docs/screenshots/color.jpg) |
+
+- **Quadro livre** — pincel, arco-íris, 10 carimbos (⭐ ❤️ 🦋 🌸 🐟 🚀 🍓 🌈 🐱 ⚽), borracha e três tamanhos de traço. O desenho é salvo sozinho enquanto você pinta, com desfazer/refazer e até 240 traços por obra.
+- **Livro de colorir** — 8 figuras desenhadas à mão em SVG (peixinho, foguete, flor, borboleta, carro, gatinho, casinha e sorvete). Cada parte é tocável, tem progresso próprio e a cor fica guardada por figura. Inclui borracha, desfazer e o botão mágico que pinta tudo de uma vez.
+- **Galeria** — salva até 12 obras em JPEG, abre em tela cheia, permite baixar e apagar com confirmação. Nada sai do aparelho.
+- **Sons sintetizados** — todos os efeitos são gerados na hora com a Web Audio API, sem arquivos de áudio. As cores do livro tocam notas de uma escala pentatônica.
+- **Modo pais** — explicação do app, controle de som e um botão para apagar todos os dados locais.
+- **Responsivo de verdade** — pensado para celular, tablet e desktop, com áreas seguras do iOS, alvos de toque grandes e um layout próprio para o celular deitado.
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/home-mobile.jpg" alt="Tela inicial no celular" width="260" /></td>
+    <td align="center"><img src="docs/screenshots/parents.jpg" alt="Painel para os pais" width="520" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>No celular</sub></td>
+    <td align="center"><sub>Painel para os pais</sub></td>
+  </tr>
+</table>
+
+## 🧠 Arquitetura
+
+O app usa **standalone components**, **zoneless change detection** e **signals** de ponta a ponta. O estado fica em stores de feature, separado da apresentação: as stores não conhecem áudio, confete nem navegação.
+
+```text
+src/app/
+├── core/                  # serviços e modelos sem dependência de feature
+│   ├── audio/             # Web Audio: tons, ruídos e escala pentatônica
+│   ├── dialog/            # confirmação reutilizável
+│   ├── feedback/          # confete + toasts
+│   ├── models/            # cores, traço, obra, geometria
+│   ├── parents-panel/     # painel "Para os pais"
+│   ├── state/             # preferências globais (som)
+│   ├── storage/           # wrapper seguro de localStorage
+│   └── utils/             # canvas, SVG, foco, download, id
+├── features/
+│   ├── home/              # vitrine com as três aventuras
+│   ├── draw/              # StudioStore + PaintCanvas + PaintDock
+│   ├── color/             # ColoringStore, páginas SVG e renderer
+│   └── gallery/           # GalleryStore + lightbox
+└── shared/                # ícones, paleta e botão de som
+```
+
+### Decisões que valem destaque
+
+- **Traços normalizados (0–1).** O desenho não quebra quando a tela muda de tamanho: o canvas só multiplica as coordenadas pelas dimensões atuais.
+- **Estado por feature.** `StudioStore` é provida pela página de desenho, `ColoringStore` pela rota `/color` (compartilhada entre o seletor e a figura aberta) e `GalleryStore`/`SettingsStore` são globais.
+- **SVG autoral + preenchimento imperativo.** Cada figura é um SVG empacotado com o app, com formas marcadas por `data-region`. A store guarda apenas `{ região: cor }`; o renderer aplica os `fill` no DOM.
+- **Persistência tolerante a falhas.** Todo acesso ao `localStorage` passa por um serviço que ignora modo privado, cota cheia ou storage desabilitado. A galeria tenta salvar em JPEG e avisa quando o espaço acabou.
+- **Hash routing.** `/#/color/peixe` funciona em qualquer hospedagem estática, inclusive no GitHub Pages, sem regras de rewrite.
+- **Som sob gesto do usuário.** O `AudioContext` só nasce depois do primeiro toque, respeitando as políticas de autoplay dos navegadores.
+
+## 🚀 Rodando localmente
+
+Requisitos: **Node.js 22+** e npm.
+
+```bash
+git clone https://github.com/brunormferreira/atelie-brayan.git
+cd atelie-brayan
+npm install
+npm start
+```
+
+Abra <http://localhost:4200>. O servidor recarrega automaticamente ao editar os arquivos.
+
+> Este projeto foi criado com npm 12, que bloqueia scripts de instalação por padrão. Se o `npm install` reclamar de `EALLOWSCRIPTS`, rode `npm install-scripts approve esbuild @parcel/watcher lmdb msgpackr-extract` e depois `npm rebuild esbuild`. O `package.json` já traz a lista `allowScripts` usada pelo projeto.
+
+### Testes
+
+```bash
+npm test          # modo watch (Vitest)
+npm run test:ci   # uma execução, útil em CI
+```
+
+Os testes cobrem as stores de desenho, colorir e galeria, o catálogo de figuras e o shell do app.
+
+### Build de produção
+
+```bash
+npm run build
+```
+
+O resultado fica em `dist/paint-brayan/browser`.
+
+Para gerar a versão pronta para GitHub Pages (caminhos relativos):
+
+```bash
+npm run build:pages
+```
+
+## 🌐 Deploy no GitHub Pages
+
+O repositório já inclui o workflow [`deploy-pages.yml`](.github/workflows/deploy-pages.yml).
+
+1. Crie o repositório no GitHub e envie o projeto para a branch `main`.
+2. Em **Settings → Pages**, escolha **Source: GitHub Actions**.
+3. Cada push na `main` roda os testes, compila e publica o app automaticamente em `https://brunormferreira.github.io/atelie-brayan/`.
+
+O build usa `--base-href ./` e roteamento por hash, então funciona tanto na raiz de um domínio quanto em um subdiretório, sem configuração extra.
+
+## 🛠️ Personalizando
+
+- **Cores da paleta:** `src/app/core/models/paint-color.ts`
+- **Figuras para colorir:** `src/app/features/color/data/coloring-pages.ts` — adicione um SVG com formas `data-region` e a lista de `regionIds`.
+- **Carimbos e tamanhos:** `src/app/features/draw/models/drawing.ts`
+- **Sons:** `src/app/core/audio/audio.service.ts`
+- **Nome, versão e links do painel dos pais:** `src/app/core/app-info.ts` (`repositoryUrl` já aponta para este repositório; preencha `portfolioUrl` se quiser)
+- **Cores, fontes e componentes globais:** `src/styles.scss`
+
+## 🔒 Privacidade
+
+- Sem login, anúncios, analytics ou backend.
+- Desenhos, progresso e preferências ficam no `localStorage` do navegador, com o prefixo `pinta-brayan:v1:`.
+- Limpar os dados do site (ou usar o botão no painel dos pais) apaga tudo.
+- O único recurso externo são as fontes do Google Fonts.
+
+## 🗺️ Roadmap
+
+O plano de evolução (novas figuras, adesivos, PWA offline, histórias e mais) está em [`docs/ROADMAP.md`](docs/ROADMAP.md).
+
+## 💛 Créditos
+
+Feito com carinho para o **Brayan**. Ilustrações em SVG desenhadas à mão para este projeto, tipografia [Baloo 2](https://fonts.google.com/specimen/Baloo+2) + [Nunito](https://fonts.google.com/specimen/Nunito) e todo o som sintetizado no navegador.
