@@ -88,13 +88,30 @@
       </div>
 
       <div class="color-page__stage">
-        <div class="color-page__paper paper-card">
+        <div class="color-page__paper paper-card" [class.color-page__paper--cheer]="celebrating()">
           <app-coloring-art
             [page]="page"
             [fills]="store.currentFills()"
             (regionTap)="onRegion($event)"
           />
         </div>
+
+        @if (celebrating()) {
+          <div class="color-cheer" aria-hidden="true">
+            <span class="color-cheer__ring"></span>
+            <span class="color-cheer__spark color-cheer__spark--1">✨</span>
+            <span class="color-cheer__spark color-cheer__spark--2">🌟</span>
+            <span class="color-cheer__spark color-cheer__spark--3">⭐</span>
+            <span class="color-cheer__spark color-cheer__spark--4">🎉</span>
+            <span class="color-cheer__spark color-cheer__spark--5">💫</span>
+            <span class="color-cheer__spark color-cheer__spark--6">✨</span>
+            <div class="color-cheer__badge">
+              <span class="color-cheer__trophy">🏆</span>
+              <strong>Parabéns!</strong>
+              <span>Você completou!</span>
+            </div>
+          </div>
+        }
       </div>
 
       <div class="color-dock">

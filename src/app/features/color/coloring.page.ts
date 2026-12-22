@@ -18,12 +18,14 @@ import { PAINT_COLORS } from '../../core/models/paint-color';
 import { Icon } from '../../shared/icon/icon';
 import { SoundToggle } from '../../shared/sound-toggle/sound-toggle';
 import { GalleryStore } from '../gallery/state/gallery.store';
-import { ColoringArt } from './components/coloring-art';
+import { ColoringArt, RegionTap } from './components/coloring-art';
 import { ColorPalette } from '../../shared/color-palette/color-palette';
 import { ColoringStore } from './state/coloring.store';
 
 /** Avoids saving the same figure twice on a quick double tap. */
 const SAVE_COOLDOWN = 700;
+/** Matches the badge / ring / confetti timing in the page styles. */
+const CHEER_MS = 2800;
 
 @Component({
   selector: 'app-coloring-page',
@@ -47,14 +49,19 @@ export class ColoringPage {
 
   private readonly art = viewChild(ColoringArt);
   protected readonly saving = signal(false);
+  protected readonly celebrating = signal(false);
 
   private celebrated = false;
   private saveTimer: ReturnType<typeof setTimeout> | null = null;
+  private cheerTimer: ReturnType<typeof setTimeout> | null = null;
 
   constructor() {
     inject(DestroyRef).onDestroy(() => {
       if (this.saveTimer) {
         clearTimeout(this.saveTimer);
+      }
+      if (this.cheerTimer) {
+        clearTimeout(this.cheerTimer);
       }
     });
 
@@ -69,6 +76,7 @@ export class ColoringPage {
       }
 
       this.celebrated = untracked(() => this.store.isComplete());
+      untracked(() => this.stopCheer());
       this.title.setTitle(`${page.name} · Pinta, Brayan!`);
     });
   }
@@ -77,21 +85,23 @@ export class ColoringPage {
     this.audio.play('page');
   }
 
-  protected onRegion(regionId: string): void {
+  protected onRegion(tap: RegionTap): void {
     const step = this.store.paintedCount();
     const erasing = this.store.erasing();
 
-    if (!this.store.tapRegion(regionId)) {
+    if (!this.store.tapRegion(tap.regionId)) {
       return;
     }
 
     if (erasing) {
       this.audio.play('undo');
       this.celebrated = false;
+      this.stopCheer();
       return;
     }
 
     this.audio.play('fill', { step });
+    this.feedback.sparkle(tap.x, tap.y, this.store.paletteColor());
     this.maybeCelebrate();
   }
 
@@ -111,6 +121,9 @@ export class ColoringPage {
     }
     this.audio.play('undo');
     this.celebrated = this.store.isComplete();
+    if (!this.celebrated) {
+      this.stopCheer();
+    }
   }
 
   protected magic(): void {
@@ -119,7 +132,9 @@ export class ColoringPage {
     }
 
     this.audio.play('magic');
+    this.audio.play('celebrate', { delay: 0.42 });
     this.celebrated = true;
+    this.startCheer();
     this.feedback.celebrate('Mágica! Ficou tudo colorido!', ['🌈', '✨', '⭐', '🎨', '💜']);
   }
 
@@ -144,6 +159,7 @@ export class ColoringPage {
     if (this.store.clearPage()) {
       this.audio.play('clear');
       this.celebrated = false;
+      this.stopCheer();
       this.feedback.showToast('Pronto para recomeçar!', '🖍️');
     }
   }
@@ -200,7 +216,27 @@ export class ColoringPage {
     }
 
     this.celebrated = true;
-    this.audio.play('celebrate');
+    this.audio.play('celebrate', { delay: 0.12 });
+    this.startCheer();
     this.feedback.celebrate('Ficou lindo! Você completou!');
+  }
+
+  private startCheer(): void {
+    if (this.cheerTimer) {
+      clearTimeout(this.cheerTimer);
+    }
+    this.celebrating.set(true);
+    this.cheerTimer = setTimeout(() => {
+      this.cheerTimer = null;
+      this.celebrating.set(false);
+    }, CHEER_MS);
+  }
+
+  private stopCheer(): void {
+    if (this.cheerTimer) {
+      clearTimeout(this.cheerTimer);
+      this.cheerTimer = null;
+    }
+    this.celebrating.set(false);
   }
 }

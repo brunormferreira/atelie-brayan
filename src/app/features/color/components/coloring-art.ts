@@ -15,6 +15,15 @@ import { ColoringPage } from '../data/coloring-pages';
 
 const COLOR_NAMES = new Map(PAINT_COLORS.map((color) => [color.value.toLowerCase(), color.name]));
 
+const REGION_POP_MS = 420;
+
+export interface RegionTap {
+  readonly regionId: string;
+  /** Viewport coordinates of the tap, used for the sparkle burst. */
+  readonly x: number;
+  readonly y: number;
+}
+
 /** Turns `barbatana-cima` into a label a screen reader can read out loud. */
 function describeRegion(regionId: string, fill: string | undefined): string {
   const name = regionId.replace(/[-_]+/g, ' ').replace(/^\p{L}/u, (letter) => letter.toUpperCase());
@@ -63,7 +72,7 @@ export class ColoringArt {
   readonly page = input.required<ColoringPage>();
   readonly fills = input<Readonly<Record<string, string>>>({});
   readonly interactive = input(true);
-  readonly regionTap = output<string>();
+  readonly regionTap = output<RegionTap>();
 
   private readonly host = viewChild<ElementRef<HTMLDivElement>>('host');
   private readonly tapTimers = new Map<SVGElement, ReturnType<typeof setTimeout>>();
@@ -139,7 +148,7 @@ export class ColoringArt {
       return;
     }
 
-    this.activate(target);
+    this.activate(target, event.clientX, event.clientY);
   }
 
   protected onKeyDown(event: KeyboardEvent): void {
@@ -156,11 +165,15 @@ export class ColoringArt {
     this.activate(target);
   }
 
-  private activate(target: SVGElement): void {
+  private activate(target: SVGElement, pointerX?: number, pointerY?: number): void {
     const regionId = target.getAttribute('data-region');
     if (!regionId) {
       return;
     }
+
+    const bounds = target.getBoundingClientRect();
+    const x = pointerX ?? bounds.left + bounds.width / 2;
+    const y = pointerY ?? bounds.top + bounds.height / 2;
 
     const running = this.tapTimers.get(target);
     if (running) {
@@ -171,7 +184,7 @@ export class ColoringArt {
       setTimeout(() => {
         target.classList.remove('is-tapped');
         this.tapTimers.delete(target);
-      }, 280),
+      }, REGION_POP_MS),
     );
 
     // Restart the pop animation on a quick second tap of the same region.
@@ -179,6 +192,6 @@ export class ColoringArt {
     void target.getBoundingClientRect();
     target.classList.add('is-tapped');
 
-    this.regionTap.emit(regionId);
+    this.regionTap.emit({ regionId, x, y });
   }
 }

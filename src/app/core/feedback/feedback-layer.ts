@@ -19,12 +19,27 @@ import { FeedbackService } from './feedback.service';
         @for (particle of burst.particles; track particle.id) {
           <span
             class="confetti"
+            [class.confetti--piece]="particle.shape !== 'emoji'"
+            [class.confetti--ribbon]="particle.shape === 'ribbon'"
+            [class.confetti--dot]="particle.shape === 'dot'"
+            [style.left]="particle.originX"
+            [style.top]="particle.originY"
             [style.--dx]="particle.dx + 'px'"
             [style.--dy]="particle.dy + 'px'"
+            [style.--drop]="particle.drop + 'px'"
             [style.--rot]="particle.rotate + 'deg'"
+            [style.--piece]="particle.color"
             [style.animation-delay]="particle.delay + 'ms'"
             [style.animation-duration]="particle.duration + 'ms'"
-            [style.font-size.px]="particle.size * 18"
+            [style.width.px]="particle.shape === 'emoji' ? null : particle.size"
+            [style.height.px]="
+              particle.shape === 'emoji'
+                ? null
+                : particle.shape === 'ribbon'
+                  ? particle.size * 2.3
+                  : particle.size
+            "
+            [style.font-size.px]="particle.shape === 'emoji' ? particle.size * 18 : null"
           >
             {{ particle.char }}
           </span>
@@ -79,14 +94,27 @@ import { FeedbackService } from './feedback.service';
 
     .confetti {
       position: absolute;
-      top: 58%;
-      left: 50%;
       line-height: 1;
       opacity: 0;
       animation-name: confetti-fly;
-      animation-timing-function: cubic-bezier(0.18, 0.72, 0.32, 1);
+      animation-timing-function: linear;
       animation-fill-mode: forwards;
       will-change: transform, opacity;
+    }
+
+    .confetti--piece {
+      display: block;
+      background: var(--piece);
+      border-radius: 3px;
+      box-shadow: inset 0 -2px 0 rgba(51, 48, 77, 0.14);
+    }
+
+    .confetti--ribbon {
+      border-radius: 999px;
+    }
+
+    .confetti--dot {
+      border-radius: 50%;
     }
 
     @keyframes toast-in {
@@ -114,14 +142,22 @@ import { FeedbackService } from './feedback.service';
     @keyframes confetti-fly {
       0% {
         opacity: 0;
-        transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+        transform: translate(-50%, -50%) scale(0.35) rotate(0deg);
+        animation-timing-function: cubic-bezier(0.16, 0.72, 0.3, 1);
       }
-      12% {
+      9% {
         opacity: 1;
+        animation-timing-function: cubic-bezier(0.16, 0.72, 0.3, 1);
+      }
+      46% {
+        opacity: 1;
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.05)
+          rotate(calc(var(--rot) * 0.55));
+        animation-timing-function: cubic-bezier(0.45, 0.05, 0.75, 0.5);
       }
       100% {
         opacity: 0;
-        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.1)
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--drop))) scale(0.85)
           rotate(var(--rot));
       }
     }
