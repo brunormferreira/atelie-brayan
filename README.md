@@ -8,12 +8,12 @@ Feito com **Angular 22**, **signals** e muito carinho para o Brayan, de 3 anos. 
 
 ## ✨ O que tem dentro
 
-| Quadro livre                               | Livro de colorir                                   | Uma figura pronta                                |
-| ------------------------------------------ | -------------------------------------------------- | ------------------------------------------------ |
-| ![Quadro livre](docs/screenshots/draw.jpg) | ![Escolha de figuras](docs/screenshots/picker.jpg) | ![Peixinho colorido](docs/screenshots/color.jpg) |
+| Quadro livre                               | Grupos e figuras                                 | Uma figura pronta                              |
+| ------------------------------------------ | ------------------------------------------------ | ---------------------------------------------- |
+| ![Quadro livre](docs/screenshots/draw.jpg) | ![Grupos e figuras](docs/screenshots/picker.jpg) | ![Trator colorido](docs/screenshots/color.jpg) |
 
-- **Quadro livre** — pincel, arco-íris, 10 carimbos (⭐ ❤️ 🦋 🌸 🐟 🚀 🍓 🌈 🐱 ⚽), borracha e três tamanhos de traço. O desenho é salvo sozinho enquanto você pinta, com desfazer/refazer e até 240 traços por obra.
-- **Livro de colorir** — 8 figuras desenhadas à mão em SVG (peixinho, foguete, flor, borboleta, carro, gatinho, casinha e sorvete). Cada parte é tocável, tem progresso próprio e a cor fica guardada por figura. Inclui borracha, desfazer e o botão mágico que pinta tudo de uma vez.
+- **Quadro livre** — pincel, arco-íris, 10 carimbos (⭐ ❤️ 🦋 🌸 🐟 🚀 🍓 🌈 🐱 ⚽), borracha e três tamanhos de traço. O desenho é salvo sozinho enquanto você pinta, com desfazer/refazer e até 240 traços por obra. Ao lado da borracha, o botão **Limpar** solta uma linha arco-íris que varre o quadro da esquerda para a direita sem confirmação — e a limpeza continua desfazível. O ícone de lixeira no topo faz a mesma varredura, mas pergunta antes.
+- **Livro de colorir** — 16 figuras desenhadas à mão em SVG, organizadas em dois grupos de 8: **Clássicos** (peixinho, foguete, flor, borboleta, gatinho, casinha, sorvete e joaninha) e **Veículos** (carro, trator, caminhão, escavadeira, ônibus, trem, avião e barco). O seletor abre no primeiro grupo com figuras para terminar e mostra o progresso de cada grupo. Cada parte é tocável, tem progresso próprio e a cor fica guardada por figura. Inclui borracha, desfazer e o botão mágico que pinta tudo de uma vez.
 - **Galeria** — salva até 12 obras em JPEG, abre em tela cheia, permite baixar e apagar com confirmação. Nada sai do aparelho.
 - **Sons sintetizados** — todos os efeitos são gerados na hora com a Web Audio API, sem arquivos de áudio. As cores do livro tocam notas de uma escala pentatônica.
 - **Modo pais** — explicação do app, controle de som e um botão para apagar todos os dados locais.
@@ -57,7 +57,9 @@ src/app/
 
 - **Traços normalizados (0–1).** O desenho não quebra quando a tela muda de tamanho: o canvas só multiplica as coordenadas pelas dimensões atuais.
 - **Estado por feature.** `StudioStore` é provida pela página de desenho, `ColoringStore` pela rota `/color` (compartilhada entre o seletor e a figura aberta) e `GalleryStore`/`SettingsStore` são globais.
-- **SVG autoral + preenchimento imperativo.** Cada figura é um SVG empacotado com o app, com formas marcadas por `data-region`. A store guarda apenas `{ região: cor }`; o renderer aplica os `fill` no DOM.
+- **SVG autoral + preenchimento imperativo.** Cada figura é um SVG empacotado com o app, com formas marcadas por `data-region` e um grupo temático no catálogo. A store guarda apenas `{ região: cor }`; o renderer aplica os `fill` no DOM.
+- **Ateliê organizado por grupos.** O catálogo continua numa lista única e a store deriva os grupos com progresso (`catalogGroups`). Adicionar um grupo ou figura nova é só editar os dados, sem mexer nas rotas nem nos preenchimentos já salvos.
+- **Limpeza animada sem perder o estado.** O botão **Limpar** do dock (e a lixeira do topo, com confirmação) aciona a mesma varredura. O canvas registra a limpeza na história antes de animar sobre uma cópia dos traços: desfazer continua funcionando, o rascunho salvo não corre atrás da animação e tocar, salvar ou desfazer ficam bloqueados enquanto ela roda. Com `prefers-reduced-motion`, a limpeza é instantânea.
 - **Persistência tolerante a falhas.** Todo acesso ao `localStorage` passa por um serviço que ignora modo privado, cota cheia ou storage desabilitado. A galeria tenta salvar em JPEG e avisa quando o espaço acabou.
 - **Hash routing.** `/#/color/peixe` funciona em qualquer hospedagem estática, inclusive no GitHub Pages, sem regras de rewrite.
 - **Som sob gesto do usuário.** O `AudioContext` só nasce depois do primeiro toque, respeitando as políticas de autoplay dos navegadores.
@@ -100,20 +102,10 @@ Para gerar a versão pronta para GitHub Pages (caminhos relativos):
 npm run build:pages
 ```
 
-## 🌐 Deploy no GitHub Pages
-
-O repositório já inclui o workflow [`deploy-pages.yml`](.github/workflows/deploy-pages.yml).
-
-1. Crie o repositório no GitHub e envie o projeto para a branch `main`.
-2. Em **Settings → Pages**, escolha **Source: GitHub Actions**.
-3. Cada push na `main` roda os testes, compila e publica o app automaticamente em `https://brunormferreira.github.io/atelie-brayan/`.
-
-O build usa `--base-href ./` e roteamento por hash, então funciona tanto na raiz de um domínio quanto em um subdiretório, sem configuração extra.
-
 ## 🛠️ Personalizando
 
 - **Cores da paleta:** `src/app/core/models/paint-color.ts`
-- **Figuras para colorir:** `src/app/features/color/data/coloring-pages.ts` — adicione um SVG com formas `data-region` e a lista de `regionIds`.
+- **Figuras e grupos para colorir:** `src/app/features/color/data/coloring-pages.ts` — cadastre o grupo em `COLORING_CATEGORIES` e adicione um SVG com formas `data-region`, `category` e `regionIds`.
 - **Carimbos e tamanhos:** `src/app/features/draw/models/drawing.ts`
 - **Sons:** `src/app/core/audio/audio.service.ts`
 - **Nome, versão e links do painel dos pais:** `src/app/core/app-info.ts` (`repositoryUrl` já aponta para este repositório; preencha `portfolioUrl` se quiser)

@@ -19,6 +19,16 @@ Este documento organiza o que já está pronto e o que vem depois. A ordem prior
 - [x] Transições de rota suaves, sem piscar a barra de rolagem
 - [x] Confete respeita `prefers-reduced-motion` e o toast tem entrada/saída suave
 
+## ✅ Concluído — v1.1
+
+- [x] Livro de colorir organizado em grupos (Clássicos e Veículos), com progresso por grupo e abertura automática no primeiro grupo incompleto
+- [x] Seis novas figuras de veículos (trator, caminhão, escavadeira, ônibus, trem e avião), com o carro passando a fazer parte de Veículos
+- [x] Grupos equilibrados com 8 figuras cada: chegaram a joaninha (Clássicos) e o barco (Veículos)
+- [x] Limpeza do quadro com varredura arco-íris da esquerda para a direita, mantendo desfazer e salvamento automático
+- [x] Botão "Limpar" ao lado da borracha no dock para disparar a varredura direto, sem diálogo; a lixeira do topo mantém a confirmação
+- [x] Varredura adaptada para `prefers-reduced-motion` (limpeza instantânea) e bloqueio de toque/salvar durante a animação
+- [x] Testes do catálogo e dos grupos atualizados (16 figuras, 20 testes)
+
 ## 🎯 Próximos passos
 
 ### 1. PWA offline de verdade
@@ -32,10 +42,11 @@ Este documento organiza o que já está pronto e o que vem depois. A ordem prior
 
 ### 2. Mais conteúdo para colorir
 
-- [ ] Pacotes temáticos: dinossauros, unicórnios, castelo, fundo do mar, fazenda
+- [ ] Novos grupos temáticos: dinossauros, unicórnios, castelo, fundo do mar, fazenda
+- [ ] Mais veículos (moto, bicicleta, helicóptero) no grupo que já existe
 - [ ] Figuras sazonais (Natal, Páscoa, festa junina)
 - [ ] Indicação visual de "novidade" no seletor
-- [ ] Miniaturas coloridas mostrando o progresso real da criança
+- [x] Miniaturas coloridas mostrando o progresso real da criança
 
 **Por quê:** conteúdo é o que traz a criança de volta. A estrutura `data-region` já permite adicionar páginas sem tocar na store.
 
