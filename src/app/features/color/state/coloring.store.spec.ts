@@ -60,4 +60,28 @@ describe('ColoringStore', () => {
     store.selectPage('peixe');
     expect(store.currentFills()['corpo']).toBe('#ff5d6c');
   });
+
+  it('groups the catalog by category with per-group progress', () => {
+    const groups = store.catalogGroups();
+
+    expect(groups.map((group) => group.category.id)).toEqual(['classicos', 'veiculos']);
+    expect(groups.reduce((total, group) => total + group.total, 0)).toBe(store.catalog().length);
+    expect(groups.map((group) => group.total)).toEqual([8, 8]);
+    expect(
+      groups.every((group) =>
+        group.items.every((item) => item.page.category === group.category.id),
+      ),
+    ).toBe(true);
+    expect(
+      groups.find((group) => group.category.id === 'veiculos')?.items.map((item) => item.page.id),
+    ).toContain('trator');
+
+    store.selectPage('trator');
+    expect(store.magic()).toBe(true);
+
+    const vehicles = store.catalogGroups().find((group) => group.category.id === 'veiculos');
+    expect(vehicles?.complete).toBe(1);
+    expect(vehicles?.allComplete).toBe(false);
+    expect(vehicles?.items.find((item) => item.page.id === 'trator')?.complete).toBe(true);
+  });
 });

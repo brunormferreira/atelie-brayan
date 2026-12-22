@@ -1,10 +1,32 @@
 import { computed, effect, inject, Injectable, signal } from '@angular/core';
 import { PAINT_COLORS } from '../../../core/models/paint-color';
 import { StorageService } from '../../../core/storage/storage.service';
-import { COLORING_PAGES, ColoringPage, findColoringPage } from '../data/coloring-pages';
+import {
+  COLORING_CATEGORIES,
+  COLORING_PAGES,
+  ColoringCategory,
+  ColoringPage,
+  findColoringPage,
+} from '../data/coloring-pages';
 
 type PageFills = Readonly<Record<string, string>>;
 type FillsByPage = Readonly<Record<string, PageFills>>;
+
+export interface CatalogItem {
+  readonly page: ColoringPage;
+  readonly painted: number;
+  readonly complete: boolean;
+}
+
+export interface CatalogGroup {
+  readonly category: ColoringCategory;
+  readonly items: readonly CatalogItem[];
+  /** Number of pages in the group. */
+  readonly total: number;
+  /** Number of pages already fully painted. */
+  readonly complete: number;
+  readonly allComplete: boolean;
+}
 
 interface Snapshot {
   readonly pageId: string;
@@ -55,7 +77,7 @@ export class ColoringStore {
 
   readonly progress = computed(() => {
     const page = this.page();
-    if (!page || page.regionCount === 0) {
+    if (!page?.regionCount) {
       return 0;
     }
     return Math.round((this.paintedCount() / page.regionCount) * 100);
@@ -63,13 +85,16 @@ export class ColoringStore {
 
   readonly isComplete = computed(() => {
     const page = this.page();
-    return Boolean(page && page.regionCount > 0 && this.paintedCount() >= page.regionCount);
+    if (!page?.regionCount) {
+      return false;
+    }
+    return this.paintedCount() >= page.regionCount;
   });
 
   readonly canUndo = computed(() => this.past().length > 0);
   readonly canRedo = computed(() => this.future().length > 0);
 
-  readonly catalog = computed(() =>
+  readonly catalog = computed<readonly CatalogItem[]>(() =>
     COLORING_PAGES.map((page) => {
       const fills = this.fills()[page.id] ?? {};
       const painted = page.regionIds.filter((regionId) => Boolean(fills[regionId])).length;
@@ -80,6 +105,22 @@ export class ColoringStore {
       };
     }),
   );
+
+  /** Catalog split into the picker groups, in display order. */
+  readonly catalogGroups = computed<readonly CatalogGroup[]>(() => {
+    const catalog = this.catalog();
+    return COLORING_CATEGORIES.map((category) => {
+      const items = catalog.filter((item) => item.page.category === category.id);
+      const complete = items.filter((item) => item.complete).length;
+      return {
+        category,
+        items,
+        total: items.length,
+        complete,
+        allComplete: items.length > 0 && complete === items.length,
+      };
+    }).filter((group) => group.total > 0);
+  });
 
   constructor() {
     effect(() => {
@@ -121,7 +162,7 @@ export class ColoringStore {
 
   fillRegion(regionId: string, color: string): boolean {
     const page = this.page();
-    if (!page || !page.regionIds.includes(regionId)) {
+    if (!page?.regionIds.includes(regionId)) {
       return false;
     }
 
@@ -141,7 +182,7 @@ export class ColoringStore {
   eraseRegion(regionId: string): boolean {
     const page = this.page();
     const before = this.currentFills();
-    if (!page || !page.regionIds.includes(regionId) || !before[regionId]) {
+    if (!page?.regionIds.includes(regionId) || !before[regionId]) {
       return false;
     }
 
@@ -185,11 +226,11 @@ export class ColoringStore {
   undo(): boolean {
     const past = this.past();
     const page = this.page();
-    if (!page || past.length === 0) {
+    const snapshot = past.at(-1);
+    if (!page || !snapshot) {
       return false;
     }
 
-    const snapshot = past[past.length - 1];
     this.past.set(past.slice(0, -1));
     this.future.update((future) => [snapshot, ...future].slice(0, MAX_HISTORY));
     this.applySnapshot(snapshot.pageId, snapshot.before);

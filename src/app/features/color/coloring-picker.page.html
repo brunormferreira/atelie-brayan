@@ -28,47 +28,96 @@
   <section class="picker__hero">
     <p class="picker__eyebrow">Um desenho de cada vez</p>
     <h2>Qual figura vai ganhar cor hoje?</h2>
-    <p class="picker__hint">Toque em uma figura para começar. O progresso fica guardado.</p>
+    <p class="picker__hint">Escolha um grupo e toque em uma figura. O progresso fica guardado.</p>
   </section>
 
-  <section class="picker__grid" aria-label="Figuras para colorir">
-    @for (item of store.catalog(); track item.page.id) {
-      <a
-        class="figure-card"
-        [routerLink]="['/color', item.page.id]"
-        [style.--accent]="item.page.accent"
-        (click)="playPage()"
+  <nav class="picker__groups" aria-label="Grupos de figuras">
+    @for (group of store.catalogGroups(); track group.category.id) {
+      <button
+        type="button"
+        class="group-tab"
+        [class.group-tab--active]="group.category.id === activeGroup()?.category.id"
+        [style.--accent]="group.category.accent"
+        [attr.aria-pressed]="group.category.id === activeGroup()?.category.id"
+        (click)="selectCategory(group.category.id)"
       >
-        <span class="figure-card__badge" aria-hidden="true">{{ item.page.emoji }}</span>
-
-        @if (item.complete) {
-          <span class="figure-card__done">
+        <span class="group-tab__emoji" aria-hidden="true">{{ group.category.emoji }}</span>
+        <span class="group-tab__copy">
+          <strong>{{ group.category.name }}</strong>
+          <small>{{ group.category.tagline }}</small>
+        </span>
+        <span class="group-tab__count" [class.group-tab__count--done]="group.allComplete">
+          @if (group.allComplete) {
             <app-icon name="check" />
-            Pronto!
-          </span>
-        } @else if (item.painted > 0) {
-          <span class="figure-card__progress">{{ item.painted }}/{{ item.page.regionCount }}</span>
-        }
-
-        <span class="figure-card__art">
-          <app-coloring-art
-            [page]="item.page"
-            [fills]="store.fillsFor(item.page.id)"
-            [interactive]="false"
-          />
+            <span class="group-tab__sr">Grupo completo</span>
+          } @else {
+            {{ group.complete }}/{{ group.total }}
+          }
         </span>
-
-        <span class="figure-card__label">
-          <strong>{{ item.page.name }}</strong>
-          <small>{{ item.page.description }}</small>
-        </span>
-
-        <span class="figure-card__meter" aria-hidden="true">
-          <span [style.width.%]="(item.painted / item.page.regionCount) * 100"></span>
-        </span>
-      </a>
+      </button>
     }
-  </section>
+  </nav>
+
+  @if (activeGroup(); as group) {
+    <section class="picker__section" [attr.aria-label]="'Figuras de ' + group.category.name">
+      <header class="picker__group-head">
+        <p class="picker__group-tag">
+          <span aria-hidden="true">{{ group.category.emoji }}</span>
+          {{ group.category.tagline }}
+        </p>
+        <p class="picker__group-hint" aria-live="polite">
+          @if (group.allComplete) {
+            Grupo completo! Pode recolorir à vontade.
+          } @else {
+            {{ group.complete }} de {{ group.total }}
+            {{ group.total === 1 ? 'figura pronta' : 'figuras prontas' }}
+          }
+        </p>
+      </header>
+
+      <div class="picker__grid" id="figure-grid">
+        @for (item of group.items; track item.page.id; let index = $index) {
+          <a
+            class="figure-card"
+            [routerLink]="['/color', item.page.id]"
+            [style.--accent]="item.page.accent"
+            [style.animation-delay]="index * 40 + 'ms'"
+            (click)="playPage()"
+          >
+            <span class="figure-card__badge" aria-hidden="true">{{ item.page.emoji }}</span>
+
+            @if (item.complete) {
+              <span class="figure-card__done">
+                <app-icon name="check" />
+                Pronto!
+              </span>
+            } @else if (item.painted > 0) {
+              <span class="figure-card__progress"
+                >{{ item.painted }}/{{ item.page.regionCount }}</span
+              >
+            }
+
+            <span class="figure-card__art">
+              <app-coloring-art
+                [page]="item.page"
+                [fills]="store.fillsFor(item.page.id)"
+                [interactive]="false"
+              />
+            </span>
+
+            <span class="figure-card__label">
+              <strong>{{ item.page.name }}</strong>
+              <small>{{ item.page.description }}</small>
+            </span>
+
+            <span class="figure-card__meter" aria-hidden="true">
+              <span [style.width.%]="(item.painted / item.page.regionCount) * 100"></span>
+            </span>
+          </a>
+        }
+      </div>
+    </section>
+  }
 
   <section class="picker__cta">
     <div class="picker__cta-copy">
@@ -87,6 +136,6 @@
   <footer class="picker__footer">
     <span>Feito para dedinhos curiosos</span>
     <span aria-hidden="true">•</span>
-    <span>{{ store.catalog().length }} figuras para colorir</span>
+    <span> {{ store.catalog().length }} figuras em {{ store.catalogGroups().length }} grupos </span>
   </footer>
 </main>

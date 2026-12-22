@@ -62,6 +62,174 @@
   color: var(--muted);
 }
 
+.picker__groups {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 264px));
+  gap: 12px;
+  width: min(100%, 1180px);
+  padding: 0 22px;
+  margin-inline: auto;
+}
+
+.group-tab {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 70px;
+  padding: 10px 12px;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  background: var(--paper);
+  border: 2px solid rgba(51, 48, 77, 0.13);
+  border-radius: 22px;
+  box-shadow: 0 5px 0 rgba(51, 48, 77, 0.09);
+  transition:
+    transform 200ms var(--ease-bounce),
+    box-shadow 200ms var(--ease-out),
+    background 200ms var(--ease-out),
+    border-color 200ms var(--ease-out);
+}
+
+.group-tab:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 7px 0 color-mix(in srgb, var(--accent) 45%, transparent),
+    0 18px 26px -20px rgba(51, 48, 77, 0.5);
+}
+
+.group-tab:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+.group-tab--active {
+  background: color-mix(in srgb, var(--accent) 16%, #fff);
+  border-color: color-mix(in srgb, var(--accent) 62%, var(--ink));
+  box-shadow:
+    0 5px 0 color-mix(in srgb, var(--accent) 62%, transparent),
+    0 18px 28px -20px rgba(51, 48, 77, 0.55);
+}
+
+.group-tab__emoji {
+  display: grid;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  font-size: 1.45rem;
+  background: color-mix(in srgb, var(--accent) 28%, #fff);
+  border-radius: 15px;
+  transition: transform 260ms var(--ease-bounce);
+}
+
+.group-tab--active .group-tab__emoji {
+  background: #fff;
+  transform: rotate(-6deg) scale(1.05);
+}
+
+.group-tab__copy {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.group-tab__copy strong {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.group-tab__copy small {
+  overflow: hidden;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.group-tab__count {
+  display: inline-flex;
+  flex: 0 0 auto;
+  gap: 2px;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  height: 28px;
+  padding: 0 8px;
+  font-size: 0.7rem;
+  font-weight: 900;
+  color: var(--ink-soft);
+  background: #fff;
+  border: 1px solid rgba(51, 48, 77, 0.12);
+  border-radius: 999px;
+}
+
+.group-tab__count--done {
+  color: #0f6f56;
+  background: #c9f7e7;
+  border-color: #8bdfc5;
+}
+
+.group-tab__count app-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.group-tab__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.picker__section {
+  position: relative;
+}
+
+.picker__group-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  align-items: baseline;
+  justify-content: space-between;
+  width: min(100%, 1180px);
+  padding: clamp(18px, 3vw, 26px) 22px 12px;
+  margin-inline: auto;
+}
+
+.picker__group-tag {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 0.78rem;
+  font-weight: 900;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.picker__group-tag span {
+  font-size: 0.95rem;
+  letter-spacing: 0;
+}
+
+.picker__group-hint {
+  padding: 4px 11px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(51, 48, 77, 0.09);
+  border-radius: 999px;
+}
+
 .picker__grid {
   position: relative;
   display: grid;
@@ -83,9 +251,17 @@
   box-shadow:
     0 7px 0 rgba(51, 48, 77, 0.1),
     0 22px 34px -24px rgba(51, 48, 77, 0.5);
+  animation: card-in 380ms var(--ease-out) backwards;
   transition:
     transform 200ms var(--ease-bounce),
     box-shadow 200ms var(--ease-out);
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
 }
 
 .figure-card:hover {
@@ -288,6 +464,45 @@
 
   .picker__hero h2 {
     max-width: 16ch;
+  }
+
+  .picker__groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding-inline: 10px;
+  }
+
+  .group-tab {
+    gap: 7px;
+    min-height: 62px;
+    padding: 8px 8px;
+    border-radius: 18px;
+  }
+
+  .group-tab__emoji {
+    width: 36px;
+    height: 36px;
+    font-size: 1.15rem;
+    border-radius: 12px;
+  }
+
+  .group-tab__copy strong {
+    font-size: 0.94rem;
+  }
+
+  .group-tab__copy small {
+    display: none;
+  }
+
+  .group-tab__count {
+    min-width: 32px;
+    height: 25px;
+    padding: 0 6px;
+    font-size: 0.64rem;
+  }
+
+  .picker__group-head {
+    padding: 16px 16px 10px;
   }
 
   .picker__grid {
