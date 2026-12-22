@@ -28,6 +28,7 @@ Este documento organiza o que já está pronto e o que vem depois. A ordem prior
 - [x] Botão "Limpar" ao lado da borracha no dock para disparar a varredura direto, sem diálogo; a lixeira do topo mantém a confirmação
 - [x] Varredura adaptada para `prefers-reduced-motion` (limpeza instantânea) e bloqueio de toque/salvar durante a animação
 - [x] Testes do catálogo e dos grupos atualizados (16 figuras, 20 testes)
+- [x] Novo grupo **Super-heróis** com 8 figuras de áreas grandes (super-herói, super-heroína, super-cãozinho, super-ursinho, robô herói, super-estrela, escudo e máscara)
 
 ## 🎯 Próximos passos
 
