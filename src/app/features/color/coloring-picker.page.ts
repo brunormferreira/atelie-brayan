@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AudioService } from '../../core/audio/audio.service';
 import { Icon } from '../../shared/icon/icon';
@@ -18,26 +18,23 @@ export class ColoringPickerPage {
   protected readonly store = inject(ColoringStore);
   private readonly audio = inject(AudioService);
 
-  private readonly chosenCategory = signal<ColoringCategoryId | null>(null);
-
   /**
-   * Opens on the first group that still has a figure to finish, so a child who
-   * completed "Clássicos" lands straight on "Veículos".
+   * Returns to the category the child picked, otherwise opens on the first
+   * group that still has a figure to finish.
    */
   protected readonly activeGroup = computed(() => {
     const groups = this.store.catalogGroups();
-    const chosen = this.chosenCategory();
+    const chosen = this.store.selectedCategory();
     const picked = chosen ? groups.find((group) => group.category.id === chosen) : undefined;
     return picked ?? groups.find((group) => !group.allComplete) ?? groups[0];
   });
 
   protected selectCategory(categoryId: ColoringCategoryId): void {
-    if (this.activeGroup()?.category.id === categoryId) {
-      return;
+    const changed = this.activeGroup()?.category.id !== categoryId;
+    this.store.selectCategory(categoryId);
+    if (changed) {
+      this.audio.play('select');
     }
-
-    this.chosenCategory.set(categoryId);
-    this.audio.play('select');
   }
 
   protected playPage(): void {

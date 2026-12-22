@@ -61,6 +61,16 @@ describe('ColoringStore', () => {
     expect(store.currentFills()['corpo']).toBe('#ff5d6c');
   });
 
+  it('remembers the selected category while navigating between figures', () => {
+    expect(store.selectedCategory()).toBeNull();
+
+    store.selectCategory('veiculos');
+    expect(store.selectedCategory()).toBe('veiculos');
+
+    store.selectPage('trator');
+    expect(store.selectedCategory()).toBe('veiculos');
+  });
+
   it('groups the catalog by category with per-group progress', () => {
     const groups = store.catalogGroups();
 

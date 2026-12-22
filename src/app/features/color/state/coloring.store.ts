@@ -5,6 +5,7 @@ import {
   COLORING_CATEGORIES,
   COLORING_PAGES,
   ColoringCategory,
+  ColoringCategoryId,
   ColoringPage,
   findColoringPage,
 } from '../data/coloring-pages';
@@ -49,6 +50,7 @@ export class ColoringStore {
   readonly pageId = signal<string | null>(null);
   readonly paletteColor = signal(PAINT_COLORS[0].value);
   readonly erasing = signal(false);
+  readonly selectedCategory = signal<ColoringCategoryId | null>(null);
 
   private readonly past = signal<readonly Snapshot[]>([]);
   private readonly future = signal<readonly Snapshot[]>([]);
@@ -130,6 +132,11 @@ export class ColoringStore {
 
   fillsFor(pageId: string): PageFills {
     return this.fills()[pageId] ?? {};
+  }
+
+  /** Keeps the chosen group while the child navigates between figures. */
+  selectCategory(categoryId: ColoringCategoryId): void {
+    this.selectedCategory.set(categoryId);
   }
 
   selectPage(pageId: string): void {
