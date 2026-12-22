@@ -472,6 +472,10 @@
     padding-inline: 10px;
   }
 
+  .group-tab:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
   .group-tab {
     gap: 7px;
     min-height: 62px;

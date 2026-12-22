@@ -74,9 +74,9 @@ describe('ColoringStore', () => {
   it('groups the catalog by category with per-group progress', () => {
     const groups = store.catalogGroups();
 
-    expect(groups.map((group) => group.category.id)).toEqual(['classicos', 'veiculos']);
+    expect(groups.map((group) => group.category.id)).toEqual(['classicos', 'veiculos', 'herois']);
     expect(groups.reduce((total, group) => total + group.total, 0)).toBe(store.catalog().length);
-    expect(groups.map((group) => group.total)).toEqual([8, 8]);
+    expect(groups.map((group) => group.total)).toEqual([8, 8, 8]);
     expect(
       groups.every((group) =>
         group.items.every((item) => item.page.category === group.category.id),

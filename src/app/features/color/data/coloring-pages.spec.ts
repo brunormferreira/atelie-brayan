@@ -2,7 +2,7 @@ import { COLORING_CATEGORIES, COLORING_PAGES, findColoringPage } from './colorin
 
 describe('coloring pages', () => {
   it('ships unique pages grouped into categories', () => {
-    expect(COLORING_PAGES.length).toBe(16);
+    expect(COLORING_PAGES.length).toBe(24);
     const ids = new Set(COLORING_PAGES.map((page) => page.id));
     expect(ids.size).toBe(COLORING_PAGES.length);
 
@@ -15,12 +15,16 @@ describe('coloring pages', () => {
     }
   });
 
-  it('balances both groups with eight figures each', () => {
+  it('balances every group with eight figures each', () => {
     const classics = COLORING_PAGES.filter((page) => page.category === 'classicos');
     const vehicles = COLORING_PAGES.filter((page) => page.category === 'veiculos');
+    const heroes = COLORING_PAGES.filter((page) => page.category === 'herois');
 
     expect(classics.length).toBe(8);
     expect(vehicles.length).toBe(8);
+    expect(heroes.length).toBe(8);
+    expect(findColoringPage('heroi')?.category).toBe('herois');
+    expect(findColoringPage('escudo')?.category).toBe('herois');
     expect(findColoringPage('joaninha')?.category).toBe('classicos');
     expect(findColoringPage('barco')?.category).toBe('veiculos');
     expect(findColoringPage('trator')?.name).toBe('Trator');
