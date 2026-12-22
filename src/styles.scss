@@ -459,6 +459,28 @@ ul {
   }
 }
 
+/* Phones on their side: the drawing dock becomes a narrow rail, so the
+   palette tightens into a neat 4 × 3 grid to leave room for the tools. */
+@media (orientation: landscape) and (max-height: 620px) {
+  app-paint-dock .swatches {
+    gap: 6px;
+    padding: 10px;
+    margin: -4px -6px;
+  }
+
+  app-paint-dock .swatch {
+    width: 36px;
+    height: 36px;
+  }
+
+  app-paint-dock .swatch[aria-pressed='true'] {
+    box-shadow:
+      0 0 0 2px var(--paper),
+      0 0 0 5px var(--ink),
+      inset 0 -3px 0 rgba(51, 48, 77, 0.12);
+  }
+}
+
 /* --------------------------------------------------------------------------
    Scrollbars (desktop)
    -------------------------------------------------------------------------- */

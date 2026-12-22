@@ -38,6 +38,7 @@ export class DrawPage {
   private readonly canvas = viewChild(PaintCanvas);
 
   protected readonly saving = signal(false);
+  protected readonly clearing = signal(false);
 
   private saveTimer: ReturnType<typeof setTimeout> | null = null;
 
@@ -54,19 +55,25 @@ export class DrawPage {
   }
 
   protected undo(): void {
+    if (this.clearing()) {
+      return;
+    }
     if (this.store.undo()) {
       this.audio.play('undo');
     }
   }
 
   protected redo(): void {
+    if (this.clearing()) {
+      return;
+    }
     if (this.store.redo()) {
       this.audio.play('redo');
     }
   }
 
   protected async requestClear(): Promise<void> {
-    if (!this.store.hasArtwork()) {
+    if (!this.store.hasArtwork() || this.clearing()) {
       return;
     }
 
@@ -79,18 +86,40 @@ export class DrawPage {
       danger: true,
     });
 
-    if (!confirmed) {
+    if (!confirmed || !this.store.hasArtwork()) {
       return;
     }
 
-    if (this.store.clear()) {
-      this.audio.play('clear');
-      this.feedback.showToast('Quadro limpinho!', '🧽');
+    await this.runClearSweep();
+  }
+
+  /** The dock's magic-clear button sweeps right away — no extra dialog. */
+  protected async clearWithMagic(): Promise<void> {
+    if (!this.store.hasArtwork() || this.clearing()) {
+      return;
     }
+
+    await this.runClearSweep();
+  }
+
+  private async runClearSweep(): Promise<void> {
+    this.clearing.set(true);
+    this.audio.play('clear');
+
+    try {
+      await this.canvas()?.sweepClear();
+      if (this.store.hasArtwork()) {
+        this.store.clear();
+      }
+    } finally {
+      this.clearing.set(false);
+    }
+
+    this.feedback.showToast('Quadro limpinho!', '🧽');
   }
 
   protected save(): void {
-    if (this.saving()) {
+    if (this.saving() || this.clearing()) {
       return;
     }
 

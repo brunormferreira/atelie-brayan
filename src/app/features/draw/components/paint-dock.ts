@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input, output } from '@angular/core';
 import { AudioService } from '../../../core/audio/audio.service';
 import { PAINT_COLORS } from '../../../core/models/paint-color';
 import { ColorPalette } from '../../../shared/color-palette/color-palette';
@@ -79,6 +79,18 @@ const SIZES: readonly SizeOption[] = [
               <span>{{ tool.label }}</span>
             </button>
           }
+
+          <button
+            type="button"
+            class="tool tool--magic"
+            aria-label="Limpar o quadro com mágica"
+            title="Limpar o quadro com mágica"
+            [disabled]="!store.hasArtwork() || clearing()"
+            (click)="requestMagicClear()"
+          >
+            <app-icon name="wand" />
+            <span>Limpar</span>
+          </button>
         </div>
 
         <div class="sizes" role="group" aria-label="Tamanho do traço">
@@ -133,7 +145,7 @@ const SIZES: readonly SizeOption[] = [
 
     .tools {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 8px;
       min-width: 0;
     }
@@ -193,6 +205,23 @@ const SIZES: readonly SizeOption[] = [
     .tool--eraser.tool--active {
       background: var(--sky);
       color: #fff;
+    }
+
+    .tool--magic {
+      color: var(--ink);
+      background: linear-gradient(135deg, #fff1c9, #ffd9e0 55%, #d9ecff);
+      border-color: rgba(51, 48, 77, 0.18);
+    }
+
+    .tool--magic app-icon {
+      color: var(--grape-deep);
+    }
+
+    .tool--magic:disabled {
+      opacity: 0.45;
+      cursor: default;
+      box-shadow: none;
+      transform: none;
     }
 
     .sizes {
@@ -322,7 +351,7 @@ const SIZES: readonly SizeOption[] = [
       }
 
       .tools {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
 
       .tool {
@@ -359,10 +388,20 @@ export class PaintDock {
   protected readonly store = inject(StudioStore);
   private readonly audio = inject(AudioService);
 
+  readonly clearing = input<boolean>(false);
+  readonly clear = output<void>();
+
   protected readonly colors = PAINT_COLORS;
   protected readonly tools = TOOLS;
   protected readonly sizes = SIZES;
   protected readonly stamps = STAMPS;
+
+  protected requestMagicClear(): void {
+    if (!this.store.hasArtwork() || this.clearing()) {
+      return;
+    }
+    this.clear.emit();
+  }
 
   protected chooseTool(tool: DrawTool): void {
     this.audio.play('select');

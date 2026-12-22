@@ -23,7 +23,7 @@
         class="icon-btn icon-btn--sm icon-btn--mint"
         aria-label="Desfazer"
         title="Desfazer"
-        [disabled]="!store.canUndo()"
+        [disabled]="!store.canUndo() || clearing()"
         (click)="undo()"
       >
         <app-icon name="undo" />
@@ -34,7 +34,7 @@
         class="icon-btn icon-btn--sm icon-btn--sky"
         aria-label="Refazer"
         title="Refazer"
-        [disabled]="!store.canRedo()"
+        [disabled]="!store.canRedo() || clearing()"
         (click)="redo()"
       >
         <app-icon name="redo" />
@@ -45,7 +45,7 @@
         class="icon-btn icon-btn--sm icon-btn--coral"
         aria-label="Apagar o quadro"
         title="Apagar o quadro"
-        [disabled]="!store.hasArtwork()"
+        [disabled]="!store.hasArtwork() || clearing()"
         (click)="requestClear()"
       >
         <app-icon name="trash" />
@@ -56,7 +56,7 @@
         class="icon-btn icon-btn--sm icon-btn--sun"
         aria-label="Salvar na galeria"
         title="Salvar na galeria"
-        [disabled]="saving()"
+        [disabled]="saving() || clearing()"
         (click)="save()"
       >
         <app-icon name="save" />
@@ -71,6 +71,7 @@
       <app-paint-canvas />
     </div>
 
-    <app-paint-dock />
+    <!-- Dock: o botão "Limpar" dispara a varredura mágica sem confirmação. -->
+    <app-paint-dock [clearing]="clearing()" (clear)="clearWithMagic()" />
   </div>
 </main>
