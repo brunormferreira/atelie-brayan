@@ -151,12 +151,12 @@
 
 .mini-btn {
   display: grid;
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   place-items: center;
   color: var(--ink-soft);
   background: rgba(51, 48, 77, 0.05);
-  border-radius: 12px;
+  border-radius: 14px;
   transition:
     background-color 140ms ease,
     transform 140ms var(--ease-bounce);
@@ -438,9 +438,9 @@
   }
 
   .mini-btn {
-    width: 32px;
-    height: 32px;
-    border-radius: 10px;
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
   }
 
   .mini-btn app-icon {

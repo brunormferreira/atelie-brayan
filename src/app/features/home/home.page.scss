@@ -507,7 +507,11 @@
 }
 
 .home__footer-link {
-  padding: 5px 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 12px;
   font-size: 0.78rem;
   font-weight: 800;
   color: var(--ink-soft);

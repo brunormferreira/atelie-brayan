@@ -17,7 +17,7 @@ Feito com **Angular 22**, **signals** e muito carinho para o Brayan, de 3 anos. 
 - **Galeria** — salva até 12 obras em JPEG, abre em tela cheia, permite baixar e apagar com confirmação. Nada sai do aparelho.
 - **Sons sintetizados** — todos os efeitos são gerados na hora com a Web Audio API, sem arquivos de áudio. As cores do livro tocam notas de uma escala pentatônica.
 - **Modo pais** — explicação do app, controle de som e um botão para apagar todos os dados locais.
-- **Responsivo de verdade** — pensado para celular, tablet e desktop, com áreas seguras do iOS, alvos de toque grandes e um layout próprio para o celular deitado.
+- **Responsivo de verdade** — pensado para celular, tablet e desktop, com áreas seguras do iOS, controles com alvos de toque de pelo menos 44px e um layout próprio para o celular deitado.
 - **Acessibilidade** — textos com pelo menos 12px, contraste AA nos pares principais, foco visível, navegação por teclado e rótulos que anunciam o estado (som e cor atual). As áreas seguras horizontais valem para retrato, paisagem, diálogos e galeria.
 
 <table>

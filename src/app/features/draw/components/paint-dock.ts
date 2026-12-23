@@ -234,8 +234,8 @@ const SIZES: readonly SizeOption[] = [
 
     .size {
       display: grid;
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       place-items: center;
       background: #fff;
       border: 2px solid transparent;
@@ -321,8 +321,13 @@ const SIZES: readonly SizeOption[] = [
         gap: 6px;
       }
 
+      .tools {
+        gap: 4px;
+      }
+
       .tool {
         min-height: 52px;
+        padding-inline: 2px;
         font-size: 0.75rem;
       }
 
@@ -349,7 +354,7 @@ const SIZES: readonly SizeOption[] = [
       }
 
       .tools {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(5, minmax(0, 1fr));
       }
 
       .tool {
@@ -368,15 +373,17 @@ const SIZES: readonly SizeOption[] = [
       }
 
       .stamp-pop {
-        right: calc(100% + 10px);
-        bottom: 50%;
-        left: auto;
-        width: min(300px, 56vw);
+        top: 50%;
+        right: auto;
+        bottom: auto;
+        left: 50%;
+        width: min(300px, calc(100vw - 24px));
         grid-template-columns: repeat(5, 1fr);
+        translate: -50% -50%;
       }
 
       .stamp-btn {
-        height: 42px;
+        height: 44px;
         font-size: 1.35rem;
       }
     }

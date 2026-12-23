@@ -70,6 +70,7 @@ Este documento organiza o que já está pronto e o que vem depois. A ordem prior
 - [x] Navegação por teclado e foco visível nas regiões, diálogos e lightbox
 - [x] Rótulos e instruções para leitores de tela nas regiões do colorir
 - [x] Revisar `prefers-reduced-motion` em confetes e animações
+- [x] Varredura final de alvos de toque: controles compactos ajustados para pelo menos 44px
 - [ ] Avisar quando a galeria remover a obra mais antiga por atingir o limite de 12 ou por falta de espaço
 - [ ] Encerrar a promise da varredura do quadro ao destruir o componente
 - [ ] Mensagem de erro específica quando a galeria não conseguir salvar a obra

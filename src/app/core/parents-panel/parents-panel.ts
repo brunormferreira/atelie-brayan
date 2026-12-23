@@ -188,8 +188,8 @@ import { SoundToggle } from '../../shared/sound-toggle/sound-toggle';
 
     .parents__close {
       display: grid;
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       place-items: center;
       background: rgba(51, 48, 77, 0.06);
       border-radius: 14px;
@@ -283,7 +283,7 @@ import { SoundToggle } from '../../shared/sound-toggle/sound-toggle';
       display: inline-flex;
       gap: 7px;
       align-items: center;
-      min-height: 40px;
+      min-height: 44px;
       padding: 6px 12px;
       margin-top: 10px;
       font-size: 0.78rem;
@@ -327,6 +327,8 @@ import { SoundToggle } from '../../shared/sound-toggle/sound-toggle';
       display: inline-flex;
       gap: 4px;
       align-items: center;
+      min-height: 44px;
+      padding-inline: 4px;
       font-size: 0.78rem;
       font-weight: 900;
       color: var(--sky-deep);

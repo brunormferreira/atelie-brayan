@@ -456,17 +456,20 @@ ul {
 }
 
 /* Phones on their side: the drawing dock becomes a narrow rail, so the
-   palette tightens into a neat 4 × 3 grid to leave room for the tools. */
+   palette tightens into a neat 6 × 2 grid to leave room for the tools. */
 @media (orientation: landscape) and (max-height: 620px) {
   app-paint-dock .swatches {
-    gap: 6px;
-    padding: 10px;
-    margin: -4px -6px;
+    display: grid;
+    grid-template-columns: repeat(6, 44px);
+    gap: 4px;
+    justify-content: center;
+    padding: 8px;
+    margin: -4px;
   }
 
   app-paint-dock .swatch {
-    width: 36px;
-    height: 36px;
+    width: 44px;
+    height: 44px;
   }
 
   app-paint-dock .swatch[aria-pressed='true'] {
