@@ -180,8 +180,11 @@ export class PaintCanvas implements OnDestroy {
       cancelAnimationFrame(this.sweepFrame);
       this.sweepFrame = null;
     }
-    this.sweepResolve = null;
+    this.sweeping.set(false);
     this.sweepStrokes = [];
+    const resolve = this.sweepResolve;
+    this.sweepResolve = null;
+    resolve?.();
   }
 
   capture(): string | null {
