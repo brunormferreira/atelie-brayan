@@ -7,20 +7,20 @@
   /* Brand palette */
   --ink: #33304d;
   --ink-soft: #5b5575;
-  --muted: #7c7692;
+  --muted: #6b6580;
   --cream: #fff7ec;
   --cream-deep: #ffeccf;
   --paper: #fffdf9;
 
   --coral: #ff7a7a;
-  --coral-deep: #f05d6c;
+  --coral-deep: #c0394d;
   --orange: #ffa94d;
   --sun: #ffd166;
-  --sun-deep: #ffbe3d;
+  --sun-deep: #9a6400;
   --mint: #4ed6b8;
   --mint-deep: #2bb99b;
   --sky: #63a4ff;
-  --sky-deep: #3d7fe8;
+  --sky-deep: #2a66cc;
   --grape: #a78bfa;
   --grape-deep: #8563ea;
   --pink: #ff9ecb;
@@ -218,7 +218,7 @@ ul {
 
 .topbar__sub {
   margin-top: 1px;
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   font-weight: 700;
   color: var(--muted);
 }
@@ -284,15 +284,12 @@ ul {
 }
 .icon-btn--sky {
   background: var(--sky);
-  color: #fff;
 }
 .icon-btn--coral {
   background: var(--coral);
-  color: #fff;
 }
 .icon-btn--grape {
   background: var(--grape);
-  color: #fff;
 }
 .icon-btn--pink {
   background: var(--pink);
@@ -354,7 +351,6 @@ ul {
 }
 .btn--coral {
   background: var(--coral);
-  color: #fff;
 }
 .btn--ghost {
   background: transparent;

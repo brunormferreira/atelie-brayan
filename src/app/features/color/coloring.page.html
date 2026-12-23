@@ -142,7 +142,7 @@
           <span
             class="color-dock__current"
             [style.--current]="store.paletteColor()"
-            aria-label="Cor atual"
+            [attr.aria-label]="'Cor atual: ' + store.paletteColorName()"
             role="img"
           ></span>
         </div>

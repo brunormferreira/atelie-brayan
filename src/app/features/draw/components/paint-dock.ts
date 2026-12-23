@@ -158,7 +158,7 @@ const SIZES: readonly SizeOption[] = [
       justify-content: center;
       min-height: 58px;
       padding: 6px 4px;
-      font-size: 0.72rem;
+      font-size: 0.75rem;
       font-weight: 800;
       color: var(--ink-soft);
       background: #fff;
@@ -200,11 +200,9 @@ const SIZES: readonly SizeOption[] = [
     }
     .tool--stamp.tool--active {
       background: var(--grape);
-      color: #fff;
     }
     .tool--eraser.tool--active {
       background: var(--sky);
-      color: #fff;
     }
 
     .tool--magic {
@@ -325,7 +323,7 @@ const SIZES: readonly SizeOption[] = [
 
       .tool {
         min-height: 52px;
-        font-size: 0.66rem;
+        font-size: 0.75rem;
       }
 
       .tool app-icon {

@@ -49,6 +49,10 @@ export class ColoringStore {
   readonly fills = signal<FillsByPage>(this.loadFills());
   readonly pageId = signal<string | null>(null);
   readonly paletteColor = signal(PAINT_COLORS[0].value);
+  readonly paletteColorName = computed(() => {
+    const color = PAINT_COLORS.find((item) => item.value === this.paletteColor());
+    return color?.name ?? 'Personalizada';
+  });
   readonly erasing = signal(false);
   readonly selectedCategory = signal<ColoringCategoryId | null>(null);
 

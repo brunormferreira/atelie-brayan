@@ -13,7 +13,7 @@ import { Icon } from '../icon/icon';
       class="sound-btn"
       [class.sound-btn--on]="settings.soundEnabled()"
       [class.sound-btn--compact]="compact()"
-      [attr.aria-label]="settings.soundEnabled() ? 'Desligar som' : 'Ligar som'"
+      [attr.aria-label]="showLabel() ? null : 'Som'"
       [attr.aria-pressed]="settings.soundEnabled()"
       (click)="toggle()"
     >
