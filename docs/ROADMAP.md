@@ -27,7 +27,7 @@ Este documento organiza o que já está pronto e o que vem depois. A ordem prior
 - [x] Limpeza do quadro com varredura arco-íris da esquerda para a direita, mantendo desfazer e salvamento automático
 - [x] Botão "Limpar" ao lado da borracha no dock para disparar a varredura direto, sem diálogo; a lixeira do topo mantém a confirmação
 - [x] Varredura adaptada para `prefers-reduced-motion` (limpeza instantânea) e bloqueio de toque/salvar durante a animação
-- [x] Testes do catálogo e dos grupos atualizados (24 figuras em três grupos de 8 e 21 testes no total)
+- [x] Testes do catálogo e dos grupos atualizados (24 figuras em três grupos de 8 e 28 testes no total)
 - [x] Novo grupo **Super-heróis** com 8 figuras de áreas grandes (super-herói, super-heroína, super-cãozinho, super-ursinho, robô herói, super-estrela, escudo e máscara)
 - [x] Modo estrito do TypeScript (`strict` e `strictTemplates`) em todo o projeto
 - [x] Áreas seguras horizontais respeitadas em retrato, paisagem, diálogos, galeria e seletor de figuras
@@ -66,14 +66,14 @@ Este documento organiza o que já está pronto e o que vem depois. A ordem prior
 ### 4. Qualidade e acessibilidade
 
 - [ ] Testes E2E com Playwright: desenhar, colorir, salvar, recarregar e apagar
-- [ ] Mais testes unitários de componentes e serviços, além de casos de borda das stores (hoje são 21 testes)
+- [ ] Mais testes unitários de componentes e serviços, além de casos de borda das stores (hoje são 28 testes)
 - [x] Navegação por teclado e foco visível nas regiões, diálogos e lightbox
 - [x] Rótulos e instruções para leitores de tela nas regiões do colorir
 - [x] Revisar `prefers-reduced-motion` em confetes e animações
 - [x] Varredura final de alvos de toque: controles compactos ajustados para pelo menos 44px
-- [ ] Avisar quando a galeria remover a obra mais antiga por atingir o limite de 12 ou por falta de espaço
-- [ ] Encerrar a promise da varredura do quadro ao destruir o componente
-- [ ] Mensagem de erro específica quando a galeria não conseguir salvar a obra
+- [x] Avisar quando a galeria remover a obra mais antiga por atingir o limite de 12 ou por falta de espaço
+- [x] Encerrar a promise da varredura do quadro ao destruir o componente
+- [x] Mensagem de erro específica quando a galeria não conseguir salvar a obra
 - [ ] Scripts de lint e de verificação de formatação no CI
 - [ ] Testes em iOS Safari e Android Chrome reais
 

@@ -88,7 +88,7 @@ npm test          # modo watch (Vitest)
 npm run test:ci   # uma execução, útil em CI
 ```
 
-Os 21 testes cobrem as stores de desenho, colorir e galeria, o catálogo de 24 figuras e o shell do app.
+Os 28 testes cobrem as stores de desenho, colorir e galeria, o armazenamento seguro, o canvas do quadro, o catálogo de 24 figuras e o shell do app.
 
 ### Build de produção
 
