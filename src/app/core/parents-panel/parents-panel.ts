@@ -136,7 +136,8 @@ import { SoundToggle } from '../../shared/sound-toggle/sound-toggle';
       inset: 0;
       z-index: 115;
       display: grid;
-      padding: max(14px, env(safe-area-inset-top)) 14px max(14px, env(safe-area-inset-bottom));
+      padding: max(14px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right))
+        max(14px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
       overflow: auto;
       place-items: center;
       background: rgba(51, 48, 77, 0.5);

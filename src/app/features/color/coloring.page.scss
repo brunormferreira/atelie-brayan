@@ -16,6 +16,8 @@
   gap: 6px;
   min-height: 0;
   padding: 0 clamp(10px, 2vw, 22px) max(10px, env(safe-area-inset-bottom));
+  padding-right: max(clamp(10px, 2vw, 22px), env(safe-area-inset-right));
+  padding-left: max(clamp(10px, 2vw, 22px), env(safe-area-inset-left));
 }
 
 .color-caption {
@@ -408,7 +410,8 @@
 @media (max-width: 700px) {
   .topbar {
     gap: 6px;
-    padding-inline: max(10px, env(safe-area-inset-left));
+    padding-right: max(10px, env(safe-area-inset-right));
+    padding-left: max(10px, env(safe-area-inset-left));
     padding-bottom: 2px;
   }
 
@@ -423,7 +426,8 @@
   }
 
   .color-page__body {
-    padding-inline: 8px;
+    padding-right: max(8px, env(safe-area-inset-right));
+    padding-left: max(8px, env(safe-area-inset-left));
   }
 
   .color-page__paper {
@@ -481,7 +485,8 @@
       'caption dock'
       'stage dock';
     gap: 2px 10px;
-    padding: 0 10px max(8px, env(safe-area-inset-bottom));
+    padding: 0 max(10px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom))
+      max(10px, env(safe-area-inset-left));
   }
 
   .color-caption {

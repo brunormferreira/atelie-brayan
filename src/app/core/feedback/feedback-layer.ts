@@ -61,7 +61,10 @@ import { FeedbackService } from './feedback.service';
       left: 50%;
       display: flex;
       justify-content: center;
-      width: min(92vw, 420px);
+      width: min(
+        calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right)),
+        420px
+      );
       transform: translateX(-50%);
     }
 

@@ -37,6 +37,8 @@
 .picker__hero {
   width: min(100%, 1180px);
   padding: clamp(18px, 4vw, 40px) 22px clamp(16px, 2.5vw, 26px);
+  padding-right: max(22px, env(safe-area-inset-right));
+  padding-left: max(22px, env(safe-area-inset-left));
   margin-inline: auto;
 }
 
@@ -69,6 +71,8 @@
   gap: 12px;
   width: min(100%, 1180px);
   padding: 0 22px;
+  padding-right: max(22px, env(safe-area-inset-right));
+  padding-left: max(22px, env(safe-area-inset-left));
   margin-inline: auto;
 }
 
@@ -201,6 +205,8 @@
   justify-content: space-between;
   width: min(100%, 1180px);
   padding: clamp(18px, 3vw, 26px) 22px 12px;
+  padding-right: max(22px, env(safe-area-inset-right));
+  padding-left: max(22px, env(safe-area-inset-left));
   margin-inline: auto;
 }
 
@@ -237,6 +243,8 @@
   gap: 14px;
   width: min(100%, 1180px);
   padding: 0 16px;
+  padding-right: max(16px, env(safe-area-inset-right));
+  padding-left: max(16px, env(safe-area-inset-left));
   margin-inline: auto;
 }
 
@@ -389,7 +397,7 @@
   gap: 16px;
   align-items: center;
   justify-content: space-between;
-  width: min(100% - 32px, 1148px);
+  width: min(calc(100% - 32px - env(safe-area-inset-left) - env(safe-area-inset-right)), 1148px);
   padding: 18px 20px;
   margin: clamp(20px, 4vw, 36px) auto 0;
   background: var(--paper);
@@ -438,6 +446,8 @@
   gap: 8px;
   justify-content: center;
   padding: 26px 16px 4px;
+  padding-right: max(16px, env(safe-area-inset-right));
+  padding-left: max(16px, env(safe-area-inset-left));
   font-size: 0.72rem;
   font-weight: 700;
   color: var(--muted);
@@ -447,7 +457,8 @@
   .picker__grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 18px;
-    padding-inline: 22px;
+    padding-right: max(22px, env(safe-area-inset-right));
+    padding-left: max(22px, env(safe-area-inset-left));
   }
 }
 
@@ -459,7 +470,8 @@
 
 @media (max-width: 520px) {
   .picker__hero {
-    padding-inline: 16px;
+    padding-right: max(16px, env(safe-area-inset-right));
+    padding-left: max(16px, env(safe-area-inset-left));
   }
 
   .picker__hero h2 {
@@ -469,7 +481,8 @@
   .picker__groups {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
-    padding-inline: 10px;
+    padding-right: max(10px, env(safe-area-inset-right));
+    padding-left: max(10px, env(safe-area-inset-left));
   }
 
   .group-tab:last-child:nth-child(odd) {
@@ -507,11 +520,14 @@
 
   .picker__group-head {
     padding: 16px 16px 10px;
+    padding-right: max(16px, env(safe-area-inset-right));
+    padding-left: max(16px, env(safe-area-inset-left));
   }
 
   .picker__grid {
     gap: 10px;
-    padding-inline: 10px;
+    padding-right: max(10px, env(safe-area-inset-right));
+    padding-left: max(10px, env(safe-area-inset-left));
   }
 
   .figure-card {

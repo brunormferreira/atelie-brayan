@@ -18,6 +18,8 @@
   justify-content: space-between;
   width: min(100%, 1180px);
   padding: clamp(18px, 4vw, 36px) 22px 16px;
+  padding-right: max(22px, env(safe-area-inset-right));
+  padding-left: max(22px, env(safe-area-inset-left));
   margin-inline: auto;
 }
 
@@ -49,6 +51,8 @@
   gap: 14px;
   width: min(100%, 1180px);
   padding: 0 16px;
+  padding-right: max(16px, env(safe-area-inset-right));
+  padding-left: max(16px, env(safe-area-inset-left));
   margin-inline: auto;
 }
 
@@ -185,6 +189,8 @@
   justify-content: center;
   width: min(100%, 560px);
   padding: 30px 22px 60px;
+  padding-right: max(22px, env(safe-area-inset-right));
+  padding-left: max(22px, env(safe-area-inset-left));
   margin-inline: auto;
   text-align: center;
 }
@@ -275,6 +281,8 @@
   align-items: center;
   justify-content: center;
   padding: 30px 16px 8px;
+  padding-right: max(16px, env(safe-area-inset-right));
+  padding-left: max(16px, env(safe-area-inset-left));
   font-size: 0.72rem;
   font-weight: 800;
   color: var(--muted);
@@ -292,7 +300,8 @@
   z-index: 125;
   display: grid;
   place-items: center;
-  padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+    max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
   background: rgba(51, 48, 77, 0.58);
   backdrop-filter: blur(6px);
   animation: fade-in 180ms ease both;
@@ -388,7 +397,8 @@
   .gallery__grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 18px;
-    padding-inline: 22px;
+    padding-right: max(22px, env(safe-area-inset-right));
+    padding-left: max(22px, env(safe-area-inset-left));
   }
 }
 
@@ -400,12 +410,14 @@
 
 @media (max-width: 520px) {
   .gallery__hero {
-    padding-inline: 16px;
+    padding-right: max(16px, env(safe-area-inset-right));
+    padding-left: max(16px, env(safe-area-inset-left));
   }
 
   .gallery__grid {
     gap: 10px;
-    padding-inline: 10px;
+    padding-right: max(10px, env(safe-area-inset-right));
+    padding-left: max(10px, env(safe-area-inset-left));
   }
 
   .art-card {

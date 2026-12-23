@@ -56,7 +56,8 @@ import { DialogService } from './dialog.service';
       z-index: 130;
       display: grid;
       place-items: center;
-      padding: 20px;
+      padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right))
+        max(20px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
       background: rgba(51, 48, 77, 0.48);
       backdrop-filter: blur(5px);
       animation: fade-in 180ms ease both;
