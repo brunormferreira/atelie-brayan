@@ -19,8 +19,7 @@ describe('GalleryStore', () => {
   it('saves and removes artworks', () => {
     const result = store.save(artwork('Meu quadro'));
 
-    expect(result.saved).toBe(true);
-    expect(result.dropped).toBe(0);
+    expect(result).toEqual({ saved: true, dropped: 0 });
     expect(store.count()).toBe(1);
     expect(store.items()[0].title).toBe('Meu quadro');
 
@@ -39,6 +38,19 @@ describe('GalleryStore', () => {
     expect(restored.items()[0].title).toBe('Peixinho');
   });
 
+  it('counts the oldest piece dropped when the 12-item limit is reached', () => {
+    for (let index = 1; index <= 12; index += 1) {
+      store.save(artwork(`Obra ${index}`));
+    }
+
+    const result = store.save(artwork('Obra 13'));
+
+    expect(result).toEqual({ saved: true, dropped: 1 });
+    expect(store.count()).toBe(12);
+    expect(store.items()[0].title).toBe('Obra 13');
+    expect(store.items().some((item) => item.title === 'Obra 1')).toBe(false);
+  });
+
   it('reports how many older pieces were dropped when storage is full', () => {
     for (const title of ['Um', 'Dois', 'Três']) {
       store.save(artwork(title));
@@ -46,25 +58,34 @@ describe('GalleryStore', () => {
 
     // Pretend the browser only has room for the two newest pieces.
     const storage = TestBed.inject(StorageService);
-    vi.spyOn(storage, 'write').mockImplementation((_key, value) =>
-      Array.isArray(value) ? value.length <= 2 : true,
+    vi.spyOn(storage, 'writeResult').mockImplementation((_key, value) =>
+      Array.isArray(value) && value.length <= 2 ? { ok: true } : { ok: false, reason: 'quota' },
     );
 
     const result = store.save(artwork('Quatro'));
 
-    expect(result.saved).toBe(true);
-    expect(result.dropped).toBe(2);
+    expect(result).toEqual({ saved: true, dropped: 2 });
     expect(store.count()).toBe(2);
     expect(store.items()[0].title).toBe('Quatro');
   });
 
-  it('reports failure when nothing fits in storage', () => {
+  it('reports failure when the storage quota is full', () => {
     const storage = TestBed.inject(StorageService);
-    vi.spyOn(storage, 'write').mockReturnValue(false);
+    vi.spyOn(storage, 'writeResult').mockReturnValue({ ok: false, reason: 'quota' });
 
     const result = store.save(artwork('Sem espaço'));
 
-    expect(result.saved).toBe(false);
+    expect(result).toEqual({ saved: false, reason: 'quota' });
+    expect(store.isEmpty()).toBe(true);
+  });
+
+  it('reports storage failure separately from quota', () => {
+    const storage = TestBed.inject(StorageService);
+    vi.spyOn(storage, 'writeResult').mockReturnValue({ ok: false, reason: 'unavailable' });
+
+    const result = store.save(artwork('Sem acesso'));
+
+    expect(result).toEqual({ saved: false, reason: 'unavailable' });
     expect(store.isEmpty()).toBe(true);
   });
 });

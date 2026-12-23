@@ -1,16 +1,18 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { Artwork, NewArtwork } from '../../../core/models/artwork';
-import { StorageService } from '../../../core/storage/storage.service';
+import { StorageFailureReason, StorageService } from '../../../core/storage/storage.service';
 import { createId } from '../../../core/utils/id';
 
 const GALLERY_KEY = 'gallery:items';
 const MAX_ITEMS = 12;
 
-export interface GallerySaveResult {
-  readonly saved: boolean;
-  /** Older pieces that had to go because the browser storage was full. */
-  readonly dropped: number;
-}
+export type GallerySaveResult =
+  | {
+      readonly saved: true;
+      /** Older pieces removed by the 12-piece limit or tight browser storage. */
+      readonly dropped: number;
+    }
+  | { readonly saved: false; readonly reason: StorageFailureReason };
 
 /** Saved artwork lives entirely on the device, never on a server. */
 @Injectable({ providedIn: 'root' })
@@ -30,19 +32,23 @@ export class GalleryStore {
       createdAt: Date.now(),
     };
 
-    const next = [artwork, ...this.items()].slice(0, MAX_ITEMS);
+    const current = this.items();
+    const next = [artwork, ...current].slice(0, MAX_ITEMS);
 
     // If the browser quota is full, gracefully drop the oldest pieces — but
     // report how many left so the UI can tell the family what happened.
+    let failure: StorageFailureReason = 'unavailable';
     for (let keep = next.length; keep >= 1; keep = keep > 2 ? Math.ceil(keep / 2) : keep - 1) {
       const candidate = next.slice(0, keep);
-      if (this.storage.write(GALLERY_KEY, candidate)) {
+      const write = this.storage.writeResult(GALLERY_KEY, candidate);
+      if (write.ok) {
         this.items.set(candidate);
-        return { saved: true, dropped: next.length - keep };
+        return { saved: true, dropped: current.length + 1 - keep };
       }
+      failure = write.reason;
     }
 
-    return { saved: false, dropped: 0 };
+    return { saved: false, reason: failure };
   }
 
   remove(id: string): void {

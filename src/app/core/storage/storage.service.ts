@@ -2,6 +2,11 @@ import { Injectable } from '@angular/core';
 
 const PREFIX = 'pinta-brayan:v1:';
 
+export type StorageFailureReason = 'quota' | 'unavailable';
+
+export type StorageWriteResult =
+  { readonly ok: true } | { readonly ok: false; readonly reason: StorageFailureReason };
+
 /**
  * Thin, exception-safe wrapper around localStorage.
  * Private mode / quota / disabled storage should never break the app.
@@ -20,13 +25,17 @@ export class StorageService {
     }
   }
 
-  write(key: string, value: unknown): boolean {
+  writeResult(key: string, value: unknown): StorageWriteResult {
     try {
       localStorage.setItem(PREFIX + key, JSON.stringify(value));
-      return true;
-    } catch {
-      return false;
+      return { ok: true };
+    } catch (error) {
+      return { ok: false, reason: isQuotaError(error) ? 'quota' : 'unavailable' };
     }
+  }
+
+  write(key: string, value: unknown): boolean {
+    return this.writeResult(key, value).ok;
   }
 
   remove(key: string): void {
@@ -50,4 +59,19 @@ export class StorageService {
       // Ignore storage failures.
     }
   }
+}
+
+function isQuotaError(error: unknown): boolean {
+  if (typeof error !== 'object' || error === null) {
+    return false;
+  }
+
+  const candidate = error as { readonly name?: unknown; readonly code?: unknown };
+  return (
+    candidate.name === 'QuotaExceededError' ||
+    candidate.name === 'QUOTA_EXCEEDED_ERR' ||
+    candidate.name === 'NS_ERROR_DOM_QUOTA_REACHED' ||
+    candidate.code === 22 ||
+    candidate.code === 1014
+  );
 }
