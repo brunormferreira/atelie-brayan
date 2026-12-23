@@ -18,6 +18,7 @@ Feito com **Angular 22**, **signals** e muito carinho para o Brayan, de 3 anos. 
 - **Sons sintetizados** — todos os efeitos são gerados na hora com a Web Audio API, sem arquivos de áudio. As cores do livro tocam notas de uma escala pentatônica.
 - **Modo pais** — explicação do app, controle de som e um botão para apagar todos os dados locais.
 - **Responsivo de verdade** — pensado para celular, tablet e desktop, com áreas seguras do iOS, alvos de toque grandes e um layout próprio para o celular deitado.
+- **Acessibilidade** — textos com pelo menos 12px, contraste AA nos pares principais, foco visível, navegação por teclado e rótulos que anunciam o estado (som e cor atual). As áreas seguras horizontais valem para retrato, paisagem, diálogos e galeria.
 
 <table>
   <tr>
@@ -56,6 +57,7 @@ src/app/
 ### Decisões que valem destaque
 
 - **Traços normalizados (0–1).** O desenho não quebra quando a tela muda de tamanho: o canvas só multiplica as coordenadas pelas dimensões atuais.
+- **Tipos estritos de ponta a ponta.** O projeto compila com TypeScript em modo estrito e `strictTemplates`, então erros de template e contratos frouxos aparecem no build, não em produção.
 - **Estado por feature.** `StudioStore` é provida pela página de desenho, `ColoringStore` pela rota `/color` (compartilhada entre o seletor e a figura aberta) e `GalleryStore`/`SettingsStore` são globais.
 - **SVG autoral + preenchimento imperativo.** Cada figura é um SVG empacotado com o app, com formas marcadas por `data-region` e um grupo temático no catálogo. A store guarda apenas `{ região: cor }`; o renderer aplica os `fill` no DOM.
 - **Ateliê organizado por grupos.** O catálogo continua numa lista única e a store deriva os grupos com progresso (`catalogGroups`). Adicionar um grupo ou figura nova é só editar os dados, sem mexer nas rotas nem nos preenchimentos já salvos.
@@ -86,7 +88,7 @@ npm test          # modo watch (Vitest)
 npm run test:ci   # uma execução, útil em CI
 ```
 
-Os testes cobrem as stores de desenho, colorir e galeria, o catálogo de figuras e o shell do app.
+Os 21 testes cobrem as stores de desenho, colorir e galeria, o catálogo de 24 figuras e o shell do app.
 
 ### Build de produção
 
