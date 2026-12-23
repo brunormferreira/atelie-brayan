@@ -17,6 +17,7 @@ import { FeedbackService } from '../../core/feedback/feedback.service';
 import { PAINT_COLORS } from '../../core/models/paint-color';
 import { Icon } from '../../shared/icon/icon';
 import { SoundToggle } from '../../shared/sound-toggle/sound-toggle';
+import { galleryErrorCopy } from '../gallery/gallery-error';
 import { GalleryStore } from '../gallery/state/gallery.store';
 import { ColoringArt, RegionTap } from './components/coloring-art';
 import { ColorPalette } from '../../shared/color-palette/color-palette';
@@ -175,7 +176,8 @@ export class ColoringPage {
     if (!image) {
       this.saving.set(false);
       this.audio.play('error');
-      this.feedback.showToast('Ops! Tente de novo.', '😅');
+      const error = galleryErrorCopy('capture');
+      this.feedback.showToast(error.message, error.emoji);
       return;
     }
 
@@ -207,7 +209,8 @@ export class ColoringPage {
 
     this.saving.set(false);
     this.audio.play('error');
-    this.feedback.showToast('A galeria está cheia. Apague um desenho antigo.', '📦');
+    const error = galleryErrorCopy(result.reason);
+    this.feedback.showToast(error.message, error.emoji);
   }
 
   private maybeCelebrate(): void {

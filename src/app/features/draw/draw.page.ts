@@ -12,6 +12,7 @@ import { DialogService } from '../../core/dialog/dialog.service';
 import { FeedbackService } from '../../core/feedback/feedback.service';
 import { Icon } from '../../shared/icon/icon';
 import { SoundToggle } from '../../shared/sound-toggle/sound-toggle';
+import { galleryErrorCopy } from '../gallery/gallery-error';
 import { GalleryStore } from '../gallery/state/gallery.store';
 import { PaintCanvas } from './components/paint-canvas';
 import { PaintDock } from './components/paint-dock';
@@ -134,7 +135,8 @@ export class DrawPage {
     if (!image) {
       this.saving.set(false);
       this.audio.play('error');
-      this.feedback.showToast('Ops! Tente de novo.', '😅');
+      const error = galleryErrorCopy('capture');
+      this.feedback.showToast(error.message, error.emoji);
       return;
     }
 
@@ -166,6 +168,7 @@ export class DrawPage {
 
     this.saving.set(false);
     this.audio.play('error');
-    this.feedback.showToast('A galeria está cheia. Apague um desenho antigo.', '📦');
+    const error = galleryErrorCopy(result.reason);
+    this.feedback.showToast(error.message, error.emoji);
   }
 }

@@ -193,12 +193,16 @@ export class PaintCanvas implements OnDestroy {
       return null;
     }
 
-    return canvasToDataUrl(canvas, {
-      maxSize: 1400,
-      type: 'image/jpeg',
-      quality: 0.88,
-      background: WHITE,
-    });
+    try {
+      return canvasToDataUrl(canvas, {
+        maxSize: 1400,
+        type: 'image/jpeg',
+        quality: 0.88,
+        background: WHITE,
+      });
+    } catch {
+      return null;
+    }
   }
 
   /**
