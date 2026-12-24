@@ -109,7 +109,13 @@
   </footer>
 
   @if (selected(); as artwork) {
-    <div class="lightbox" (click)="closeLightbox()">
+    <div class="lightbox">
+      <button
+        type="button"
+        class="lightbox__backdrop"
+        aria-label="Fechar"
+        (click)="closeLightbox()"
+      ></button>
       <div
         class="lightbox__card"
         #lightbox
@@ -118,7 +124,6 @@
         aria-modal="true"
         [attr.aria-label]="artwork.title"
         (keydown)="onLightboxKeyDown($event)"
-        (click)="$event.stopPropagation()"
       >
         <button type="button" class="lightbox__close" aria-label="Fechar" (click)="closeLightbox()">
           <app-icon name="close" />

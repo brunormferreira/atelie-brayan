@@ -22,7 +22,13 @@ import { SoundToggle } from '../../shared/sound-toggle/sound-toggle';
   imports: [Icon, SoundToggle],
   template: `
     @if (settings.parentsOpen()) {
-      <div class="parents-scrim" (click)="close()">
+      <div class="parents-scrim">
+        <button
+          type="button"
+          class="parents-scrim__backdrop"
+          aria-label="Fechar"
+          (click)="close()"
+        ></button>
         <section
           class="parents"
           #panel
@@ -31,7 +37,6 @@ import { SoundToggle } from '../../shared/sound-toggle/sound-toggle';
           aria-modal="true"
           aria-labelledby="parents-title"
           (keydown)="onKeyDown($event)"
-          (click)="$event.stopPropagation()"
         >
           <header class="parents__header">
             <span class="parents__badge">
@@ -145,7 +150,17 @@ import { SoundToggle } from '../../shared/sound-toggle/sound-toggle';
       animation: fade-in 180ms ease both;
     }
 
+    .parents-scrim__backdrop {
+      position: absolute;
+      inset: 0;
+      padding: 0;
+      background: transparent;
+      border: 0;
+    }
+
     .parents {
+      position: relative;
+      z-index: 1;
       width: min(100%, 680px);
       max-height: 90dvh;
       padding: 20px clamp(18px, 3vw, 28px) 18px;

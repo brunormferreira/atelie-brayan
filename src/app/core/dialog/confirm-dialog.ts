@@ -16,7 +16,13 @@ import { DialogService } from './dialog.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (dialog.request(); as request) {
-      <div class="scrim" (click)="choose(false)">
+      <div class="scrim">
+        <button
+          type="button"
+          class="scrim__backdrop"
+          aria-label="Fechar"
+          (click)="choose(false)"
+        ></button>
         <div
           class="dialog"
           #panel
@@ -25,7 +31,6 @@ import { DialogService } from './dialog.service';
           aria-modal="true"
           [attr.aria-label]="request.title"
           (keydown)="onKeyDown($event)"
-          (click)="$event.stopPropagation()"
         >
           <span class="dialog__emoji" aria-hidden="true">{{ request.emoji ?? '🤔' }}</span>
           <h2>{{ request.title }}</h2>
@@ -63,7 +68,17 @@ import { DialogService } from './dialog.service';
       animation: fade-in 180ms ease both;
     }
 
+    .scrim__backdrop {
+      position: absolute;
+      inset: 0;
+      padding: 0;
+      background: transparent;
+      border: 0;
+    }
+
     .dialog {
+      position: relative;
+      z-index: 1;
       display: flex;
       flex-direction: column;
       gap: 10px;
