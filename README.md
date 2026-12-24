@@ -90,6 +90,16 @@ npm run test:ci   # uma execução, útil em CI
 
 Os 28 testes cobrem as stores de desenho, colorir e galeria, o armazenamento seguro, o canvas do quadro, o catálogo de 24 figuras e o shell do app.
 
+### Qualidade
+
+```bash
+npm run lint          # Angular ESLint, incluindo regras de acessibilidade dos templates
+npm run format        # formata o projeto com Prettier
+npm run format:check  # confere a formatação sem alterar arquivos
+```
+
+O deploy no GitHub Pages roda verificação de formatação, lint e os testes unitários antes do build.
+
 ### Build de produção
 
 ```bash

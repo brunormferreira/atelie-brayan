@@ -74,7 +74,7 @@ Este documento organiza o que já está pronto e o que vem depois. A ordem prior
 - [x] Avisar quando a galeria remover a obra mais antiga por atingir o limite de 12 ou por falta de espaço
 - [x] Encerrar a promise da varredura do quadro ao destruir o componente
 - [x] Mensagem de erro específica quando a galeria não conseguir salvar a obra
-- [ ] Scripts de lint e de verificação de formatação no CI
+- [x] Scripts de lint e de verificação de formatação no CI
 - [ ] Testes em iOS Safari e Android Chrome reais
 
 ### 5. Proteções extras para os pais
