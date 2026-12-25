@@ -88,4 +88,48 @@ describe('GalleryStore', () => {
     expect(result).toEqual({ saved: false, reason: 'unavailable' });
     expect(store.isEmpty()).toBe(true);
   });
+
+  it('clears all artworks and persists the empty gallery', () => {
+    store.save(artwork('Um'));
+    store.save(artwork('Dois'));
+    expect(store.count()).toBe(2);
+
+    store.clear();
+    expect(store.isEmpty()).toBe(true);
+
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({});
+    expect(TestBed.inject(GalleryStore).count()).toBe(0);
+  });
+
+  it('ignores malformed items when loading the gallery', () => {
+    localStorage.setItem(
+      'pinta-brayan:v1:gallery:items',
+      JSON.stringify([
+        { id: 'broken' },
+        {
+          id: 'art_ok',
+          kind: 'coloring',
+          image: 'data:image/jpeg;base64,abc',
+          title: 'Peixinho',
+          createdAt: 1,
+        },
+        {
+          id: 'art_kind',
+          kind: 'outro',
+          image: 'data:image/jpeg;base64,abc',
+          title: 'Inválida',
+          createdAt: 2,
+        },
+      ]),
+    );
+
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({});
+
+    const restored = TestBed.inject(GalleryStore);
+    expect(restored.count()).toBe(1);
+    expect(restored.items()[0].id).toBe('art_ok');
+    expect(restored.items()[0].title).toBe('Peixinho');
+  });
 });

@@ -42,4 +42,28 @@ describe('StorageService', () => {
       reason: 'unavailable',
     });
   });
+
+  it('reads stored values with fallbacks and clears only app data', () => {
+    localStorage.setItem('outro-app', 'fica');
+    localStorage.setItem('pinta-brayan:v1:broken', '{oops');
+    service.write('one', { ok: true });
+    service.write('two', [1, 2]);
+
+    expect(service.read<unknown>('one', null)).toEqual({ ok: true });
+    expect(service.read('missing', 'fallback')).toBe('fallback');
+    expect(service.read('broken', 'fallback')).toBe('fallback');
+
+    service.clearAppData();
+    expect(localStorage.getItem('outro-app')).toBe('fica');
+    expect(service.read<unknown>('one', null)).toBeNull();
+    expect(service.read<unknown>('two', null)).toBeNull();
+  });
+
+  it('returns the fallback when storage cannot be read', () => {
+    vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+      throw new DOMException('Bloqueado', 'SecurityError');
+    });
+
+    expect(service.read('any', 'fallback')).toBe('fallback');
+  });
 });

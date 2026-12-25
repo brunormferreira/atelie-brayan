@@ -88,7 +88,16 @@ npm test          # modo watch (Vitest)
 npm run test:ci   # uma execução, útil em CI
 ```
 
-Os 28 testes cobrem as stores de desenho, colorir e galeria, o armazenamento seguro, o canvas do quadro, o catálogo de 24 figuras e o shell do app.
+Os 60 testes unitários cobrem as stores de desenho, colorir e galeria (incluindo casos de borda), o armazenamento seguro, as preferências, o serviço de diálogo, os utilitários de foco, o canvas e as regiões SVG do colorir, o catálogo de 24 figuras e o shell do app.
+
+### Testes de ponta a ponta
+
+```bash
+npx playwright install chromium  # uma vez por máquina
+npm run e2e                      # sobe o app e roda os fluxos no Chromium
+```
+
+Os fluxos E2E cobrem desenhar, desfazer/refazer, salvar, recarregar, recuperar o rascunho e apagar um quadro; e colorir uma figura pelo toque e pelo teclado, guardar o progresso, salvar na galeria, completar com a mágica e desfazer. O CI instala o Chromium com as dependências do sistema antes de rodar.
 
 ### Qualidade
 
@@ -98,7 +107,7 @@ npm run format        # formata o projeto com Prettier
 npm run format:check  # confere a formatação sem alterar arquivos
 ```
 
-O deploy no GitHub Pages roda verificação de formatação, lint e os testes unitários antes do build.
+O deploy no GitHub Pages roda verificação de formatação, lint, testes unitários e E2E antes do build.
 
 ### Build de produção
 

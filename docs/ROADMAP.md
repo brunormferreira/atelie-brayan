@@ -65,8 +65,8 @@ Este documento organiza o que já está pronto e o que vem depois. A ordem prior
 
 ### 4. Qualidade e acessibilidade
 
-- [ ] Testes E2E com Playwright: desenhar, colorir, salvar, recarregar e apagar
-- [ ] Mais testes unitários de componentes e serviços, além de casos de borda das stores (hoje são 28 testes)
+- [x] Testes E2E com Playwright: desenhar, colorir, salvar, recarregar e apagar
+- [x] Mais testes unitários de componentes e serviços, além de casos de borda das stores (hoje são 60 testes)
 - [x] Navegação por teclado e foco visível nas regiões, diálogos e lightbox
 - [x] Rótulos e instruções para leitores de tela nas regiões do colorir
 - [x] Revisar `prefers-reduced-motion` em confetes e animações
@@ -106,7 +106,7 @@ Este documento organiza o que já está pronto e o que vem depois. A ordem prior
 
 - A galeria usa JPEG em `localStorage` e tem limite de 12 obras. Para crescer, migrar para **IndexedDB** com compressão e miniaturas.
 - Os ícones PNG do manifest são gerados manualmente a partir de `favicon.svg`; vale um script `npm run icons`.
-- Cobertura de testes concentrada nas stores; faltam testes de componentes e de interação por ponteiro.
+- Cobertura de testes unitários e E2E já inclui stores, serviços, componentes e os fluxos principais; testes de interação em aparelhos reais (iOS Safari e Android Chrome) ainda são manuais.
 - O orçamento de estilos por componente precisou subir para acomodar as telas ricas; revisar se algum SCSS pode virar utilitário global.
 - O `ColoringArt` aplica `fill` de forma imperativa por design; se a complexidade crescer, avaliar um renderer baseado em template com `@for`.
 
@@ -115,5 +115,5 @@ Este documento organiza o que já está pronto e o que vem depois. A ordem prior
 1. Funciona no celular em retrato e paisagem, com toque e mouse.
 2. Não quebra com som desligado, storage cheio ou modo privado.
 3. Tem teste automatizado para a regra de estado envolvida.
-4. Passa em `npm run build` e `npm run test:ci`.
+4. Passa em `npm run build`, `npm run test:ci` e `npm run e2e`.
 5. O README e este roadmap continuam contando a verdade.
