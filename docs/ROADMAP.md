@@ -32,6 +32,9 @@ Este documento organiza o que já está pronto e o que vem depois. A ordem prior
 - [x] Modo estrito do TypeScript (`strict` e `strictTemplates`) em todo o projeto
 - [x] Áreas seguras horizontais respeitadas em retrato, paisagem, diálogos, galeria e seletor de figuras
 - [x] Contraste AA nos pares principais, textos com no mínimo 12px, títulos preservados para leitores de tela e rótulos de som/cor atual mais claros
+
+## ✅ Concluído — v1.2
+
 - [x] PWA offline de verdade com `@angular/service-worker`: cache do app shell, chunks lazy, ícones e fontes locais
 - [x] Fontes Baloo 2 e Nunito self-hosted (licenças OFL em `public/fonts/`), sem requisições ao Google Fonts
 - [x] Instalação na tela inicial pelo painel dos pais (prompt nativo e instruções no iOS) e aviso para ativar atualização quando uma versão nova fica pronta
