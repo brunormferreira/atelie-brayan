@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { OfflinePage } from './core/offline/offline.page';
 import { ColoringStore } from './features/color/state/coloring.store';
 
 export const routes: Routes = [
@@ -37,6 +38,11 @@ export const routes: Routes = [
     title: 'Meus desenhos · Pinta, Brayan!',
     loadComponent: () =>
       import('./features/gallery/gallery.page').then((module) => module.GalleryPage),
+  },
+  {
+    path: 'offline',
+    title: 'Sem internet · Pinta, Brayan!',
+    component: OfflinePage,
   },
   {
     path: '**',

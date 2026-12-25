@@ -294,7 +294,9 @@
 }
 
 .home__mascot {
+  display: block;
   width: min(94%, 400px);
+  max-width: 100%;
   filter: drop-shadow(0 22px 26px rgba(51, 48, 77, 0.16));
   animation: float-soft 6s ease-in-out infinite;
   --rot: 0deg;
