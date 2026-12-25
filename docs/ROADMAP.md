@@ -36,8 +36,9 @@ Este documento organiza o que já está pronto e o que vem depois. A ordem prior
 - [x] Fontes Baloo 2 e Nunito self-hosted (licenças OFL em `public/fonts/`), sem requisições ao Google Fonts
 - [x] Instalação na tela inicial pelo painel dos pais (prompt nativo e instruções no iOS) e aviso para ativar atualização quando uma versão nova fica pronta
 - [x] Tela offline de emergência com o mascote e botão "Tentar de novo" quando um chunk lazy não carrega
-- [x] E2E offline real no Chromium: espera o service worker e o cache, corta a internet, recarrega, confere as fontes, desenha, salva e abre a galeria
-- [x] Testes unitários do `PwaService`, da tela offline, do handler de erro de chunk e do painel dos pais (hoje são 80 testes)
+- [x] E2E offline real no Chromium e no WebKit: espera o service worker e o cache, corta a internet, recarrega, confere as fontes, desenha, salva e abre a galeria
+- [x] Reset completo pelo painel dos pais: limpa o `localStorage`, desregistra o service worker e apaga o Cache Storage, com confirmação e aviso sobre o modo offline
+- [x] Testes unitários do `PwaService`, da tela offline, do handler de erro de chunk e do painel dos pais (hoje são 84 testes)
 
 ## 🎯 Próximos passos
 
@@ -62,8 +63,8 @@ Este documento organiza o que já está pronto e o que vem depois. A ordem prior
 
 ### 3. Qualidade e acessibilidade
 
-- [x] Testes E2E com Playwright: desenhar, colorir, salvar, recarregar, apagar, PWA offline real e tela de emergência
-- [x] Mais testes unitários de componentes e serviços, além de casos de borda das stores (hoje são 80 testes)
+- [x] Testes E2E com Playwright no Chromium e no WebKit: desenhar, colorir, salvar, recarregar, apagar, reset completo, PWA offline real e tela de emergência
+- [x] Mais testes unitários de componentes e serviços, além de casos de borda das stores (hoje são 84 testes)
 - [x] Navegação por teclado e foco visível nas regiões, diálogos e lightbox
 - [x] Rótulos e instruções para leitores de tela nas regiões do colorir
 - [x] Revisar `prefers-reduced-motion` em confetes e animações
@@ -72,7 +73,7 @@ Este documento organiza o que já está pronto e o que vem depois. A ordem prior
 - [x] Encerrar a promise da varredura do quadro ao destruir o componente
 - [x] Mensagem de erro específica quando a galeria não conseguir salvar a obra
 - [x] Scripts de lint e de verificação de formatação no CI
-- [ ] Testes em iOS Safari e Android Chrome reais
+- [ ] Testes em iOS Safari e Android Chrome reais (a suíte roda em Chromium e WebKit com viewport móvel, mas ainda falta validação em aparelho físico)
 
 ### 4. Proteções extras para os pais
 
@@ -107,7 +108,6 @@ Este documento organiza o que já está pronto e o que vem depois. A ordem prior
 - O orçamento de estilos por componente precisou subir para acomodar as telas ricas; revisar se algum SCSS pode virar utilitário global.
 - O `ColoringArt` aplica `fill` de forma imperativa por design; se a complexidade crescer, avaliar um renderer baseado em template com `@for`.
 - O service worker só é registrado no build de produção; para testar offline localmente é preciso servir `dist/` (o `npm run e2e` já builda e serve) ou usar o app publicado.
-- O botão de apagar dados do painel limpa o `localStorage`, mas não desregistra o service worker nem apaga o cache offline; para isso é preciso limpar os dados do site no navegador.
 
 ## 📌 Critérios de "pronto" para cada entrega
 

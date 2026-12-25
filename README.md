@@ -16,7 +16,7 @@ Feito com **Angular 22**, **signals** e muito carinho para o Brayan, de 3 anos. 
 - **Livro de colorir** — 24 figuras desenhadas à mão em SVG, organizadas em três grupos de 8: **Clássicos** (peixinho, foguete, flor, borboleta, gatinho, casinha, sorvete e joaninha), **Veículos** (carro, trator, caminhão, escavadeira, ônibus, trem, avião e barco) e **Super-heróis** (super-herói, super-heroína, super-cãozinho, super-ursinho, robô herói, super-estrela, escudo e máscara). O seletor abre no primeiro grupo com figuras para terminar e mostra o progresso de cada grupo. Cada parte é tocável, tem progresso próprio e a cor fica guardada por figura. Inclui borracha, desfazer e o botão mágico que pinta tudo de uma vez.
 - **Galeria** — salva até 12 obras em JPEG, abre em tela cheia, permite baixar e apagar com confirmação. Nada sai do aparelho.
 - **Sons sintetizados** — todos os efeitos são gerados na hora com a Web Audio API, sem arquivos de áudio. As cores do livro tocam notas de uma escala pentatônica.
-- **Modo pais** — explicação do app, controle de som, instalar na tela inicial, aviso e ativação de atualização e um botão para apagar todos os dados locais.
+- **Modo pais** — explicação do app, controle de som, instalar na tela inicial, aviso e ativação de atualização e um botão para apagar todos os dados locais, incluindo o cache offline e o service worker.
 - **PWA offline de verdade** — depois da primeira visita, o app fica guardado no aparelho (shell, três aventuras, ícones e fontes locais) e continua abrindo e funcionando sem internet. O service worker é registrado só no build de produção; no painel dos pais dá para instalar o app, ver quando há versão nova e ativar a atualização. Se um pedaço do app não carregar, uma tela de emergência com o mascote aparece no lugar de uma tela em branco.
 - **Responsivo de verdade** — pensado para celular, tablet e desktop, com áreas seguras do iOS, controles com alvos de toque de pelo menos 44px e um layout próprio para o celular deitado.
 - **Acessibilidade** — textos com pelo menos 12px, contraste AA nos pares principais, foco visível, navegação por teclado e rótulos que anunciam o estado (som e cor atual). As áreas seguras horizontais valem para retrato, paisagem, diálogos e galeria.
@@ -95,16 +95,18 @@ npm test          # modo watch (Vitest)
 npm run test:ci   # uma execução, útil em CI
 ```
 
-Os 80 testes unitários cobrem as stores de desenho, colorir e galeria (incluindo casos de borda), o armazenamento seguro, as preferências, o serviço de diálogo, os utilitários de foco, o canvas e as regiões SVG do colorir, o catálogo de 24 figuras, o shell do app, o `PwaService` (instalação, atualização, online/offline), a detecção de erros de chunk, a tela offline e o painel dos pais.
+Os 84 testes unitários cobrem as stores de desenho, colorir e galeria (incluindo casos de borda), o armazenamento seguro, as preferências, o serviço de diálogo, os utilitários de foco, o canvas e as regiões SVG do colorir, o catálogo de 24 figuras, o shell do app, o `PwaService` (instalação, atualização, online/offline e limpeza do cache/service worker), a detecção de erros de chunk, a tela offline e o painel dos pais (incluindo o reset completo).
 
 ### Testes de ponta a ponta
 
 ```bash
-npx playwright install chromium  # uma vez por máquina
-npm run e2e                      # builda, serve o app e roda os fluxos no Chromium
+npx playwright install chromium webkit  # uma vez por máquina
+npm run e2e                            # builda, serve o app e roda nos dois motores
 ```
 
-Os fluxos E2E cobrem desenhar, desfazer/refazer, salvar, recarregar, recuperar o rascunho e apagar um quadro; colorir uma figura pelo toque e pelo teclado, guardar o progresso, salvar na galeria, completar com a mágica e desfazer; e o PWA offline real: espera o service worker controlar a página e preencher o cache, corta a internet, recarrega, confere as fontes locais, desenha, salva e abre a galeria. Outro teste bloqueia os chunks lazy para verificar a tela de emergência com o mascote e o botão **Tentar de novo**. O servidor E2E (`e2e/serve.mjs`) serve o build de produção, porque o service worker não é registrado em desenvolvimento. O CI instala o Chromium com as dependências do sistema antes de rodar.
+Os fluxos E2E cobrem desenhar, desfazer/refazer, salvar, recarregar, recuperar o rascunho e apagar um quadro; colorir uma figura pelo toque e pelo teclado, guardar o progresso, salvar na galeria, completar com a mágica e desfazer; e o PWA offline real: espera o service worker controlar a página e preencher o cache, corta a internet, recarrega, confere as fontes locais, desenha, salva e abre a galeria. Outro teste bloqueia os chunks lazy para verificar a tela de emergência com o mascote e o botão **Tentar de novo**, e um último confirma que o reset do painel dos pais apaga os dados locais, desregistra o service worker e limpa o cache offline. Tudo roda no **Chromium** e no **WebKit** (motor do Safari), em viewport de celular — 5 fluxos em cada motor. O servidor E2E (`e2e/serve.mjs`) serve o build de produção, porque o service worker não é registrado em desenvolvimento. O CI instala os dois navegadores com as dependências do sistema antes de rodar.
+
+> **Validação em aparelho real:** o WebKit automatizado não substitui um iPhone ou Android físico (área segura, instalação real e ciclo de vida do PWA variam). Antes de uma versão pública, vale conferir no aparelho: abrir o app, instalar na tela inicial, recarregar sem internet, navegar pelas três aventuras, desenhar e salvar offline, girar a tela e usar **Apagar todos os dados do app** (com internet, o app deve recarregar limpo; sem internet, só volta quando a conexão retornar).
 
 ### Qualidade
 
@@ -145,7 +147,7 @@ npm run build:pages
 
 - Sem login, anúncios, analytics ou backend.
 - Desenhos, progresso e preferências ficam no `localStorage` do navegador, com o prefixo `pinta-brayan:v1:`.
-- O botão "Apagar todos os dados do app" no painel dos pais limpa esse `localStorage`; limpar os dados do site no navegador remove também o service worker e o cache offline.
+- O botão "Apagar todos os dados do app" no painel dos pais limpa esse `localStorage`, desregistra o service worker e apaga o Cache Storage do app antes de recarregar. Como o cache offline também é removido, sem internet o app só volta a abrir quando a conexão retornar. Limpar os dados do site pelo navegador continua tendo o mesmo efeito.
 - Nenhuma requisição a serviços de terceiros: as fontes Baloo 2 e Nunito são servidas pelo próprio app (licenças OFL em `public/fonts/`) e ficam em cache para funcionar sem internet. O service worker guarda apenas os arquivos do próprio app no Cache Storage do navegador.
 
 ## 🗺️ Roadmap
