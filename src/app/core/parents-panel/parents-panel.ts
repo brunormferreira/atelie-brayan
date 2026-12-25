@@ -10,6 +10,8 @@ import {
 import { APP_INFO } from '../app-info';
 import { AudioService } from '../audio/audio.service';
 import { DialogService } from '../dialog/dialog.service';
+import { FeedbackService } from '../feedback/feedback.service';
+import { PwaService } from '../pwa/pwa.service';
 import { SettingsStore } from '../state/settings.store';
 import { StorageService } from '../storage/storage.service';
 import { focusInside, trapTabKey } from '../utils/focus';
@@ -54,6 +56,23 @@ import { SoundToggle } from '../../shared/sound-toggle/sound-toggle';
             aparelho, do jeitinho que ele deixou.
           </p>
 
+          @if (pwa.updateReady()) {
+            <div class="parents__update" role="status">
+              <span class="parents__update-copy">
+                <app-icon name="sparkles" />
+                Tem uma versão novinha pronta!
+              </span>
+              <button
+                type="button"
+                class="parents__update-btn"
+                [disabled]="pwa.updating()"
+                (click)="applyUpdate()"
+              >
+                {{ pwa.updating() ? 'Atualizando…' : 'Atualizar agora' }}
+              </button>
+            </div>
+          }
+
           <div class="parents__grid">
             <section class="parents__card">
               <h3><span aria-hidden="true">🖍️</span> Como funciona</h3>
@@ -83,11 +102,29 @@ import { SoundToggle } from '../../shared/sound-toggle/sound-toggle';
             </section>
 
             <section class="parents__card">
-              <h3><span aria-hidden="true">💾</span> Dados no aparelho</h3>
+              <h3><span aria-hidden="true">💾</span> No aparelho</h3>
               <p>
-                Desenhos e progresso usam o armazenamento local do navegador. Limpar os dados do
-                site também apaga a galeria.
+                Desenhos, progresso e preferências ficam guardados só neste aparelho. Sem internet,
+                o app continua funcionando depois da primeira visita.
               </p>
+              @if (pwa.installed()) {
+                <p class="parents__status">
+                  <app-icon name="check" />
+                  Instalado na tela inicial
+                </p>
+              } @else if (pwa.canInstall()) {
+                <button type="button" class="parents__install" (click)="install()">
+                  <app-icon name="download" />
+                  Instalar na tela inicial
+                </button>
+              } @else {
+                <p class="parents__hint">{{ pwa.installHint() }}</p>
+              }
+              @if (!pwa.online()) {
+                <p class="parents__status parents__status--offline" role="status">
+                  Sem internet agora — o app continua funcionando.
+                </p>
+              }
               <button type="button" class="parents__danger" (click)="resetData()">
                 <app-icon name="trash" />
                 Apagar todos os dados do app
@@ -104,7 +141,7 @@ import { SoundToggle } from '../../shared/sound-toggle/sound-toggle';
                 <span>Angular 22</span>
                 <span>Signals</span>
                 <span>Web Audio</span>
-                <span>PWA-ready</span>
+                <span>PWA offline</span>
               </div>
 
               @if (info.repositoryUrl || info.portfolioUrl) {
@@ -228,6 +265,50 @@ import { SoundToggle } from '../../shared/sound-toggle/sound-toggle';
       color: var(--muted);
     }
 
+    .parents__update {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px 10px 14px;
+      margin-top: 14px;
+      background: #fff8df;
+      border: 1px solid #f0d58c;
+      border-radius: 18px;
+    }
+
+    .parents__update-copy {
+      display: inline-flex;
+      gap: 7px;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .parents__update-copy app-icon {
+      width: 17px;
+      height: 17px;
+    }
+
+    .parents__update-btn {
+      min-height: 44px;
+      padding: 0 16px;
+      font-size: 0.8rem;
+      font-weight: 900;
+      color: var(--ink);
+      background: var(--sun);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      box-shadow: 0 3px 0 rgba(51, 48, 77, 0.16);
+    }
+
+    .parents__update-btn:disabled {
+      cursor: default;
+      opacity: 0.6;
+    }
+
     .parents__grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -292,6 +373,51 @@ import { SoundToggle } from '../../shared/sound-toggle/sound-toggle';
 
     .parents__card app-sound-toggle {
       margin-top: 10px;
+    }
+
+    .parents__install {
+      display: inline-flex;
+      gap: 7px;
+      align-items: center;
+      min-height: 44px;
+      padding: 8px 14px;
+      margin-top: 10px;
+      font-size: 0.8rem;
+      font-weight: 900;
+      color: var(--ink);
+      background: var(--sun);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      box-shadow: 0 3px 0 rgba(51, 48, 77, 0.16);
+    }
+
+    .parents__install app-icon {
+      width: 17px;
+      height: 17px;
+    }
+
+    .parents__card p.parents__hint {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .parents__card p.parents__status {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #146356;
+    }
+
+    .parents__status app-icon {
+      flex: 0 0 auto;
+      width: 16px;
+      height: 16px;
+    }
+
+    .parents__card p.parents__status--offline {
+      color: var(--ink-soft);
     }
 
     .parents__danger {
@@ -393,10 +519,12 @@ import { SoundToggle } from '../../shared/sound-toggle/sound-toggle';
 })
 export class ParentsPanel {
   protected readonly settings = inject(SettingsStore);
+  protected readonly pwa = inject(PwaService);
   protected readonly info = APP_INFO;
 
   private readonly audio = inject(AudioService);
   private readonly dialog = inject(DialogService);
+  private readonly feedback = inject(FeedbackService);
   private readonly storage = inject(StorageService);
 
   private readonly panel = viewChild<ElementRef<HTMLElement>>('panel');
@@ -413,6 +541,7 @@ export class ParentsPanel {
         return;
       }
 
+      this.pwa.checkForUpdate();
       this.restoreFocus ??=
         document.activeElement instanceof HTMLElement ? document.activeElement : null;
       queueMicrotask(() => focusInside(this.panel()?.nativeElement ?? null));
@@ -434,6 +563,22 @@ export class ParentsPanel {
 
   protected onKeyDown(event: KeyboardEvent): void {
     trapTabKey(event, this.panel()?.nativeElement ?? null);
+  }
+
+  protected async install(): Promise<void> {
+    this.audio.play('tap');
+    const outcome = await this.pwa.install();
+    if (outcome === 'accepted') {
+      this.feedback.showToast('App instalado!', '📲');
+    }
+  }
+
+  protected async applyUpdate(): Promise<void> {
+    this.audio.play('tap');
+    const updated = await this.pwa.applyUpdate();
+    if (!updated) {
+      this.feedback.showToast('Não deu para atualizar agora', '🙈');
+    }
   }
 
   @HostListener('document:keydown.escape')
