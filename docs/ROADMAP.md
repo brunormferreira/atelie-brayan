@@ -32,19 +32,16 @@ Este documento organiza o que já está pronto e o que vem depois. A ordem prior
 - [x] Modo estrito do TypeScript (`strict` e `strictTemplates`) em todo o projeto
 - [x] Áreas seguras horizontais respeitadas em retrato, paisagem, diálogos, galeria e seletor de figuras
 - [x] Contraste AA nos pares principais, textos com no mínimo 12px, títulos preservados para leitores de tela e rótulos de som/cor atual mais claros
+- [x] PWA offline de verdade com `@angular/service-worker`: cache do app shell, chunks lazy, ícones e fontes locais
+- [x] Fontes Baloo 2 e Nunito self-hosted (licenças OFL em `public/fonts/`), sem requisições ao Google Fonts
+- [x] Instalação na tela inicial pelo painel dos pais (prompt nativo e instruções no iOS) e aviso para ativar atualização quando uma versão nova fica pronta
+- [x] Tela offline de emergência com o mascote e botão "Tentar de novo" quando um chunk lazy não carrega
+- [x] E2E offline real no Chromium: espera o service worker e o cache, corta a internet, recarrega, confere as fontes, desenha, salva e abre a galeria
+- [x] Testes unitários do `PwaService`, da tela offline, do handler de erro de chunk e do painel dos pais (hoje são 80 testes)
 
 ## 🎯 Próximos passos
 
-### 1. PWA offline de verdade
-
-- [ ] Adicionar `@angular/service-worker` e cache do app shell
-- [ ] Estratégia de cache para as fontes do Google (ou self-host das fontes)
-- [ ] Prompt amigável de "instalar na tela inicial"
-- [ ] Tela offline com o mascote
-
-**Por quê:** o app já é local por natureza; offline fecha o ciclo e permite usar no carro/avião sem sustos.
-
-### 2. Mais conteúdo para colorir
+### 1. Mais conteúdo para colorir
 
 - [ ] Novos grupos temáticos: dinossauros, unicórnios, castelo, fundo do mar, fazenda
 - [ ] Mais veículos (moto, bicicleta, helicóptero) no grupo que já existe
@@ -54,7 +51,7 @@ Este documento organiza o que já está pronto e o que vem depois. A ordem prior
 
 **Por quê:** conteúdo é o que traz a criança de volta. A estrutura `data-region` já permite adicionar páginas sem tocar na store.
 
-### 3. Camada de adesivos
+### 2. Camada de adesivos
 
 - [ ] Arrastar e soltar adesivos sobre a figura colorida
 - [ ] Adesivos autorais em SVG (olhos, chapéus, estrelas, balões)
@@ -63,10 +60,10 @@ Este documento organiza o que já está pronto e o que vem depois. A ordem prior
 
 **Por quê:** dá agência criativa sem exigir coordenação motora fina de desenhar.
 
-### 4. Qualidade e acessibilidade
+### 3. Qualidade e acessibilidade
 
-- [x] Testes E2E com Playwright: desenhar, colorir, salvar, recarregar e apagar
-- [x] Mais testes unitários de componentes e serviços, além de casos de borda das stores (hoje são 60 testes)
+- [x] Testes E2E com Playwright: desenhar, colorir, salvar, recarregar, apagar, PWA offline real e tela de emergência
+- [x] Mais testes unitários de componentes e serviços, além de casos de borda das stores (hoje são 80 testes)
 - [x] Navegação por teclado e foco visível nas regiões, diálogos e lightbox
 - [x] Rótulos e instruções para leitores de tela nas regiões do colorir
 - [x] Revisar `prefers-reduced-motion` em confetes e animações
@@ -77,7 +74,7 @@ Este documento organiza o que já está pronto e o que vem depois. A ordem prior
 - [x] Scripts de lint e de verificação de formatação no CI
 - [ ] Testes em iOS Safari e Android Chrome reais
 
-### 5. Proteções extras para os pais
+### 4. Proteções extras para os pais
 
 - [ ] "Modo pais" com toque longo para evitar exclusões acidentais
 - [ ] Exportar/importar todas as obras em um arquivo JSON
@@ -109,6 +106,8 @@ Este documento organiza o que já está pronto e o que vem depois. A ordem prior
 - Cobertura de testes unitários e E2E já inclui stores, serviços, componentes e os fluxos principais; testes de interação em aparelhos reais (iOS Safari e Android Chrome) ainda são manuais.
 - O orçamento de estilos por componente precisou subir para acomodar as telas ricas; revisar se algum SCSS pode virar utilitário global.
 - O `ColoringArt` aplica `fill` de forma imperativa por design; se a complexidade crescer, avaliar um renderer baseado em template com `@for`.
+- O service worker só é registrado no build de produção; para testar offline localmente é preciso servir `dist/` (o `npm run e2e` já builda e serve) ou usar o app publicado.
+- O botão de apagar dados do painel limpa o `localStorage`, mas não desregistra o service worker nem apaga o cache offline; para isso é preciso limpar os dados do site no navegador.
 
 ## 📌 Critérios de "pronto" para cada entrega
 

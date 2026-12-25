@@ -16,7 +16,8 @@ Feito com **Angular 22**, **signals** e muito carinho para o Brayan, de 3 anos. 
 - **Livro de colorir** — 24 figuras desenhadas à mão em SVG, organizadas em três grupos de 8: **Clássicos** (peixinho, foguete, flor, borboleta, gatinho, casinha, sorvete e joaninha), **Veículos** (carro, trator, caminhão, escavadeira, ônibus, trem, avião e barco) e **Super-heróis** (super-herói, super-heroína, super-cãozinho, super-ursinho, robô herói, super-estrela, escudo e máscara). O seletor abre no primeiro grupo com figuras para terminar e mostra o progresso de cada grupo. Cada parte é tocável, tem progresso próprio e a cor fica guardada por figura. Inclui borracha, desfazer e o botão mágico que pinta tudo de uma vez.
 - **Galeria** — salva até 12 obras em JPEG, abre em tela cheia, permite baixar e apagar com confirmação. Nada sai do aparelho.
 - **Sons sintetizados** — todos os efeitos são gerados na hora com a Web Audio API, sem arquivos de áudio. As cores do livro tocam notas de uma escala pentatônica.
-- **Modo pais** — explicação do app, controle de som e um botão para apagar todos os dados locais.
+- **Modo pais** — explicação do app, controle de som, instalar na tela inicial, aviso e ativação de atualização e um botão para apagar todos os dados locais.
+- **PWA offline de verdade** — depois da primeira visita, o app fica guardado no aparelho (shell, três aventuras, ícones e fontes locais) e continua abrindo e funcionando sem internet. O service worker é registrado só no build de produção; no painel dos pais dá para instalar o app, ver quando há versão nova e ativar a atualização. Se um pedaço do app não carregar, uma tela de emergência com o mascote aparece no lugar de uma tela em branco.
 - **Responsivo de verdade** — pensado para celular, tablet e desktop, com áreas seguras do iOS, controles com alvos de toque de pelo menos 44px e um layout próprio para o celular deitado.
 - **Acessibilidade** — textos com pelo menos 12px, contraste AA nos pares principais, foco visível, navegação por teclado e rótulos que anunciam o estado (som e cor atual). As áreas seguras horizontais valem para retrato, paisagem, diálogos e galeria.
 
@@ -42,17 +43,21 @@ src/app/
 │   ├── dialog/            # confirmação reutilizável
 │   ├── feedback/          # confete + toasts
 │   ├── models/            # cores, traço, obra, geometria
+│   ├── offline/           # tela de emergência quando um chunk não carrega
 │   ├── parents-panel/     # painel "Para os pais"
+│   ├── pwa/               # instalação, atualização, online/offline
 │   ├── state/             # preferências globais (som)
 │   ├── storage/           # wrapper seguro de localStorage
-│   └── utils/             # canvas, SVG, foco, download, id
+│   └── utils/             # canvas, SVG, foco, download, id, erros de chunk
 ├── features/
 │   ├── home/              # vitrine com as três aventuras
 │   ├── draw/              # StudioStore + PaintCanvas + PaintDock
 │   ├── color/             # ColoringStore, páginas SVG e renderer
 │   └── gallery/           # GalleryStore + lightbox
-└── shared/                # ícones, paleta e botão de som
+└── shared/                # ícones, mascote, paleta e botão de som
 ```
+
+O build de produção também gera `ngsw-worker.js` e `ngsw.json` no destino. As fontes Baloo 2 e Nunito ficam em `public/fonts/` e a configuração de cache do service worker em `ngsw-config.json`.
 
 ### Decisões que valem destaque
 
@@ -65,6 +70,8 @@ src/app/
 - **Persistência tolerante a falhas.** Todo acesso ao `localStorage` passa por um serviço que ignora modo privado, cota cheia ou storage desabilitado. A galeria tenta salvar em JPEG e avisa quando o espaço acabou.
 - **Hash routing.** `/#/color/peixe` funciona em qualquer hospedagem estática, inclusive no GitHub Pages, sem regras de rewrite.
 - **Som sob gesto do usuário.** O `AudioContext` só nasce depois do primeiro toque, respeitando as políticas de autoplay dos navegadores.
+- **Offline de verdade.** O `@angular/service-worker` pré-carrega o app shell, os chunks lazy, as fontes locais e os ícones. A navegação usa o cache primeiro (estratégia padrão `performance`), enquanto o worker procura uma versão nova em segundo plano; quando ela fica pronta, o painel dos pais mostra o botão **Atualizar agora** e só então a página recarrega. A tela `/offline` fica no bundle inicial (rota eager), e um `withNavigationErrorHandler` redireciona para ela quando um chunk lazy falha por falta de internet ou deploy antigo.
+- **Fontes self-hosted.** Baloo 2 e Nunito são servidas pelo próprio app com `@font-face` e `font-display: swap`; nenhuma requisição ao Google Fonts é feita. As licenças OFL ficam junto dos arquivos em `public/fonts/`.
 
 ## 🚀 Rodando localmente
 
@@ -88,16 +95,16 @@ npm test          # modo watch (Vitest)
 npm run test:ci   # uma execução, útil em CI
 ```
 
-Os 60 testes unitários cobrem as stores de desenho, colorir e galeria (incluindo casos de borda), o armazenamento seguro, as preferências, o serviço de diálogo, os utilitários de foco, o canvas e as regiões SVG do colorir, o catálogo de 24 figuras e o shell do app.
+Os 80 testes unitários cobrem as stores de desenho, colorir e galeria (incluindo casos de borda), o armazenamento seguro, as preferências, o serviço de diálogo, os utilitários de foco, o canvas e as regiões SVG do colorir, o catálogo de 24 figuras, o shell do app, o `PwaService` (instalação, atualização, online/offline), a detecção de erros de chunk, a tela offline e o painel dos pais.
 
 ### Testes de ponta a ponta
 
 ```bash
 npx playwright install chromium  # uma vez por máquina
-npm run e2e                      # sobe o app e roda os fluxos no Chromium
+npm run e2e                      # builda, serve o app e roda os fluxos no Chromium
 ```
 
-Os fluxos E2E cobrem desenhar, desfazer/refazer, salvar, recarregar, recuperar o rascunho e apagar um quadro; e colorir uma figura pelo toque e pelo teclado, guardar o progresso, salvar na galeria, completar com a mágica e desfazer. O CI instala o Chromium com as dependências do sistema antes de rodar.
+Os fluxos E2E cobrem desenhar, desfazer/refazer, salvar, recarregar, recuperar o rascunho e apagar um quadro; colorir uma figura pelo toque e pelo teclado, guardar o progresso, salvar na galeria, completar com a mágica e desfazer; e o PWA offline real: espera o service worker controlar a página e preencher o cache, corta a internet, recarrega, confere as fontes locais, desenha, salva e abre a galeria. Outro teste bloqueia os chunks lazy para verificar a tela de emergência com o mascote e o botão **Tentar de novo**. O servidor E2E (`e2e/serve.mjs`) serve o build de produção, porque o service worker não é registrado em desenvolvimento. O CI instala o Chromium com as dependências do sistema antes de rodar.
 
 ### Qualidade
 
@@ -115,9 +122,9 @@ O deploy no GitHub Pages roda verificação de formatação, lint, testes unitá
 npm run build
 ```
 
-O resultado fica em `dist/paint-brayan/browser`.
+O resultado fica em `dist/paint-brayan/browser`, junto com `ngsw-worker.js` e `ngsw.json`. O service worker é registrado apenas nesse build de produção (`!isDevMode()`), para o `ng serve` não servir arquivos antigos do cache; para testar offline localmente, use `npm run e2e` ou sirva a pasta `dist/`.
 
-Para gerar a versão pronta para GitHub Pages (caminhos relativos):
+Para gerar a versão pronta para GitHub Pages (caminhos relativos, inclusive no manifesto do service worker):
 
 ```bash
 npm run build:pages
@@ -130,19 +137,21 @@ npm run build:pages
 - **Carimbos e tamanhos:** `src/app/features/draw/models/drawing.ts`
 - **Sons:** `src/app/core/audio/audio.service.ts`
 - **Nome, versão e links do painel dos pais:** `src/app/core/app-info.ts` (`repositoryUrl` já aponta para este repositório; preencha `portfolioUrl` se quiser)
-- **Cores, fontes e componentes globais:** `src/styles.scss`
+- **Cores e componentes globais:** `src/styles.scss`
+- **Fontes self-hosted:** `public/fonts/fonts.css` (arquivos `.woff2` e licenças OFL em `public/fonts/`)
+- **Cache offline do PWA:** `ngsw-config.json` (grupos `app` e `assets`)
 
 ## 🔒 Privacidade
 
 - Sem login, anúncios, analytics ou backend.
 - Desenhos, progresso e preferências ficam no `localStorage` do navegador, com o prefixo `pinta-brayan:v1:`.
-- Limpar os dados do site (ou usar o botão no painel dos pais) apaga tudo.
-- O único recurso externo são as fontes do Google Fonts.
+- O botão "Apagar todos os dados do app" no painel dos pais limpa esse `localStorage`; limpar os dados do site no navegador remove também o service worker e o cache offline.
+- Nenhuma requisição a serviços de terceiros: as fontes Baloo 2 e Nunito são servidas pelo próprio app (licenças OFL em `public/fonts/`) e ficam em cache para funcionar sem internet. O service worker guarda apenas os arquivos do próprio app no Cache Storage do navegador.
 
 ## 🗺️ Roadmap
 
-O plano de evolução (novas figuras, adesivos, PWA offline, histórias e mais) está em [`docs/ROADMAP.md`](docs/ROADMAP.md).
+O plano de evolução (novas figuras, adesivos, proteções para os pais, histórias e mais) está em [`docs/ROADMAP.md`](docs/ROADMAP.md).
 
 ## 💛 Créditos
 
-Feito com carinho para o **Brayan**. Ilustrações em SVG desenhadas à mão para este projeto, tipografia [Baloo 2](https://fonts.google.com/specimen/Baloo+2) + [Nunito](https://fonts.google.com/specimen/Nunito) e todo o som sintetizado no navegador.
+Feito com carinho para o **Brayan**. Ilustrações em SVG desenhadas à mão para este projeto, tipografia [Baloo 2](https://fonts.google.com/specimen/Baloo+2) + [Nunito](https://fonts.google.com/specimen/Nunito) self-hosted (licenças OFL em `public/fonts/`) e todo o som sintetizado no navegador.
