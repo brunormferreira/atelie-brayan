@@ -88,6 +88,77 @@ test.describe('PWA offline', () => {
   });
 });
 
+test.describe('Reset completo pelo painel dos pais', () => {
+  test('apaga dados locais, service worker e cache offline', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.getByRole('heading', { name: 'Pinta, Brayan!' })).toBeVisible();
+
+    await expect
+      .poll(
+        () =>
+          page.evaluate(async () => {
+            const registrations = await navigator.serviceWorker.getRegistrations();
+            const keys = await caches.keys();
+            return (
+              Boolean(navigator.serviceWorker.controller) &&
+              registrations.length > 0 &&
+              keys.length > 0
+            );
+          }),
+        { timeout: 30_000 },
+      )
+      .toBe(true);
+
+    // Prevent the reload from registering a fresh worker and refilling the
+    // cache before we can inspect the cleanup done by the reset.
+    await page.addInitScript(() => {
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register = () =>
+          new Promise<ServiceWorkerRegistration>(() => undefined);
+      }
+    });
+
+    await page.evaluate(() => {
+      localStorage.setItem('pinta-brayan:v1:teste', 'apagar');
+      localStorage.setItem('outro-app', 'manter');
+    });
+
+    await page.locator('.parent-link').click();
+    await expect(
+      page.getByRole('heading', { name: 'Um ateliê seguro para pequenos artistas' }),
+    ).toBeVisible();
+    await page.getByRole('button', { name: 'Apagar todos os dados do app' }).click();
+
+    const dialog = page.getByRole('alertdialog');
+    await expect(dialog).toContainText('cache offline');
+    const reloaded = page.waitForEvent('load');
+    await dialog.getByRole('button', { name: 'Apagar tudo' }).click();
+    await reloaded;
+
+    await expect(page.getByRole('heading', { name: 'Pinta, Brayan!' })).toBeVisible();
+    await expect
+      .poll(() =>
+        page.evaluate(async () => {
+          const registrations = await navigator.serviceWorker.getRegistrations();
+          return {
+            appData: localStorage.getItem('pinta-brayan:v1:teste'),
+            unrelated: localStorage.getItem('outro-app'),
+            registrations: registrations.length,
+            caches: (await caches.keys()).length,
+            controller: Boolean(navigator.serviceWorker.controller),
+          };
+        }),
+      )
+      .toEqual({
+        appData: null,
+        unrelated: 'manter',
+        registrations: 0,
+        caches: 0,
+        controller: false,
+      });
+  });
+});
+
 test.describe('Tela offline de emergência', () => {
   test.use({ serviceWorkers: 'block' });
 

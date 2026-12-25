@@ -17,6 +17,10 @@ export default defineConfig({
       name: 'chromium',
       use: { ...devices['Desktop Chrome'], viewport: { width: 390, height: 844 } },
     },
+    {
+      name: 'webkit',
+      use: { ...devices['Desktop Safari'], viewport: { width: 390, height: 844 } },
+    },
   ],
   webServer: {
     // The E2E suite serves the production build so the service worker,
