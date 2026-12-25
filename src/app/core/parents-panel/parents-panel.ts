@@ -11,7 +11,7 @@ import { APP_INFO } from '../app-info';
 import { AudioService } from '../audio/audio.service';
 import { DialogService } from '../dialog/dialog.service';
 import { FeedbackService } from '../feedback/feedback.service';
-import { PwaService } from '../pwa/pwa.service';
+import { PAGE_RELOAD, PwaService } from '../pwa/pwa.service';
 import { SettingsStore } from '../state/settings.store';
 import { StorageService } from '../storage/storage.service';
 import { focusInside, trapTabKey } from '../utils/focus';
@@ -526,6 +526,7 @@ export class ParentsPanel {
   private readonly dialog = inject(DialogService);
   private readonly feedback = inject(FeedbackService);
   private readonly storage = inject(StorageService);
+  private readonly reload = inject(PAGE_RELOAD);
 
   private readonly panel = viewChild<ElementRef<HTMLElement>>('panel');
   private restoreFocus: HTMLElement | null = null;
@@ -595,7 +596,7 @@ export class ParentsPanel {
     const confirmed = await this.dialog.confirm({
       title: 'Apagar tudo?',
       message:
-        'Todos os desenhos, o quadro em andamento e o progresso das figuras serão apagados deste aparelho.',
+        'Todos os desenhos, o quadro em andamento, o progresso das figuras, as preferências e o cache offline serão apagados deste aparelho. Se estiver sem internet, o app só abre de novo quando a conexão voltar.',
       emoji: '🧹',
       confirmLabel: 'Apagar tudo',
       cancelLabel: 'Cancelar',
@@ -607,6 +608,7 @@ export class ParentsPanel {
     }
 
     this.storage.clearAppData();
-    window.location.reload();
+    await this.pwa.clearOfflineData();
+    this.reload();
   }
 }

@@ -1,7 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { SwUpdate, VersionEvent } from '@angular/service-worker';
 import { Subject } from 'rxjs';
-import { PAGE_RELOAD } from '../pwa/pwa.service';
+import { DialogService } from '../dialog/dialog.service';
+import { PAGE_RELOAD, PwaService } from '../pwa/pwa.service';
 import { SettingsStore } from '../state/settings.store';
 import { ParentsPanel } from './parents-panel';
 
@@ -97,6 +98,42 @@ describe('ParentsPanel', () => {
     fixture.detectChanges();
 
     expect(sw.activateUpdate).toHaveBeenCalledOnce();
+    expect(reload).toHaveBeenCalledOnce();
+  });
+
+  it('clears local and offline data only after confirmation and waits before reloading', async () => {
+    const dialog = TestBed.inject(DialogService);
+    const pwa = TestBed.inject(PwaService);
+    let finishCleanup: () => void = () => undefined;
+    const clearOffline = vi
+      .spyOn(pwa, 'clearOfflineData')
+      .mockReturnValue(new Promise<void>((resolve) => (finishCleanup = resolve)));
+    localStorage.setItem('pinta-brayan:v1:drawing', '{"traços":1}');
+    localStorage.setItem('outro-app', 'fica');
+
+    const button = fixture.nativeElement.querySelector('.parents__danger') as HTMLButtonElement;
+    button.click();
+    fixture.detectChanges();
+
+    expect(dialog.request()?.message).toContain('cache offline');
+    dialog.resolve(false);
+    await flush();
+    expect(clearOffline).not.toHaveBeenCalled();
+    expect(reload).not.toHaveBeenCalled();
+    expect(localStorage.getItem('pinta-brayan:v1:drawing')).not.toBeNull();
+
+    button.click();
+    fixture.detectChanges();
+    dialog.resolve(true);
+    await flush();
+
+    expect(localStorage.getItem('pinta-brayan:v1:drawing')).toBeNull();
+    expect(localStorage.getItem('outro-app')).toBe('fica');
+    expect(clearOffline).toHaveBeenCalledOnce();
+    expect(reload).not.toHaveBeenCalled();
+
+    finishCleanup();
+    await flush();
     expect(reload).toHaveBeenCalledOnce();
   });
 

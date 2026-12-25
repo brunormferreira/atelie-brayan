@@ -16,6 +16,24 @@ export const PAGE_RELOAD = new InjectionToken<() => void>('Page reload', {
   factory: () => () => window.location.reload(),
 });
 
+/** Service worker container; injectable so the offline reset can be tested. */
+export const SERVICE_WORKER_CONTAINER = new InjectionToken<ServiceWorkerContainer | null>(
+  'Service worker container',
+  {
+    providedIn: 'root',
+    factory: () =>
+      typeof navigator !== 'undefined' && 'serviceWorker' in navigator
+        ? navigator.serviceWorker
+        : null,
+  },
+);
+
+/** Browser Cache Storage; injectable so the offline reset can be tested. */
+export const CACHE_STORAGE = new InjectionToken<CacheStorage | null>('Cache storage', {
+  providedIn: 'root',
+  factory: () => (typeof caches === 'undefined' ? null : caches),
+});
+
 /** Chromium's install prompt event; not yet part of the standard DOM types. */
 export interface InstallPromptEvent extends Event {
   readonly platforms: readonly string[];
@@ -55,6 +73,8 @@ export class PwaService {
   private readonly sw = inject(SwUpdate, { optional: true });
   private readonly destroyRef = inject(DestroyRef);
   private readonly reload = inject(PAGE_RELOAD);
+  private readonly swContainer = inject(SERVICE_WORKER_CONTAINER);
+  private readonly cacheStorage = inject(CACHE_STORAGE);
   private readonly window = inject(DOCUMENT).defaultView;
   private readonly ios = isIosDevice(
     this.window?.navigator.userAgent ?? '',
@@ -157,6 +177,32 @@ export class PwaService {
       this.updateReady.set(false);
       this.updating.set(false);
       return false;
+    }
+  }
+
+  /**
+   * Unregisters the app workers and removes every cached file so a full reset
+   * leaves nothing behind. Browser restrictions never make this throw.
+   */
+  async clearOfflineData(): Promise<void> {
+    const container = this.swContainer;
+    if (container) {
+      try {
+        const registrations = await container.getRegistrations();
+        await Promise.allSettled(registrations.map((registration) => registration.unregister()));
+      } catch {
+        // Keep going: cache and local data still need to be removed.
+      }
+    }
+
+    const storage = this.cacheStorage;
+    if (storage) {
+      try {
+        const keys = await storage.keys();
+        await Promise.allSettled(keys.map((key) => storage.delete(key)));
+      } catch {
+        // A partial cleanup must never block the reload after a reset.
+      }
     }
   }
 

@@ -2,11 +2,13 @@ import { TestBed } from '@angular/core/testing';
 import { SwUpdate, VersionEvent } from '@angular/service-worker';
 import { Subject } from 'rxjs';
 import {
+  CACHE_STORAGE,
   InstallPromptEvent,
   isIosDevice,
   isStandaloneDisplay,
   PAGE_RELOAD,
   PwaService,
+  SERVICE_WORKER_CONTAINER,
 } from './pwa.service';
 
 function installEvent(outcome: 'accepted' | 'dismissed') {
@@ -205,6 +207,75 @@ describe('PwaService', () => {
     await expect(service.applyUpdate()).resolves.toBe(false);
     expect(service.updateReady()).toBe(false);
     expect(service.updating()).toBe(false);
+  });
+
+  it('unregisters every worker and deletes every cache when clearing offline data', async () => {
+    const unregisterA = vi.fn().mockResolvedValue(true);
+    const unregisterB = vi.fn().mockResolvedValue(true);
+    const swContainer = {
+      getRegistrations: vi
+        .fn()
+        .mockResolvedValue([
+          { unregister: unregisterA },
+          { unregister: unregisterB },
+        ] as unknown as ServiceWorkerRegistration[]),
+    } as unknown as ServiceWorkerContainer;
+    const cacheStorage = {
+      keys: vi.fn().mockResolvedValue(['ngsw:/:app:cache', 'ngsw:/:assets:cache']),
+      delete: vi.fn().mockResolvedValue(true),
+    } as unknown as CacheStorage;
+
+    TestBed.configureTestingModule({
+      providers: [
+        { provide: SERVICE_WORKER_CONTAINER, useValue: swContainer },
+        { provide: CACHE_STORAGE, useValue: cacheStorage },
+      ],
+    });
+    const service = TestBed.inject(PwaService);
+
+    await expect(service.clearOfflineData()).resolves.toBeUndefined();
+
+    expect(unregisterA).toHaveBeenCalledOnce();
+    expect(unregisterB).toHaveBeenCalledOnce();
+    expect(cacheStorage.delete).toHaveBeenCalledWith('ngsw:/:app:cache');
+    expect(cacheStorage.delete).toHaveBeenCalledWith('ngsw:/:assets:cache');
+    expect(cacheStorage.delete).toHaveBeenCalledTimes(2);
+  });
+
+  it('still clears caches when the worker list fails and never throws on cache errors', async () => {
+    const cacheStorage = {
+      keys: vi.fn().mockResolvedValue(['ngsw:/:app:cache']),
+      delete: vi.fn().mockResolvedValue(true),
+    } as unknown as CacheStorage;
+    const swContainer = {
+      getRegistrations: vi.fn().mockRejectedValue(new Error('negado')),
+    } as unknown as ServiceWorkerContainer;
+
+    TestBed.configureTestingModule({
+      providers: [
+        { provide: SERVICE_WORKER_CONTAINER, useValue: swContainer },
+        { provide: CACHE_STORAGE, useValue: cacheStorage },
+      ],
+    });
+    const service = TestBed.inject(PwaService);
+
+    await expect(service.clearOfflineData()).resolves.toBeUndefined();
+    expect(cacheStorage.delete).toHaveBeenCalledWith('ngsw:/:app:cache');
+
+    vi.mocked(cacheStorage.keys).mockRejectedValueOnce(new Error('cache indisponível'));
+    await expect(service.clearOfflineData()).resolves.toBeUndefined();
+  });
+
+  it('ignores unavailable worker and cache storage while clearing offline data', async () => {
+    TestBed.configureTestingModule({
+      providers: [
+        { provide: SERVICE_WORKER_CONTAINER, useValue: null },
+        { provide: CACHE_STORAGE, useValue: null },
+      ],
+    });
+    const service = TestBed.inject(PwaService);
+
+    await expect(service.clearOfflineData()).resolves.toBeUndefined();
   });
 
   it('cleans up window listeners when the injector is destroyed', () => {
