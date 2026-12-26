@@ -148,7 +148,7 @@ test.describe('Pinta, Brayan!', () => {
     await expect(page).toHaveURL(/#\/atividades$/);
     await expect(page.getByRole('heading', { name: 'Brincar de pensar' })).toBeVisible();
     await expect(page.locator('.activity-card')).toHaveCount(4);
-    await expect(page.locator('.activities__note')).toContainText('0 de 14 desafios concluídos');
+    await expect(page.locator('.activities__note')).toContainText('0 de 17 desafios concluídos');
 
     // Ligar pares: um erro tranquilo, acertos e o desenho da linha.
     await page.locator('.activity-card').filter({ hasText: 'Quem combina?' }).click();
@@ -248,6 +248,15 @@ test.describe('Pinta, Brayan!', () => {
     await expect(trace).toHaveClass(/trace__board--done/);
     await expect(page.locator('.activity-done')).toContainText('A abelha chegou à flor');
 
+    // Um dos novos caminhos: a joaninha até a folha com o caminho guiado.
+    await expect(page.locator('.activity-step')).toHaveCount(6);
+    await page.getByRole('link', { name: 'Desafio 6: Joaninha e a folha' }).click();
+    await expect(page).toHaveURL(/#\/atividades\/caminho\/folha$/);
+    await expect(page.locator('.activity__prompt h2')).toHaveText('Joaninha e a folha');
+    await page.getByRole('button', { name: 'Mostrar o caminho' }).click();
+    await expect(page.locator('.trace__board')).toHaveClass(/trace__board--done/);
+    await expect(page.locator('.activity-done')).toContainText('A joaninha pousou na folha!');
+
     // Contar até 5: ligar cada grupo ao numeral.
     await page.goto('/#/atividades/conte/ate-5');
     await expect(page.getByRole('heading', { name: 'Conte e ligue' })).toBeVisible();
@@ -262,7 +271,7 @@ test.describe('Pinta, Brayan!', () => {
 
     // O seletor mostra o resumo guardado, mesmo depois de recarregar.
     await page.goto('/#/atividades');
-    await expect(page.locator('.activities__note')).toContainText('5 de 14 desafios concluídos');
+    await expect(page.locator('.activities__note')).toContainText('6 de 17 desafios concluídos');
     await expect(page.locator('.activity-card').filter({ hasText: 'Quem combina?' })).toContainText(
       '1 de 3',
     );
@@ -270,9 +279,9 @@ test.describe('Pinta, Brayan!', () => {
       page.locator('.activity-card').filter({ hasText: 'Ligue os números' }),
     ).toContainText('2 de 6');
     await page.reload();
-    await expect(page.locator('.activities__note')).toContainText('5 de 14 desafios concluídos');
+    await expect(page.locator('.activities__note')).toContainText('6 de 17 desafios concluídos');
     await expect(page.locator('.activity-card').filter({ hasText: 'Siga a linha' })).toContainText(
-      '1 de 3',
+      '2 de 6',
     );
 
     // Recomeçar as brincadeiras zera o progresso dos desafios, sem apagar o resto.
@@ -281,13 +290,13 @@ test.describe('Pinta, Brayan!', () => {
     await expect(dialog).toContainText('Seus desenhos e as cores das figuras continuam guardados');
     await dialog.getByRole('button', { name: 'Recomeçar', exact: true }).click();
     await expect(dialog).toBeHidden();
-    await expect(page.locator('.activities__note')).toContainText('0 de 14 desafios concluídos');
+    await expect(page.locator('.activities__note')).toContainText('0 de 17 desafios concluídos');
     await expect(
       page.locator('.activity-card').filter({ hasText: 'Ligue os números' }),
     ).toContainText('Começar');
     await expect(page.getByRole('button', { name: 'Recomeçar as brincadeiras' })).toHaveCount(0);
     await page.reload();
-    await expect(page.locator('.activities__note')).toContainText('0 de 14 desafios concluídos');
+    await expect(page.locator('.activities__note')).toContainText('0 de 17 desafios concluídos');
     await expect(page.locator('.activity-card').filter({ hasText: 'Quem combina?' })).toContainText(
       'Começar',
     );
