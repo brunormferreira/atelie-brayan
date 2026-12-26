@@ -4,7 +4,7 @@
  */
 export const APP_INFO = {
   name: 'Pinta, Brayan!',
-  version: '1.2.1',
+  version: '1.3.0',
   author: 'Brayan’s family',
   repositoryUrl: 'https://github.com/brunormferreira/atelie-brayan',
   portfolioUrl: '',
