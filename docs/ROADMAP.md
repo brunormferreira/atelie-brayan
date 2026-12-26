@@ -51,6 +51,27 @@ Este documento organiza o que já está pronto e o que vem depois. A ordem prior
 - [x] Atualização preserva os dados locais; fluxo coberto por testes unitários e E2E entre duas versões no Chromium e no WebKit
 - [x] Testes unitários do fluxo de atualização (hoje são 91 testes)
 
+## ✅ Concluído — Atividades de cognição (MVP)
+
+- [x] Quarta aventura **Brincar de pensar** na home, exibindo desafios feitos e atividades completas
+- [x] Rota própria `/atividades`, com seletor de 4 atividades e 14 desafios que retoma o primeiro desafio em aberto
+- [x] **Quem combina?** (3 desafios de ligar pares) e **Conte e ligue** (contar grupinhos e ligar ao numeral, até 3 e até 5)
+- [x] **Ligue os números**: conectar 1 → 2 → 3 → 4 → 5 para revelar seis desenhos (casinha, foguete, barquinho, peixinho, gatinho e balão), com "Mostrar o caminho"
+- [x] **Siga a linha**: tracejar 3 caminhos curvos com Pointer Events, tolerância proporcional ao tabuleiro, suavização Catmull-Rom e "Mostrar o caminho" (instantâneo com `prefers-reduced-motion`)
+- [x] Feedback calmo sem placar, cronômetro ou som de erro; tentativa que não combina volta e pode ser repetida; progresso local idempotente e sanitizado em `pinta-brayan:v1:activities:progress`
+- [x] Botão **Recomeçar as brincadeiras** no seletor, com confirmação, zerando só o progresso dos desafios e preservando desenhos, cores e galeria
+- [x] Testes unitários de catálogo, geometria, store, tabuleiros e páginas (hoje são 129) e E2E dos quatro tipos nos dois motores, incluindo teclado, recarregar, reset do progresso e offline
+
+## 🚀 Próxima entrega de infraestrutura
+
+### Fluxo de release por tag
+
+- [ ] Disparar o deploy do GitHub Pages por `push` de tags `v*` (mantendo o disparo manual)
+- [ ] Gerar a versão do app a partir da tag no build (fim do bump manual em `package.json`/`app-info.ts`)
+- [ ] Manter os checks antes do deploy e validar o fluxo com a próxima tag
+
+**Por quê:** a tag vira a fonte da verdade da versão publicada e do commit implantado; sem tag nova, nada é publicado. A implementação envolve o workflow `.github/workflows/deploy-pages.yml`, um script que resolve a tag e gera a versão para o build, e `APP_INFO.version` lendo esse valor.
+
 ## 🎯 Próximos passos
 
 ### 1. Mais conteúdo para colorir
@@ -72,10 +93,38 @@ Este documento organiza o que já está pronto e o que vem depois. A ordem prior
 
 **Por quê:** dá agência criativa sem exigir coordenação motora fina de desenhar.
 
-### 3. Qualidade e acessibilidade
+### 3. Atividades de cognição (inspiração Montessori) — próximos ciclos
 
-- [x] Testes E2E com Playwright no Chromium e no WebKit: desenhar, colorir, salvar, recarregar, apagar, reset completo, PWA offline real, atualização sem reinstalar entre duas versões e tela de emergência
-- [x] Mais testes unitários de componentes e serviços, além de casos de borda das stores (hoje são 91 testes)
+O MVP de ligar pares, ligar números, seguir caminhos e contar/ligar quantidades já está no ar. Para os próximos ciclos, mantendo a mesma calma e o mesmo cuidado com o erro, ficam:
+
+- [ ] **Classificar e guardar:** agrupar por cor, tamanho ou categoria em "potes" grandes, tocando ou arrastando para o lugar certo
+- [ ] **Sequências e noções básicas:** completar sequências simples (1-2-1-2), ordenar do menor ao maior, igual/diferente, dentro/fora
+- [ ] Mais desafios nos quatro tipos já existentes (novos pares, desenhos, caminhos e contagens)
+- [ ] Instrução também por ícone/som e novos temas visuais nos tabuleiros, sem depender só de texto ou cor
+
+**Princípios Montessori e de UX infantil (já aplicados no MVP):**
+
+- [x] Controle do erro na própria atividade: peça que não combina volta com calma, sem som de erro, "xis" ou perda de progresso; errar vira nova tentativa
+- [x] Uma atividade por tela, texto mínimo e instrução curta; a criança escolhe e repete quando quiser
+- [x] Do concreto ao abstrato, com poucos elementos no começo e uma habilidade isolada por atividade
+- [x] Alvos de toque bem maiores que 44px para pontos/linhas, tolerância generosa no tracejo e alternativa por teclado/toque
+- [x] Feedback suave por som, brilho e movimento, respeitando `prefers-reduced-motion` e sem depender só de cor
+- [x] Progresso guardado só no aparelho com o prefixo `pinta-brayan:v1:`, compatível com os dados já existentes
+
+**Arquitetura entregue:**
+
+- [x] Nova rota lazy (`/atividades`) e card como quarta aventura na home
+- [x] Catálogo declarativo de atividades (tipo, instrução, elementos) separado dos componentes de apresentação
+- [x] Store própria (`ActivitiesStore`) com signals, persistência à prova de falhas e testes de progresso
+- [x] SVG inline + Pointer Events para conectar/tracejar; sons no `AudioService`; nenhum recurso externo
+- [x] Testes unitários de catálogo/store/componentes e E2E dos tipos de atividade no Chromium e no WebKit, incluindo offline e recarregar
+
+**Por quê:** amplia o app de "criar" para "brincar de pensar", com atividades adequadas à idade, offline, acessíveis e alinhadas ao cuidado de não frustrar a criança.
+
+### 4. Qualidade e acessibilidade
+
+- [x] Testes E2E com Playwright no Chromium e no WebKit: desenhar, colorir, salvar, recarregar, apagar, brincar de pensar (pares, números, tracejo e contagem), reset completo, PWA offline real, atualização sem reinstalar entre duas versões e tela de emergência
+- [x] Mais testes unitários de componentes e serviços, além de casos de borda das stores (hoje são 129 testes)
 - [x] Navegação por teclado e foco visível nas regiões, diálogos e lightbox
 - [x] Rótulos e instruções para leitores de tela nas regiões do colorir
 - [x] Revisar `prefers-reduced-motion` em confetes e animações
@@ -86,7 +135,7 @@ Este documento organiza o que já está pronto e o que vem depois. A ordem prior
 - [x] Scripts de lint e de verificação de formatação no CI
 - [ ] Testes em iOS Safari e Android Chrome reais (a suíte roda em Chromium e WebKit com viewport móvel, mas ainda falta validação em aparelho físico)
 
-### 4. Proteções extras para os pais
+### 5. Proteções extras para os pais
 
 - [ ] "Modo pais" com toque longo para evitar exclusões acidentais
 - [ ] Exportar/importar todas as obras em um arquivo JSON
