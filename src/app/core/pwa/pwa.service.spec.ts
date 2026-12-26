@@ -22,6 +22,10 @@ function installEvent(outcome: 'accepted' | 'dismissed') {
   return { event: event as InstallPromptEvent, prompt };
 }
 
+function setVisibility(state: DocumentVisibilityState): void {
+  Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => state });
+}
+
 function setupWithWorker() {
   const updates = new Subject<VersionEvent>();
   const sw = {
@@ -78,6 +82,10 @@ describe('Pwa helpers', () => {
 });
 
 describe('PwaService', () => {
+  afterEach(() => {
+    Reflect.deleteProperty(document, 'visibilityState');
+  });
+
   it('captures the install prompt and installs when accepted', async () => {
     TestBed.configureTestingModule({});
     const service = TestBed.inject(PwaService);
@@ -152,7 +160,11 @@ describe('PwaService', () => {
     TestBed.configureTestingModule({});
     const service = TestBed.inject(PwaService);
 
-    expect(() => service.checkForUpdate()).not.toThrow();
+    expect(() => {
+      service.checkForUpdate();
+      document.dispatchEvent(new Event('visibilitychange'));
+      window.dispatchEvent(new Event('online'));
+    }).not.toThrow();
     await expect(service.applyUpdate()).resolves.toBe(false);
     expect(service.updateReady()).toBe(false);
     expect(service.updating()).toBe(false);
@@ -160,6 +172,9 @@ describe('PwaService', () => {
 
   it('flags updates when the worker reports a ready version', async () => {
     const { service, sw, updates } = setupWithWorker();
+
+    // Booting the app already triggers an automatic check.
+    expect(sw.checkForUpdate).toHaveBeenCalledOnce();
 
     updates.next({ type: 'VERSION_DETECTED', version: { hash: 'v1' } });
     expect(service.updateReady()).toBe(false);
@@ -172,11 +187,41 @@ describe('PwaService', () => {
     expect(service.updateReady()).toBe(true);
 
     service.checkForUpdate();
-    expect(sw.checkForUpdate).toHaveBeenCalledOnce();
+    expect(sw.checkForUpdate).toHaveBeenCalledTimes(2);
 
     sw.checkForUpdate.mockRejectedValueOnce(new Error('offline'));
     service.checkForUpdate();
     await Promise.resolve();
+  });
+
+  it('checks for updates when returning from background and when back online', () => {
+    const { sw } = setupWithWorker();
+    expect(sw.checkForUpdate).toHaveBeenCalledOnce();
+
+    vi.mocked(sw.checkForUpdate).mockClear();
+
+    setVisibility('hidden');
+    document.dispatchEvent(new Event('visibilitychange'));
+    expect(sw.checkForUpdate).not.toHaveBeenCalled();
+
+    setVisibility('visible');
+    document.dispatchEvent(new Event('visibilitychange'));
+    expect(sw.checkForUpdate).toHaveBeenCalledOnce();
+
+    window.dispatchEvent(new Event('offline'));
+    window.dispatchEvent(new Event('online'));
+    expect(sw.checkForUpdate).toHaveBeenCalledTimes(2);
+  });
+
+  it('stops checking for updates after the injector is destroyed', () => {
+    const { sw } = setupWithWorker();
+    vi.mocked(sw.checkForUpdate).mockClear();
+
+    TestBed.resetTestingModule();
+    window.dispatchEvent(new Event('online'));
+    document.dispatchEvent(new Event('visibilitychange'));
+
+    expect(sw.checkForUpdate).not.toHaveBeenCalled();
   });
 
   it('activates a ready update and reloads the page', async () => {

@@ -76,6 +76,7 @@ export class PwaService {
   private readonly swContainer = inject(SERVICE_WORKER_CONTAINER);
   private readonly cacheStorage = inject(CACHE_STORAGE);
   private readonly window = inject(DOCUMENT).defaultView;
+  private readonly document = inject(DOCUMENT);
   private readonly ios = isIosDevice(
     this.window?.navigator.userAgent ?? '',
     this.window?.navigator.platform ?? '',
@@ -102,6 +103,7 @@ export class PwaService {
 
   constructor() {
     const win = this.window;
+    const doc = this.document;
 
     if (win) {
       win.addEventListener('beforeinstallprompt', this.onInstallPrompt);
@@ -117,12 +119,21 @@ export class PwaService {
       });
     }
 
+    doc.addEventListener('visibilitychange', this.onVisibilityChange);
+    this.destroyRef.onDestroy(() => {
+      doc.removeEventListener('visibilitychange', this.onVisibilityChange);
+    });
+
     if (this.sw?.isEnabled) {
       this.sw.versionUpdates.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((event) => {
         if (event.type === 'VERSION_READY') {
           this.updateReady.set(true);
         }
       });
+
+      // Check right away; while the worker is still registering, SwUpdate
+      // waits for it to control the page before sending the request.
+      this.checkForUpdate();
     }
   }
 
@@ -220,9 +231,16 @@ export class PwaService {
 
   private readonly onOnline = (): void => {
     this.online.set(true);
+    this.checkForUpdate();
   };
 
   private readonly onOffline = (): void => {
     this.online.set(false);
+  };
+
+  private readonly onVisibilityChange = (): void => {
+    if (this.document.visibilityState !== 'hidden') {
+      this.checkForUpdate();
+    }
   };
 }
