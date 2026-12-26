@@ -43,6 +43,14 @@ Este documento organiza o que já está pronto e o que vem depois. A ordem prior
 - [x] Reset completo pelo painel dos pais: limpa o `localStorage`, desregistra o service worker e apaga o Cache Storage, com confirmação e aviso sobre o modo offline
 - [x] Testes unitários do `PwaService`, da tela offline, do handler de erro de chunk e do painel dos pais (hoje são 84 testes)
 
+## ✅ Concluído — v1.2.1
+
+- [x] Checagem automática de atualização ao abrir o app, ao voltar do segundo plano e ao recuperar a internet
+- [x] Aviso "Nova versão pronta!" na tela inicial, fora do painel dos pais, com botão "Atualizar agora"
+- [x] Ativação automática segura quando a tela inicial fica ociosa, sem interromper desenho ou colorir e sem reinstalar
+- [x] Atualização preserva os dados locais; fluxo coberto por testes unitários e E2E entre duas versões no Chromium e no WebKit
+- [x] Testes unitários do fluxo de atualização (hoje são 91 testes)
+
 ## 🎯 Próximos passos
 
 ### 1. Mais conteúdo para colorir
@@ -66,8 +74,8 @@ Este documento organiza o que já está pronto e o que vem depois. A ordem prior
 
 ### 3. Qualidade e acessibilidade
 
-- [x] Testes E2E com Playwright no Chromium e no WebKit: desenhar, colorir, salvar, recarregar, apagar, reset completo, PWA offline real e tela de emergência
-- [x] Mais testes unitários de componentes e serviços, além de casos de borda das stores (hoje são 84 testes)
+- [x] Testes E2E com Playwright no Chromium e no WebKit: desenhar, colorir, salvar, recarregar, apagar, reset completo, PWA offline real, atualização sem reinstalar entre duas versões e tela de emergência
+- [x] Mais testes unitários de componentes e serviços, além de casos de borda das stores (hoje são 91 testes)
 - [x] Navegação por teclado e foco visível nas regiões, diálogos e lightbox
 - [x] Rótulos e instruções para leitores de tela nas regiões do colorir
 - [x] Revisar `prefers-reduced-motion` em confetes e animações
