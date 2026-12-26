@@ -29,6 +29,26 @@
     </div>
   </header>
 
+  @if (pwa.updateReady()) {
+    <section class="home__update" role="status" aria-live="polite">
+      <span class="home__update-icon" aria-hidden="true">
+        <app-icon name="sparkles" />
+      </span>
+      <div class="home__update-copy">
+        <strong>Nova versão pronta!</strong>
+        <span>Seus desenhos continuam guardados. Atualize sem reinstalar.</span>
+      </div>
+      <button
+        type="button"
+        class="home__update-btn"
+        [disabled]="pwa.updating()"
+        (click)="applyUpdate()"
+      >
+        {{ pwa.updating() ? 'Atualizando…' : 'Atualizar agora' }}
+      </button>
+    </section>
+  }
+
   <section class="home__hero">
     <div class="home__copy">
       <p class="home__eyebrow">Oi, Brayan! <span aria-hidden="true">👋</span></p>

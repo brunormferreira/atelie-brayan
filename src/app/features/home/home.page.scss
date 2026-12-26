@@ -195,6 +195,106 @@
 }
 
 /* --------------------------------------------------------------------------
+   Update notice
+   -------------------------------------------------------------------------- */
+
+.home__update {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  align-items: center;
+  width: min(calc(100% - clamp(32px, 7vw, 80px)), 1240px);
+  padding: 10px 12px 10px 14px;
+  margin: clamp(12px, 2vw, 20px) auto 0;
+  background: #fff8df;
+  border: 2px solid #f0d58c;
+  border-radius: 22px;
+  box-shadow: 0 4px 0 rgba(51, 48, 77, 0.08);
+  animation: home-update-in 340ms var(--ease-bounce) both;
+}
+
+.home__update-icon {
+  display: grid;
+  flex: 0 0 auto;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  color: var(--ink);
+  background: var(--sun);
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  box-shadow: 0 3px 0 rgba(51, 48, 77, 0.14);
+}
+
+.home__update-icon app-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.home__update-copy {
+  display: flex;
+  flex: 1 1 190px;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.home__update-copy strong {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.home__update-copy span {
+  margin-top: 2px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink-soft);
+}
+
+.home__update-btn {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 0 16px;
+  margin-left: auto;
+  font-size: 0.82rem;
+  font-weight: 900;
+  color: var(--ink);
+  background: var(--sun);
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  box-shadow: 0 3px 0 rgba(51, 48, 77, 0.16);
+  transition:
+    transform 150ms var(--ease-bounce),
+    box-shadow 150ms var(--ease-out);
+}
+
+.home__update-btn:hover {
+  transform: translateY(-2px);
+}
+
+.home__update-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 rgba(51, 48, 77, 0.16);
+}
+
+.home__update-btn:disabled {
+  cursor: default;
+  opacity: 0.6;
+  transform: none;
+}
+
+@keyframes home-update-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+}
+
+/* --------------------------------------------------------------------------
    Hero
    -------------------------------------------------------------------------- */
 
