@@ -57,7 +57,7 @@ describe('ActivityPickerPage', () => {
     expect(links[2]?.getAttribute('href')).toBe('/atividades/caminho/flor');
     expect(links[3]?.getAttribute('href')).toBe('/atividades/conte/ate-3');
     expect(links.every((link) => link.textContent?.includes('Começar'))).toBe(true);
-    expect(fixture.nativeElement.textContent).toContain('0 de 14 desafios concluídos');
+    expect(fixture.nativeElement.textContent).toContain('0 de 17 desafios concluídos');
 
     const navigate = vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
     links[0]?.click();
@@ -73,7 +73,7 @@ describe('ActivityPickerPage', () => {
     const first = cards()[0]!;
     expect(first.querySelector('.activity-card__status')?.textContent).toContain('2 de 3');
     expect(first.getAttribute('href')).toBe('/atividades/pares/cantinhos');
-    expect(fixture.nativeElement.textContent).toContain('2 de 14 desafios concluídos');
+    expect(fixture.nativeElement.textContent).toContain('2 de 17 desafios concluídos');
 
     store.complete('pares', 'cantinhos');
     fixture.detectChanges();
@@ -120,7 +120,7 @@ describe('ActivityPickerPage', () => {
     expect(store.totalCompleted()).toBe(0);
     expect(store.completed()).toEqual({ pares: [], numeros: [], caminho: [], conte: [] });
     expect(resetButton()).toBeNull();
-    expect(fixture.nativeElement.textContent).toContain('0 de 14 desafios concluídos');
+    expect(fixture.nativeElement.textContent).toContain('0 de 17 desafios concluídos');
     expect(cards().every((card) => card.textContent?.includes('Começar'))).toBe(true);
     expect(cards()[1]?.getAttribute('href')).toBe('/atividades/numeros/casinha');
     expect(audio.play).toHaveBeenCalledWith('clear');

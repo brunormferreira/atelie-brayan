@@ -17,11 +17,11 @@ function activitiesOfType<T extends Activity['type']>(type: T): Extract<Activity
 }
 
 describe('catálogo de atividades', () => {
-  it('tem quatro atividades e quatorze desafios', () => {
+  it('tem quatro atividades e dezessete desafios', () => {
     expect(ACTIVITY_IDS).toEqual(['pares', 'numeros', 'caminho', 'conte']);
     expect(ACTIVITIES.map((activity) => activity.id)).toEqual([...ACTIVITY_IDS]);
-    expect(TOTAL_CHALLENGES).toBe(14);
-    expect(ACTIVITIES.map((activity) => activity.challenges.length)).toEqual([3, 6, 3, 2]);
+    expect(TOTAL_CHALLENGES).toBe(17);
+    expect(ACTIVITIES.map((activity) => activity.challenges.length)).toEqual([3, 6, 6, 2]);
   });
 
   it('mantém ids de atividade e de desafio únicos', () => {
@@ -95,12 +95,22 @@ describe('catálogo de atividades', () => {
     }
   });
 
-  it('desenha caminhos com pelo menos dois pontos e margem de segurança', () => {
+  it('desenha caminhos em complexidade crescente com margem de segurança', () => {
     const trace: TraceActivity[] = activitiesOfType('trace');
     expect(trace).toHaveLength(1);
+    expect(trace[0]!.challenges.map((challenge) => challenge.id)).toEqual([
+      'flor',
+      'osso',
+      'lua',
+      'mar',
+      'cenoura',
+      'folha',
+    ]);
 
+    const waypointCounts: number[] = [];
     for (const challenge of trace[0]!.challenges) {
       expect(challenge.waypoints.length).toBeGreaterThanOrEqual(2);
+      waypointCounts.push(challenge.waypoints.length);
       expect(challenge.fromEmoji.length).toBeGreaterThan(0);
       expect(challenge.toEmoji.length).toBeGreaterThan(0);
       for (const point of challenge.waypoints) {
@@ -110,6 +120,7 @@ describe('catálogo de atividades', () => {
         expect(point.y).toBeLessThan(95);
       }
     }
+    expect(waypointCounts).toEqual([...waypointCounts].sort((a, b) => a - b));
   });
 
   it('encontra atividades e desafios por id', () => {

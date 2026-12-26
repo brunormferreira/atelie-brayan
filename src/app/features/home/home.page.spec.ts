@@ -135,8 +135,8 @@ describe('HomePage', () => {
     const activities = TestBed.inject(ActivitiesStore);
     activities.complete('pares', 'bichos');
     fixture.detectChanges();
-    expect(link?.textContent).toContain('1 de 14 desafios feitos');
-    expect(link?.textContent).toContain('1/14');
+    expect(link?.textContent).toContain('1 de 17 desafios feitos');
+    expect(link?.textContent).toContain('1/17');
 
     for (const activity of ACTIVITIES) {
       for (const challenge of activity.challenges) {
@@ -145,7 +145,7 @@ describe('HomePage', () => {
     }
     fixture.detectChanges();
     expect(link?.textContent).toContain('Tudo explorado! Pode repetir');
-    expect(link?.textContent).toContain('14/14');
+    expect(link?.textContent).toContain('17/17');
   });
 
   it('shows a friendly message when the automatic update fails', async () => {
