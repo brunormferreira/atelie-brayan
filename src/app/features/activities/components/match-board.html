@@ -1,0 +1,79 @@
+<div class="match" [class.match--count]="mode() === 'count'">
+  <div
+    class="match__board"
+    role="group"
+    [attr.aria-label]="
+      mode() === 'count'
+        ? 'Ligue cada grupo de objetos ao número certo'
+        : 'Ligue cada figura ao par que combina'
+    "
+  >
+    <svg
+      class="match__lines"
+      viewBox="0 0 100 100"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      @for (line of lines(); track line.id) {
+        <path
+          class="match__line"
+          [attr.d]="line.d"
+          [attr.stroke]="line.color"
+          pathLength="100"
+          vector-effect="non-scaling-stroke"
+        />
+      }
+    </svg>
+
+    @for (column of columns(); track column.side) {
+      <div class="match__col">
+        @for (card of column.cards; track card.key) {
+          <button
+            type="button"
+            class="match-card"
+            [class.match-card--count]="card.kind === 'count'"
+            [class.match-card--numeral]="card.kind === 'numeral'"
+            [class.match-card--selected]="selectedKey() === card.key"
+            [class.match-card--matched]="isMatched(card.pairId)"
+            [class.match-card--wrong]="wrongKeys().has(card.key)"
+            [disabled]="isMatched(card.pairId)"
+            [attr.aria-label]="card.ariaLabel"
+            [attr.aria-pressed]="selectedKey() === card.key"
+            (click)="select(card)"
+          >
+            <span class="match-card__art" aria-hidden="true">
+              @if (card.kind === 'count') {
+                <span class="match-card__cluster">
+                  @for (item of card.repeat; track $index) {
+                    <span class="match-card__item">{{ card.emoji }}</span>
+                  }
+                </span>
+              } @else if (card.kind === 'numeral') {
+                <span class="match-card__numeral">{{ card.numeral }}</span>
+              } @else if (card.kind === 'swatch') {
+                <span class="match-card__swatch" [style.--swatch]="card.swatch"></span>
+              } @else {
+                <span class="match-card__emoji">{{ card.emoji }}</span>
+              }
+
+              @if (card.showLabel) {
+                <span class="match-card__label">{{ card.label }}</span>
+              }
+            </span>
+
+            @if (isMatched(card.pairId)) {
+              <span class="match-card__check" aria-hidden="true">
+                <app-icon name="check" />
+              </span>
+            }
+          </button>
+        }
+      </div>
+    }
+  </div>
+
+  <p class="match__status" role="status" aria-live="polite">
+    {{ feedback() || defaultFeedback() }}
+  </p>
+</div>

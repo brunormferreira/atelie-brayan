@@ -424,7 +424,7 @@
 
 .home__adventures {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(10px, 1.4vw, 16px);
   width: min(100%, 1240px);
   padding: clamp(8px, 1.4vw, 18px) clamp(16px, 3.5vw, 40px) 0;
@@ -480,6 +480,11 @@
 .adventure--mint {
   --card-bg: #d4f8ee;
   --sticker-bg: #4ed6b8;
+}
+
+.adventure--sky {
+  --card-bg: #dcecff;
+  --sticker-bg: #63a4ff;
 }
 
 .adventure--grape {
@@ -645,6 +650,12 @@
 
   .home__bubble {
     top: 0;
+  }
+}
+
+@media (max-width: 1040px) {
+  .home__adventures {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

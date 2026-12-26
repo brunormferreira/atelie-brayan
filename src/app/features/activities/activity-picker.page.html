@@ -1,0 +1,117 @@
+<main class="page activities">
+  <div class="activities__blob activities__blob--sun" aria-hidden="true"></div>
+  <div class="activities__blob activities__blob--mint" aria-hidden="true"></div>
+  <div class="activities__blob activities__blob--pink" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a
+      class="icon-btn icon-btn--sm"
+      routerLink="/"
+      aria-label="Voltar para o início"
+      (click)="playPage()"
+    >
+      <app-icon name="home" />
+    </a>
+
+    <div class="topbar__title">
+      <span class="topbar__emoji" aria-hidden="true">🧩</span>
+      <div>
+        <h1>Brincar de pensar</h1>
+        <p class="topbar__sub">Atividades para descobrir</p>
+      </div>
+    </div>
+
+    <div class="topbar__actions">
+      <app-sound-toggle [compact]="true" />
+    </div>
+  </header>
+
+  <section class="activities__hero">
+    <p class="activities__eyebrow">Inspiração Montessori para 3 anos</p>
+    <h2>
+      O que vamos
+      <span class="activities__highlight">descobrir</span>
+      hoje?
+    </h2>
+    <p class="activities__hint">
+      Ligar, contar, seguir caminhos e achar pares. Uma brincadeira por vez, com calma e sem medo de
+      errar.
+    </p>
+  </section>
+
+  <section class="activities__grid" aria-label="Atividades para descobrir">
+    @for (card of cards(); track card.activity.id; let index = $index) {
+      <a
+        class="activity-card"
+        [routerLink]="['/atividades', card.activity.id, card.targetId]"
+        [style.--accent]="card.activity.accent"
+        [style.--accent-soft]="card.activity.accentSoft"
+        [style.animation-delay.ms]="index * 55"
+        (click)="playPage()"
+      >
+        <span class="activity-card__top">
+          <span class="activity-card__emoji" aria-hidden="true">{{ card.activity.emoji }}</span>
+          <span
+            class="activity-card__status"
+            [class.activity-card__status--done]="card.progress.allComplete"
+          >
+            @if (card.progress.allComplete) {
+              <app-icon name="check" />
+              Pronto!
+            } @else if (card.progress.completed === 0) {
+              Começar
+            } @else {
+              {{ card.progress.completed }} de {{ card.progress.total }}
+            }
+          </span>
+        </span>
+
+        <span class="activity-card__body">
+          <strong>{{ card.activity.title }}</strong>
+          <span class="activity-card__tagline">{{ card.activity.tagline }}</span>
+          <small>{{ card.activity.description }}</small>
+        </span>
+
+        <span class="activity-card__meter" aria-hidden="true">
+          <span [style.width.%]="percent(card.progress.completed, card.progress.total)"></span>
+        </span>
+
+        <span class="activity-card__go">
+          Vamos brincar
+          <app-icon name="arrowRight" />
+        </span>
+      </a>
+    }
+  </section>
+
+  <section class="activities__note">
+    <span class="activities__note-icon" aria-hidden="true">💛</span>
+    <div>
+      <strong>Sem placar. Sem pressa. Pode repetir.</strong>
+      <p>
+        Aqui não existe erro: a criança tenta, ouve um som calmo e escolhe de novo. O progresso fica
+        guardado só neste aparelho — {{ store.totalCompleted() }} de {{ totalChallenges }}
+        desafios concluídos.
+      </p>
+    </div>
+  </section>
+
+  @if (hasProgress()) {
+    <section class="activities__reset" aria-label="Recomeçar as brincadeiras">
+      <div class="activities__reset-copy">
+        <strong>Quer fazer tudo de novo?</strong>
+        <p>Os desafios voltam ao começo. Seus desenhos e as cores das figuras ficam guardados.</p>
+      </div>
+      <button type="button" class="btn activities__reset-btn" (click)="resetProgress()">
+        <app-icon name="undo" />
+        Recomeçar as brincadeiras
+      </button>
+    </section>
+  }
+
+  <footer class="activities__footer">
+    <span>Feito para dedinhos curiosos</span>
+    <span aria-hidden="true">•</span>
+    <span>{{ cards().length }} atividades em {{ totalChallenges }} desafios</span>
+  </footer>
+</main>

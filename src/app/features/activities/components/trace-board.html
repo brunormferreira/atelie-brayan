@@ -1,0 +1,67 @@
+<div
+  class="trace"
+  [style.--trace-color]="challenge().color"
+  [style.--trace-soft]="challenge().soft"
+>
+  <div
+    #board
+    class="trace__board"
+    [class.trace__board--active]="active()"
+    [class.trace__board--done]="completed()"
+    role="group"
+    [attr.aria-label]="'Caminho para seguir: ' + challenge().prompt"
+    (pointerdown)="onPointerDown($event)"
+    (pointermove)="onPointerMove($event)"
+    (pointerup)="onPointerUp()"
+    (pointercancel)="onPointerUp()"
+    (lostpointercapture)="onPointerUp()"
+  >
+    <svg class="trace__svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+      <circle
+        class="trace__spot"
+        [attr.cx]="start().x"
+        [attr.cy]="start().y"
+        r="9.5"
+        [attr.fill]="challenge().soft"
+      />
+      <circle
+        class="trace__goal-ring"
+        [attr.cx]="end().x"
+        [attr.cy]="end().y"
+        r="11"
+        [attr.fill]="challenge().soft"
+      />
+
+      <polyline class="trace__guide" [attr.points]="pointsAttr()" />
+
+      @if (progress() > 0.5) {
+        <polyline class="trace__halo" [attr.points]="tracedPointsAttr()" />
+        <polyline class="trace__line" [attr.points]="tracedPointsAttr()" />
+      }
+    </svg>
+
+    <span
+      class="trace__walker"
+      aria-hidden="true"
+      [style.left.%]="tip().x"
+      [style.top.%]="tip().y"
+      >{{ challenge().fromEmoji }}</span
+    >
+    <span class="trace__goal" aria-hidden="true" [style.left.%]="end().x" [style.top.%]="end().y">{{
+      challenge().toEmoji
+    }}</span>
+  </div>
+
+  <div class="trace__controls">
+    <p class="trace__status" role="status" aria-live="polite">{{ status() }}</p>
+    <button
+      type="button"
+      class="btn btn--sun trace__show"
+      [disabled]="autoPlaying() || completed()"
+      (click)="showPath()"
+    >
+      <app-icon name="sparkles" />
+      {{ autoPlaying() ? 'Mostrando…' : 'Mostrar o caminho' }}
+    </button>
+  </div>
+</div>

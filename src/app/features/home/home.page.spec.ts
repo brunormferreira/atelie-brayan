@@ -1,6 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { signal, WritableSignal } from '@angular/core';
+import { ActivitiesStore } from '../../features/activities/state/activities.store';
+import { ACTIVITIES } from '../../features/activities/data/activities';
 import { AudioService } from '../../core/audio/audio.service';
 import { FeedbackService } from '../../core/feedback/feedback.service';
 import { PwaService } from '../../core/pwa/pwa.service';
@@ -118,6 +120,32 @@ describe('HomePage', () => {
     fixture.detectChanges();
     await vi.advanceTimersByTimeAsync(AUTO_UPDATE_DELAY_MS);
     expect(applyUpdate).toHaveBeenCalledOnce();
+  });
+
+  it('offers the thinking adventure and summarizes its saved progress', () => {
+    const element = fixture.nativeElement as HTMLElement;
+    const link = Array.from(element.querySelectorAll('.adventure')).find((item) =>
+      item.textContent?.includes('Brincar de pensar'),
+    ) as HTMLAnchorElement | undefined;
+
+    expect(link).toBeTruthy();
+    expect(link?.getAttribute('href')).toBe('/atividades');
+    expect(link?.textContent).toContain('Ligar, contar e seguir caminhos');
+
+    const activities = TestBed.inject(ActivitiesStore);
+    activities.complete('pares', 'bichos');
+    fixture.detectChanges();
+    expect(link?.textContent).toContain('1 de 14 desafios feitos');
+    expect(link?.textContent).toContain('1/14');
+
+    for (const activity of ACTIVITIES) {
+      for (const challenge of activity.challenges) {
+        activities.complete(activity.id, challenge.id);
+      }
+    }
+    fixture.detectChanges();
+    expect(link?.textContent).toContain('Tudo explorado! Pode repetir');
+    expect(link?.textContent).toContain('14/14');
   });
 
   it('shows a friendly message when the automatic update fails', async () => {

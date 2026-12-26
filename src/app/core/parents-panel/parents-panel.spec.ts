@@ -52,6 +52,7 @@ describe('ParentsPanel', () => {
 
     expect(element.querySelector('h2')?.textContent).toContain('Um ateliê seguro');
     expect(sw.checkForUpdate).toHaveBeenCalled();
+    expect(element.textContent).toContain('Brincar de pensar');
     expect(element.textContent).toContain('Sem internet, o app continua funcionando');
     expect(element.querySelector('.parents__hint')?.textContent).toContain('menu do navegador');
   });

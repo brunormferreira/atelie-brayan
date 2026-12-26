@@ -58,11 +58,13 @@
         de hoje?
       </h2>
       <p class="home__sub">
-        Um quadro livre, figuras para colorir e sons fofos. Tudo do tamanho dos seus dedinhos.
+        Um quadro livre, figuras para colorir, brincadeiras para pensar e sons fofos. Tudo do
+        tamanho dos seus dedinhos.
       </p>
 
       <div class="home__chips" aria-label="Detalhes do ateliê">
         <span class="chip">🖍️ Sem bagunça</span>
+        <span class="chip">🧩 Brincar de pensar</span>
         <span class="chip">🔊 Sons fofos</span>
         <span class="chip">💾 Salva sozinho</span>
       </div>
@@ -98,6 +100,33 @@
       <span class="adventure__text">
         <strong>Colorir</strong>
         <small>{{ coloringCount }} figuras para encher de cor</small>
+      </span>
+      <span class="adventure__arrow" aria-hidden="true">
+        <app-icon name="arrowRight" />
+      </span>
+    </a>
+
+    <a class="adventure adventure--sky" routerLink="/atividades" (click)="playPage()">
+      <span class="adventure__ghost" aria-hidden="true">🧩</span>
+      <span class="adventure__sticker">
+        <app-icon name="shapes" />
+        @if (activities.totalCompleted() > 0) {
+          <span class="adventure__count"
+            >{{ activities.totalCompleted() }}/{{ totalChallenges }}</span
+          >
+        }
+      </span>
+      <span class="adventure__text">
+        <strong>Brincar de pensar</strong>
+        <small>
+          @if (activities.totalCompleted() === 0) {
+            Ligar, contar e seguir caminhos
+          } @else if (activities.completedActivities() === activities.totalActivities) {
+            Tudo explorado! Pode repetir
+          } @else {
+            {{ activities.totalCompleted() }} de {{ totalChallenges }} desafios feitos
+          }
+        </small>
       </span>
       <span class="adventure__arrow" aria-hidden="true">
         <app-icon name="arrowRight" />

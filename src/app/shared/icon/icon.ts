@@ -5,6 +5,7 @@ export type IconName =
   | 'brush'
   | 'palette'
   | 'frame'
+  | 'shapes'
   | 'heart'
   | 'volume'
   | 'volumeOff'
@@ -70,6 +71,12 @@ export type IconName =
           <rect x="3" y="4" width="18" height="16" rx="2.5" />
           <circle cx="8.8" cy="9.2" r="1.5" />
           <path d="m4 17 4.9-4.9 3.7 3.7 2.9-2.9L20 17.4" />
+        }
+        @case ('shapes') {
+          <rect x="4" y="4" width="6.2" height="6.2" rx="1.4" />
+          <circle cx="16.2" cy="7.1" r="3.1" />
+          <path d="m7.2 13.6 3.7 6.4-7.4 0 3.7-6.4Z" />
+          <rect x="13.4" y="13.4" width="6.6" height="6.6" rx="1.4" />
         }
         @case ('heart') {
           <path

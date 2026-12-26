@@ -86,6 +86,10 @@ import { SoundToggle } from '../../shared/sound-toggle/sound-toggle';
                   musical.
                 </li>
                 <li>
+                  <strong>Brincar de pensar:</strong> ligue pares, ligue números de 1 a 5 para
+                  formar desenhos, siga caminhos com o dedo e conte até 5.
+                </li>
+                <li>
                   <strong>Galeria:</strong> salve as obras, veja em tela cheia e baixe como imagem.
                 </li>
                 <li>
@@ -596,7 +600,7 @@ export class ParentsPanel {
     const confirmed = await this.dialog.confirm({
       title: 'Apagar tudo?',
       message:
-        'Todos os desenhos, o quadro em andamento, o progresso das figuras, as preferências e o cache offline serão apagados deste aparelho. Se estiver sem internet, o app só abre de novo quando a conexão voltar.',
+        'Todos os desenhos, o quadro em andamento, o progresso das figuras e das atividades, as preferências e o cache offline serão apagados deste aparelho. Se estiver sem internet, o app só abre de novo quando a conexão voltar.',
       emoji: '🧹',
       confirmLabel: 'Apagar tudo',
       cancelLabel: 'Cancelar',

@@ -17,6 +17,8 @@ import { Icon } from '../../shared/icon/icon';
 import { Mascot } from '../../shared/mascot/mascot';
 import { SoundToggle } from '../../shared/sound-toggle/sound-toggle';
 import { COLORING_PAGES } from '../color/data/coloring-pages';
+import { TOTAL_CHALLENGES } from '../activities/data/activities';
+import { ActivitiesStore } from '../activities/state/activities.store';
 import { GalleryStore } from '../gallery/state/gallery.store';
 
 /** Idle time on the home screen before a ready update applies itself. */
@@ -30,9 +32,11 @@ export const AUTO_UPDATE_DELAY_MS = 5000;
   styleUrl: './home.page.scss',
 })
 export class HomePage {
+  protected readonly activities = inject(ActivitiesStore);
   protected readonly gallery = inject(GalleryStore);
   protected readonly pwa = inject(PwaService);
   protected readonly coloringCount = COLORING_PAGES.length;
+  protected readonly totalChallenges = TOTAL_CHALLENGES;
   protected readonly version = APP_INFO.version;
 
   private readonly settings = inject(SettingsStore);

@@ -1,0 +1,463 @@
+import type { Point } from '../utils/trace-path';
+
+export const ACTIVITY_IDS = ['pares', 'numeros', 'caminho', 'conte'] as const;
+
+export type ActivityId = (typeof ACTIVITY_IDS)[number];
+
+export interface ActivityBase {
+  readonly id: ActivityId;
+  readonly title: string;
+  readonly tagline: string;
+  readonly description: string;
+  readonly emoji: string;
+  readonly accent: string;
+  readonly accentSoft: string;
+}
+
+export type MatchCardContent =
+  | { readonly kind: 'emoji'; readonly emoji: string; readonly label: string }
+  | { readonly kind: 'swatch'; readonly color: string; readonly label: string }
+  | {
+      readonly kind: 'count';
+      readonly emoji: string;
+      readonly count: number;
+      readonly label: string;
+    }
+  | { readonly kind: 'numeral'; readonly numeral: number; readonly label: string };
+
+export interface MatchPair {
+  readonly id: string;
+  readonly color: string;
+  readonly left: MatchCardContent;
+  readonly right: MatchCardContent;
+}
+
+export interface MatchChallenge {
+  readonly id: string;
+  readonly title: string;
+  readonly prompt: string;
+  readonly success: string;
+  readonly leftLabel: string;
+  readonly rightLabel: string;
+  readonly pairs: readonly MatchPair[];
+  /**
+   * Which pair sits on each row of the right column. Keeping it explicit makes
+   * the layout deterministic for tests while still mixing the matches up.
+   */
+  readonly rightOrder: readonly number[];
+}
+
+export interface MatchActivity extends ActivityBase {
+  readonly type: 'match';
+  readonly challenges: readonly MatchChallenge[];
+}
+
+export interface NumberPuzzle {
+  readonly id: string;
+  readonly title: string;
+  readonly prompt: string;
+  readonly success: string;
+  readonly emoji: string;
+  readonly color: string;
+  readonly soft: string;
+  /** The five numbered points, in order from 1 to 5, on a 0-100 board. */
+  readonly points: readonly Point[];
+  /** Optional smooth outline (0-100 coordinates) passing through the points. */
+  readonly outline?: string;
+}
+
+export interface NumbersActivity extends ActivityBase {
+  readonly type: 'numbers';
+  readonly challenges: readonly NumberPuzzle[];
+}
+
+export interface TraceChallenge {
+  readonly id: string;
+  readonly title: string;
+  readonly prompt: string;
+  readonly success: string;
+  readonly fromEmoji: string;
+  readonly toEmoji: string;
+  readonly color: string;
+  readonly soft: string;
+  readonly waypoints: readonly Point[];
+}
+
+export interface TraceActivity extends ActivityBase {
+  readonly type: 'trace';
+  readonly challenges: readonly TraceChallenge[];
+}
+
+export type Activity = MatchActivity | NumbersActivity | TraceActivity;
+export type ActivityChallenge = MatchChallenge | NumberPuzzle | TraceChallenge;
+
+const PAIR_COLORS = ['#c94f5a', '#2f6fd0', '#1f8a70', '#7a4fc9', '#b86e00', '#c24b8a'] as const;
+
+export const ACTIVITIES: readonly Activity[] = [
+  {
+    id: 'pares',
+    type: 'match',
+    title: 'Quem combina?',
+    tagline: 'Ligue cada coisa ao seu par',
+    description: 'Bichos, frutas e cantinhos para juntar',
+    emoji: '🧩',
+    accent: '#d9535f',
+    accentSoft: '#ffe8e8',
+    challenges: [
+      {
+        id: 'bichos',
+        title: 'Bichos e comidas',
+        prompt: 'Toque em um bicho e depois na comida dele.',
+        success: 'Você juntou cada bicho à sua comida!',
+        leftLabel: 'Bichos',
+        rightLabel: 'Comidas',
+        rightOrder: [1, 2, 0],
+        pairs: [
+          {
+            id: 'cachorro',
+            color: PAIR_COLORS[0]!,
+            left: { kind: 'emoji', emoji: '🐶', label: 'Cachorro' },
+            right: { kind: 'emoji', emoji: '🦴', label: 'Ossinho' },
+          },
+          {
+            id: 'gato',
+            color: PAIR_COLORS[1]!,
+            left: { kind: 'emoji', emoji: '🐱', label: 'Gatinho' },
+            right: { kind: 'emoji', emoji: '🐟', label: 'Peixinho' },
+          },
+          {
+            id: 'coelho',
+            color: PAIR_COLORS[2]!,
+            left: { kind: 'emoji', emoji: '🐰', label: 'Coelhinho' },
+            right: { kind: 'emoji', emoji: '🥕', label: 'Cenourinha' },
+          },
+        ],
+      },
+      {
+        id: 'frutas',
+        title: 'Frutas e cores',
+        prompt: 'Cada fruta tem a sua cor. Qual combina?',
+        success: 'As frutas encontraram as suas cores!',
+        leftLabel: 'Frutas',
+        rightLabel: 'Cores',
+        rightOrder: [2, 0, 1],
+        pairs: [
+          {
+            id: 'maca',
+            color: PAIR_COLORS[0]!,
+            left: { kind: 'emoji', emoji: '🍎', label: 'Maçã' },
+            right: { kind: 'swatch', color: '#ef4b5c', label: 'Vermelho' },
+          },
+          {
+            id: 'limao',
+            color: PAIR_COLORS[4]!,
+            left: { kind: 'emoji', emoji: '🍋', label: 'Limão' },
+            right: { kind: 'swatch', color: '#f2c230', label: 'Amarelo' },
+          },
+          {
+            id: 'uva',
+            color: PAIR_COLORS[3]!,
+            left: { kind: 'emoji', emoji: '🍇', label: 'Uva' },
+            right: { kind: 'swatch', color: '#8b5ed8', label: 'Roxo' },
+          },
+        ],
+      },
+      {
+        id: 'cantinhos',
+        title: 'Cada um no seu cantinho',
+        prompt: 'Descubra onde cada amigo fica.',
+        success: 'Todo mundo achou o seu cantinho!',
+        leftLabel: 'Quem é',
+        rightLabel: 'Onde fica',
+        rightOrder: [1, 2, 0],
+        pairs: [
+          {
+            id: 'passaro',
+            color: PAIR_COLORS[1]!,
+            left: { kind: 'emoji', emoji: '🐦', label: 'Pássaro' },
+            right: { kind: 'emoji', emoji: '🌳', label: 'Árvore' },
+          },
+          {
+            id: 'abelha',
+            color: PAIR_COLORS[4]!,
+            left: { kind: 'emoji', emoji: '🐝', label: 'Abelha' },
+            right: { kind: 'emoji', emoji: '🌼', label: 'Flor' },
+          },
+          {
+            id: 'peixinho',
+            color: PAIR_COLORS[2]!,
+            left: { kind: 'emoji', emoji: '🐠', label: 'Peixinho' },
+            right: { kind: 'emoji', emoji: '🌊', label: 'Ondinha' },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'numeros',
+    type: 'numbers',
+    title: 'Ligue os números',
+    tagline: '1 → 2 → 3 → 4 → 5',
+    description: 'Siga a ordem e veja um desenho aparecer',
+    emoji: '✏️',
+    accent: '#2f6fd0',
+    accentSoft: '#e7f1ff',
+    challenges: [
+      {
+        id: 'casinha',
+        title: 'Casinha',
+        prompt: 'Ligue os números de 1 até 5 e veja o que aparece.',
+        success: 'Olha a casinha! Você ligou de 1 a 5.',
+        emoji: '🏠',
+        color: '#c94f5a',
+        soft: '#ffe1dc',
+        points: [
+          { x: 50, y: 16 },
+          { x: 82, y: 44 },
+          { x: 74, y: 84 },
+          { x: 26, y: 84 },
+          { x: 18, y: 44 },
+        ],
+      },
+      {
+        id: 'foguete',
+        title: 'Foguete',
+        prompt: 'Continue ligando na ordem certa: 1, 2, 3, 4, 5.',
+        success: 'Um, dois, três, quatro, cinco... decolou o foguete!',
+        emoji: '🚀',
+        color: '#2f6fd0',
+        soft: '#dbe9ff',
+        points: [
+          { x: 50, y: 12 },
+          { x: 76, y: 46 },
+          { x: 64, y: 84 },
+          { x: 36, y: 84 },
+          { x: 24, y: 46 },
+        ],
+      },
+      {
+        id: 'barquinho',
+        title: 'Barquinho',
+        prompt: 'Ligue de 1 a 5 e navegue até o desenho.',
+        success: 'O barquinho ficou pronto! Você contou até 5.',
+        emoji: '⛵',
+        color: '#1f8a70',
+        soft: '#d8f6ec',
+        points: [
+          { x: 50, y: 13 },
+          { x: 74, y: 52 },
+          { x: 84, y: 82 },
+          { x: 16, y: 82 },
+          { x: 26, y: 52 },
+        ],
+      },
+      {
+        id: 'peixinho',
+        title: 'Peixinho',
+        prompt: 'Ligue os números de 1 a 5 e veja o peixinho aparecer.',
+        success: 'Olha o peixinho! Você ligou de 1 a 5.',
+        emoji: '🐠',
+        color: '#7a4fc9',
+        soft: '#ece4ff',
+        points: [
+          { x: 9, y: 24 },
+          { x: 47, y: 15 },
+          { x: 91, y: 50 },
+          { x: 47, y: 85 },
+          { x: 9, y: 76 },
+        ],
+        outline:
+          'M9 24C22 19 34 15 47 15C69 15 85 34 91 50C85 66 69 85 47 85C34 85 22 81 9 76C24 69 34 58 34 50C34 42 24 31 9 24Z',
+      },
+      {
+        id: 'gatinho',
+        title: 'Gatinho',
+        prompt: 'Na ordem certa: 1, 2, 3, 4, 5. Qual bicho vai aparecer?',
+        success: 'Miau! O gatinho apareceu inteirinho.',
+        emoji: '🐱',
+        color: '#b86e00',
+        soft: '#ffefd6',
+        points: [
+          { x: 20, y: 16 },
+          { x: 80, y: 16 },
+          { x: 88, y: 62 },
+          { x: 50, y: 88 },
+          { x: 12, y: 62 },
+        ],
+      },
+      {
+        id: 'balao',
+        title: 'Balão',
+        prompt: 'Ligue os números de 1 até 5 e veja o balão subir.',
+        success: 'O balão ficou colorido! Você contou até 5.',
+        emoji: '🎈',
+        color: '#c24b8a',
+        soft: '#ffe3f1',
+        points: [
+          { x: 50, y: 12 },
+          { x: 82, y: 38 },
+          { x: 64, y: 72 },
+          { x: 36, y: 72 },
+          { x: 18, y: 38 },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'caminho',
+    type: 'trace',
+    title: 'Siga a linha',
+    tagline: 'Leve cada amigo até o fim',
+    description: 'Caminhos retos, curvos e em zigue-zague',
+    emoji: '🐝',
+    accent: '#c97b12',
+    accentSoft: '#fff2d9',
+    challenges: [
+      {
+        id: 'flor',
+        title: 'Abelha e a flor',
+        prompt: 'Leve a abelha até a flor seguindo a linha.',
+        success: 'A abelha chegou à flor! Que caminho bonito.',
+        fromEmoji: '🐝',
+        toEmoji: '🌼',
+        color: '#c97b12',
+        soft: '#ffefc2',
+        waypoints: [
+          { x: 12, y: 58 },
+          { x: 30, y: 44 },
+          { x: 50, y: 60 },
+          { x: 70, y: 44 },
+          { x: 88, y: 50 },
+        ],
+      },
+      {
+        id: 'mar',
+        title: 'Peixinho e o mar',
+        prompt: 'Deslize o dedinho e leve o peixinho até o mar.',
+        success: 'O peixinho mergulhou no mar! Você seguiu a linha.',
+        fromEmoji: '🐠',
+        toEmoji: '🌊',
+        color: '#2f6fd0',
+        soft: '#dbe9ff',
+        waypoints: [
+          { x: 12, y: 34 },
+          { x: 32, y: 34 },
+          { x: 40, y: 66 },
+          { x: 62, y: 66 },
+          { x: 70, y: 36 },
+          { x: 88, y: 36 },
+        ],
+      },
+      {
+        id: 'cenoura',
+        title: 'Coelho e a cenoura',
+        prompt: 'Agora um caminho em zigue-zague: leve o coelho até a cenoura.',
+        success: 'O coelho encontrou a cenoura! Você foi até o fim.',
+        fromEmoji: '🐰',
+        toEmoji: '🥕',
+        color: '#1f8a70',
+        soft: '#d8f6ec',
+        waypoints: [
+          { x: 12, y: 26 },
+          { x: 34, y: 26 },
+          { x: 34, y: 52 },
+          { x: 58, y: 52 },
+          { x: 58, y: 76 },
+          { x: 88, y: 76 },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'conte',
+    type: 'match',
+    title: 'Conte e ligue',
+    tagline: 'Conte os grupos e ache o número',
+    description: 'Quantidades de 1 a 5 para contar devagar',
+    emoji: '🔢',
+    accent: '#1f8a70',
+    accentSoft: '#def7ef',
+    challenges: [
+      {
+        id: 'ate-3',
+        title: 'De 1 a 3',
+        prompt: 'Conte cada grupo e ligue ao número certo.',
+        success: 'Você contou de 1 até 3!',
+        leftLabel: 'Quantos são?',
+        rightLabel: 'Números',
+        rightOrder: [1, 2, 0],
+        pairs: [
+          {
+            id: 'um',
+            color: PAIR_COLORS[0]!,
+            left: { kind: 'count', emoji: '🐤', count: 1, label: '1 pintinho' },
+            right: { kind: 'numeral', numeral: 1, label: 'Número 1' },
+          },
+          {
+            id: 'dois',
+            color: PAIR_COLORS[1]!,
+            left: { kind: 'count', emoji: '🐞', count: 2, label: '2 joaninhas' },
+            right: { kind: 'numeral', numeral: 2, label: 'Número 2' },
+          },
+          {
+            id: 'tres',
+            color: PAIR_COLORS[2]!,
+            left: { kind: 'count', emoji: '🐸', count: 3, label: '3 sapinhos' },
+            right: { kind: 'numeral', numeral: 3, label: 'Número 3' },
+          },
+        ],
+      },
+      {
+        id: 'ate-5',
+        title: 'Até 5',
+        prompt: 'Agora conte os grupos maiores e ligue aos números.',
+        success: 'Você contou até 5! Que orgulho.',
+        leftLabel: 'Quantos são?',
+        rightLabel: 'Números',
+        rightOrder: [1, 2, 0],
+        pairs: [
+          {
+            id: 'dois-morangos',
+            color: PAIR_COLORS[0]!,
+            left: { kind: 'count', emoji: '🍓', count: 2, label: '2 morangos' },
+            right: { kind: 'numeral', numeral: 2, label: 'Número 2' },
+          },
+          {
+            id: 'quatro-peixes',
+            color: PAIR_COLORS[1]!,
+            left: { kind: 'count', emoji: '🐠', count: 4, label: '4 peixinhos' },
+            right: { kind: 'numeral', numeral: 4, label: 'Número 4' },
+          },
+          {
+            id: 'cinco-estrelas',
+            color: PAIR_COLORS[4]!,
+            left: { kind: 'count', emoji: '⭐', count: 5, label: '5 estrelinhas' },
+            right: { kind: 'numeral', numeral: 5, label: 'Número 5' },
+          },
+        ],
+      },
+    ],
+  },
+];
+
+export const TOTAL_CHALLENGES = ACTIVITIES.reduce(
+  (total, activity) => total + activity.challenges.length,
+  0,
+);
+
+export function findActivity(id: string | null | undefined): Activity | undefined {
+  if (!id) {
+    return undefined;
+  }
+  return ACTIVITIES.find((activity) => activity.id === id);
+}
+
+export function findActivityChallenge(
+  activityId: string | null | undefined,
+  challengeId: string | null | undefined,
+): ActivityChallenge | undefined {
+  if (!challengeId) {
+    return undefined;
+  }
+  return findActivity(activityId)?.challenges.find((challenge) => challenge.id === challengeId);
+}

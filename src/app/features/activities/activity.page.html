@@ -1,0 +1,142 @@
+<main
+  class="page activity"
+  [style.--accent]="activity()?.accent"
+  [style.--accent-soft]="activity()?.accentSoft"
+>
+  <div class="activity__blob activity__blob--sun" aria-hidden="true"></div>
+  <div class="activity__blob activity__blob--mint" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a
+      class="icon-btn icon-btn--sm"
+      routerLink="/atividades"
+      aria-label="Voltar para as atividades"
+      (click)="playPage()"
+    >
+      <app-icon name="arrowLeft" />
+    </a>
+
+    @if (activity(); as activity) {
+      <div class="topbar__title">
+        <span class="topbar__emoji" aria-hidden="true">{{ activity.emoji }}</span>
+        <div>
+          <h1>{{ activity.title }}</h1>
+          <p class="topbar__sub">{{ activity.tagline }}</p>
+        </div>
+      </div>
+    }
+
+    <div class="topbar__actions">
+      <app-sound-toggle [compact]="true" />
+    </div>
+  </header>
+
+  @if (activity(); as activity) {
+    @if (challenge(); as challenge) {
+      <nav class="activity__steps" aria-label="Desafios desta atividade">
+        @for (step of steps(); track step.id) {
+          <a
+            class="activity-step"
+            [class.activity-step--active]="step.active"
+            [class.activity-step--done]="step.done"
+            [routerLink]="['/atividades', activity.id, step.id]"
+            [attr.aria-label]="'Desafio ' + step.number + ': ' + step.title"
+            [attr.aria-current]="step.active ? 'step' : null"
+            (click)="playPage()"
+          >
+            <span class="activity-step__number" aria-hidden="true">
+              @if (step.done) {
+                <app-icon name="check" />
+              } @else {
+                {{ step.number }}
+              }
+            </span>
+            <span class="activity-step__label" aria-hidden="true">{{ step.title }}</span>
+          </a>
+        }
+      </nav>
+
+      <section
+        class="activity__stage"
+        [attr.aria-label]="'Desafio ' + currentStep() + ' de ' + steps().length"
+      >
+        <header class="activity__prompt">
+          <div class="activity__heading">
+            <p class="activity__eyebrow">
+              Desafio {{ currentStep() }} de {{ steps().length }}
+              @if (store.isChallengeDone(activity.id, challenge.id)) {
+                <span class="activity__done-chip">
+                  <app-icon name="check" />
+                  Já brincou
+                </span>
+              }
+            </p>
+            <h2>{{ challenge.title }}</h2>
+          </div>
+          <p class="activity__instruction">{{ challenge.prompt }}</p>
+        </header>
+
+        @for (run of currentRun(); track run) {
+          @switch (activity.type) {
+            @case ('match') {
+              @if (matchChallenge(); as matchChallenge) {
+                <app-match-board
+                  [challenge]="matchChallenge"
+                  [mode]="activity.id === 'conte' ? 'count' : 'pairs'"
+                  (solved)="onSolved()"
+                />
+              }
+            }
+            @case ('numbers') {
+              @if (numberPuzzle(); as puzzle) {
+                <app-numbers-board [puzzle]="puzzle" (solved)="onSolved()" />
+              }
+            }
+            @case ('trace') {
+              @if (traceChallenge(); as traceChallenge) {
+                <app-trace-board [challenge]="traceChallenge" (solved)="onSolved()" />
+              }
+            }
+          }
+        }
+      </section>
+
+      @if (solvedNow()) {
+        <section class="activity-done" role="status" aria-live="polite">
+          <span class="activity-done__badge" aria-hidden="true">
+            <app-icon name="check" />
+          </span>
+          <div class="activity-done__copy">
+            <strong>Conseguiu!</strong>
+            <p>{{ challenge.success }}</p>
+          </div>
+          <div class="activity-done__actions">
+            <button type="button" class="btn activity-done__again" (click)="restart()">
+              <app-icon name="undo" />
+              Jogar de novo
+            </button>
+            @if (nextChallenge(); as next) {
+              <a
+                class="btn btn--sun activity-done__next"
+                [routerLink]="['/atividades', activity.id, next.id]"
+                (click)="playPage()"
+              >
+                Próximo: {{ next.title }}
+                <app-icon name="arrowRight" />
+              </a>
+            } @else {
+              <a
+                class="btn btn--sun activity-done__next"
+                routerLink="/atividades"
+                (click)="playPage()"
+              >
+                Outras atividades
+                <app-icon name="arrowRight" />
+              </a>
+            }
+          </div>
+        </section>
+      }
+    }
+  }
+</main>

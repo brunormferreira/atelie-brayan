@@ -1,0 +1,172 @@
+<div class="numbers" [style.--puzzle-color]="puzzle().color" [style.--puzzle-soft]="puzzle().soft">
+  <div class="numbers__board" [class.numbers__board--done]="completed()">
+    <svg class="number-art" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+      @if (completed()) {
+        @if (puzzle().outline; as outline) {
+          <path class="number-art__fill" [attr.d]="outline" [attr.fill]="puzzle().soft" />
+        } @else {
+          <polygon
+            class="number-art__fill"
+            [attr.points]="pointsAttr()"
+            [attr.fill]="puzzle().soft"
+          />
+        }
+
+        @switch (puzzle().id) {
+          @case ('casinha') {
+            <g class="number-art__detail" [attr.stroke]="puzzle().color" fill="none">
+              <path d="M69 33V20h6v19" fill="#fff" />
+              <rect x="41.5" y="62" width="17" height="22" rx="5" fill="#fff" />
+              <circle cx="54.3" cy="73.5" r="1.4" [attr.fill]="puzzle().color" stroke="none" />
+              <rect x="63" y="55" width="12" height="12" rx="3" fill="#fff" />
+              <path d="M69 55v12M63 61h12" />
+              <circle cx="17" cy="16" r="5" fill="#ffd166" stroke="none" />
+              <path
+                d="M17 7.5V10M17 22v2.5M8.5 16H11M23 16h2.5M11 10l1.8 1.8M21.2 20.2 23 22M23 10l-1.8 1.8M12.8 20.2 11 22"
+              />
+            </g>
+          }
+          @case ('foguete') {
+            <g class="number-art__detail" [attr.stroke]="puzzle().color" fill="none">
+              <path
+                d="M42.5 85c0 5 2.8 8.5 7.5 11.5 4.7-3 7.5-6.5 7.5-11.5Z"
+                fill="#ffb347"
+                stroke="none"
+              />
+              <path
+                d="M46.5 85c0 4 1.3 6.6 3.5 8.6 2.2-2 3.5-4.6 3.5-8.6Z"
+                fill="#ffe066"
+                stroke="none"
+              />
+              <circle cx="50" cy="48" r="9.5" fill="#fff" />
+              <circle cx="50" cy="48" r="5" [attr.fill]="puzzle().soft" stroke="none" />
+              <path d="M50 32v4M50 60v4M34 48h4M62 48h4" />
+              <circle cx="15" cy="19" r="1.6" fill="#ffd166" stroke="none" />
+              <circle cx="86" cy="27" r="1.4" fill="#ffd166" stroke="none" />
+              <path
+                d="m82 11 1 2.3 2.3 1-2.3 1-1 2.3-1-2.3-2.3-1 2.3-1Z"
+                fill="#ffd166"
+                stroke="none"
+              />
+            </g>
+          }
+          @case ('barquinho') {
+            <g class="number-art__detail" [attr.stroke]="puzzle().color" fill="none">
+              <path d="M26 52h48" />
+              <path d="M50 13v38" />
+              <path d="M50 13l11 4.5-11 4.5Z" fill="#ffd166" />
+              <circle cx="41" cy="68" r="3.2" fill="#fff" />
+              <circle cx="59" cy="68" r="3.2" fill="#fff" />
+              <circle cx="84" cy="17" r="6" fill="#ffd166" stroke="none" />
+              <path d="M7 91c5-4 11-4 16 0s11 4 16 0 11-4 16 0 11 4 16 0 11-4 16 0 11 4 9 0" />
+            </g>
+          }
+          @case ('peixinho') {
+            <g class="number-art__detail" [attr.stroke]="puzzle().color" fill="none">
+              <path d="M17 29 25 38M25 26 29 36M17 71 25 62M25 74 29 64" stroke-width="1.7" />
+              <circle cx="64" cy="39" r="7" fill="#fff" stroke-width="2.6" />
+              <circle cx="66" cy="39.6" r="3.4" [attr.fill]="puzzle().color" stroke="none" />
+              <circle cx="67.3" cy="38.3" r="1.3" fill="#fff" stroke="none" />
+              <circle cx="58" cy="57" r="4.2" fill="#ffb3c9" stroke="none" opacity=".85" />
+              <path d="M80 55c-3 3.5-8 3.5-11 0" stroke-width="2.6" />
+              <path d="M54 31c-7 8-7 20 0 28" stroke-width="2.2" />
+              <path d="M45 48c6-1 12 4 15 9-6 2-12 0-15-9Z" fill="#fff" stroke-width="2.3" />
+              <circle cx="77" cy="16" r="4" fill="#fff" stroke-width="2.2" />
+              <circle cx="87" cy="8" r="2.5" fill="#fff" stroke-width="2" />
+              <circle cx="66" cy="7" r="2.2" fill="#fff" stroke-width="2" />
+            </g>
+          }
+          @case ('gatinho') {
+            <g class="number-art__detail" [attr.stroke]="puzzle().color" fill="none">
+              <path d="M24 24l4 10-10-2Z" fill="#fff" />
+              <path d="M76 25l4 6-8 1Z" fill="#fff" />
+              <circle cx="38" cy="52" r="4.6" fill="#fff" />
+              <circle cx="62" cy="52" r="4.6" fill="#fff" />
+              <circle cx="38" cy="52" r="2.2" [attr.fill]="puzzle().color" stroke="none" />
+              <circle cx="62" cy="52" r="2.2" [attr.fill]="puzzle().color" stroke="none" />
+              <path d="M46 61h8l-4 5Z" fill="#ef6f8f" stroke="none" />
+              <path d="M50 66c0 4-4 6-8 4M50 66c0 4 4 6 8 4" />
+              <path d="M36 26l1 6M50 24v7M64 26l-1 6" />
+              <path d="M24 61l10 1M24 68l10-2M76 61l-10 1M76 68l-10-2" />
+            </g>
+          }
+          @case ('balao') {
+            <g class="number-art__detail" [attr.stroke]="puzzle().color" fill="none">
+              <path d="M50 12c-11 18-11 42 0 60" />
+              <path d="M50 12c11 18 11 42 0 60" />
+              <path d="M44 73l2 10M56 73l-2 10" />
+              <rect x="41" y="83" width="18" height="10" rx="2.5" fill="#fff" />
+              <path d="M41 88h18" />
+              <path
+                d="m22 20 1.4 3.2L27 25l-3.6 1.8L22 30l-1.4-3.2L17 25l3.6-1.8Z"
+                fill="#ffd166"
+                stroke="none"
+              />
+              <path
+                d="m80 22 1.1 2.5 2.5 1.1-2.5 1.1L80 29.2l-1.1-2.5-2.5-1.1 2.5-1.1Z"
+                fill="#ffd166"
+                stroke="none"
+              />
+              <circle cx="20" cy="52" r="1.6" fill="#ffd166" stroke="none" />
+            </g>
+          }
+        }
+      }
+
+      @if (puzzle().outline; as outline) {
+        <path class="number-art__guide" [attr.d]="outline" />
+      } @else {
+        <polygon class="number-art__guide" [attr.points]="pointsAttr()" />
+      }
+
+      @if (connected().length > 0) {
+        @if (completed() && puzzle().outline; as outline) {
+          <path
+            class="number-art__trace"
+            [attr.d]="outline"
+            [attr.stroke]="puzzle().color"
+            pathLength="100"
+          />
+        } @else {
+          <polyline
+            class="number-art__trace"
+            [attr.points]="connectedPointsAttr()"
+            [attr.stroke]="puzzle().color"
+            pathLength="100"
+          />
+        }
+      }
+    </svg>
+
+    @for (point of puzzle().points; track $index; let i = $index) {
+      <button
+        type="button"
+        class="number-dot"
+        [class.number-dot--connected]="isConnected(i + 1)"
+        [class.number-dot--next]="isNext(i + 1)"
+        [class.number-dot--wrong]="wrong() === i + 1"
+        [style.left.%]="point.x"
+        [style.top.%]="point.y"
+        [disabled]="completed() || autoPlaying()"
+        [attr.aria-label]="'Número ' + (i + 1)"
+        [attr.aria-pressed]="isConnected(i + 1)"
+        (click)="tap(i + 1)"
+      >
+        {{ i + 1 }}
+      </button>
+    }
+  </div>
+
+  <div class="numbers__controls">
+    <p class="numbers__status" role="status" aria-live="polite">{{ status() }}</p>
+    <button
+      type="button"
+      class="btn btn--sun numbers__show"
+      [disabled]="autoPlaying() || completed()"
+      (click)="showPath()"
+    >
+      <app-icon name="sparkles" />
+      {{ autoPlaying() ? 'Mostrando…' : 'Mostrar o caminho' }}
+    </button>
+  </div>
+</div>
