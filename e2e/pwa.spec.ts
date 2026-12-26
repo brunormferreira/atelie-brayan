@@ -1,4 +1,72 @@
 import { expect, test } from '@playwright/test';
+import { ChildProcess, spawn } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+
+function startAppServer(root: string): Promise<{ child: ChildProcess; url: string }> {
+  return new Promise((resolveServer, reject) => {
+    const child = spawn(process.execPath, ['e2e/serve.mjs'], {
+      env: { ...process.env, PORT: '0', E2E_ROOT: root },
+      stdio: ['ignore', 'pipe', 'pipe'],
+    });
+    let output = '';
+    let started = false;
+
+    const timer = setTimeout(() => {
+      child.kill();
+      reject(new Error(`O servidor E2E não iniciou: ${output}`));
+    }, 15_000);
+
+    const fail = (error: Error) => {
+      if (started) {
+        return;
+      }
+      clearTimeout(timer);
+      child.kill();
+      reject(error);
+    };
+
+    child.stdout?.setEncoding('utf8');
+    child.stdout?.on('data', (chunk: string) => {
+      output += chunk;
+      const match = output.match(/http:\/\/127\.0\.0\.1:\d+/);
+      if (match && !started) {
+        started = true;
+        clearTimeout(timer);
+        resolveServer({ child, url: match[0] });
+      }
+    });
+    child.stderr?.setEncoding('utf8');
+    child.stderr?.on('data', (chunk: string) => {
+      output += chunk;
+    });
+    child.once('error', fail);
+    child.once('exit', (code) => {
+      if (!started) {
+        fail(new Error(`O servidor E2E encerrou (${code}): ${output}`));
+      }
+    });
+  });
+}
+
+function stopAppServer(child: ChildProcess): Promise<void> {
+  return new Promise((resolveStop) => {
+    if (child.exitCode !== null) {
+      resolveStop();
+      return;
+    }
+    child.once('exit', () => resolveStop());
+    child.kill();
+    setTimeout(() => {
+      if (child.exitCode === null) {
+        child.kill('SIGKILL');
+      }
+      resolveStop();
+    }, 3000);
+  });
+}
 
 test.describe('PWA offline', () => {
   test('abre, usa as fontes e cria arte sem internet depois de cachear o app', async ({
@@ -156,6 +224,94 @@ test.describe('Reset completo pelo painel dos pais', () => {
         caches: 0,
         controller: false,
       });
+  });
+});
+
+test.describe('Atualização sem reinstalar', () => {
+  test('detecta uma versão nova, aplica na tela inicial e preserva os dados', async ({ page }) => {
+    const temp = mkdtempSync(join(tmpdir(), 'pinta-brayan-update-'));
+    const root = join(temp, 'app');
+    cpSync(resolve('dist/paint-brayan/browser'), root, { recursive: true });
+    let child: ChildProcess | null = null;
+
+    try {
+      const server = await startAppServer(root);
+      child = server.child;
+
+      await page.goto(`${server.url}/`);
+      await expect(page.getByRole('heading', { name: 'Pinta, Brayan!' })).toBeVisible();
+
+      // Wait until the first version is controlled by the worker and cached.
+      await expect
+        .poll(
+          () =>
+            page.evaluate(async () => {
+              if (!navigator.serviceWorker.controller) {
+                return false;
+              }
+              const manifest = (await (await fetch('ngsw.json', { cache: 'no-store' })).json()) as {
+                assetGroups?: { urls?: string[] }[];
+              };
+              const expected = (manifest.assetGroups ?? []).flatMap((group) => group.urls ?? []);
+              const cached = new Set<string>();
+              for (const key of await caches.keys()) {
+                const cache = await caches.open(key);
+                for (const request of await cache.keys()) {
+                  cached.add(new URL(request.url).pathname);
+                }
+              }
+              return expected.every((url) => cached.has(new URL(url, location.href).pathname));
+            }),
+          { timeout: 30_000 },
+        )
+        .toBe(true);
+
+      await page.evaluate(() => {
+        localStorage.setItem('pinta-brayan:v1:update-test', 'guardado');
+      });
+
+      // Publish a new version by changing index.html and regenerating the
+      // manifest hash, like a fresh deploy changing ngsw.json.
+      const indexPath = join(root, 'index.html');
+      const updatedHtml = readFileSync(indexPath, 'utf8').replace(
+        '</head>',
+        '<meta name="e2e-version" content="v2" /></head>',
+      );
+      writeFileSync(indexPath, updatedHtml);
+
+      const manifestPath = join(root, 'ngsw.json');
+      const manifest = JSON.parse(readFileSync(manifestPath, 'utf8')) as {
+        timestamp: number;
+        hashTable: Record<string, string>;
+      };
+      manifest.timestamp = Date.now() + 1000;
+      manifest.hashTable['/index.html'] = createHash('sha1').update(updatedHtml).digest('hex');
+      writeFileSync(manifestPath, JSON.stringify(manifest));
+
+      // Coming back to the app checks for updates automatically.
+      await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+
+      const notice = page.locator('.home__update');
+      await expect(notice).toBeVisible({ timeout: 15_000 });
+      await expect(notice).toContainText('Nova versão pronta!');
+
+      // The home screen is idle, so the ready update activates and reloads.
+      await page.waitForEvent('load', { timeout: 15_000 });
+      await expect(page.locator('meta[name="e2e-version"]')).toHaveAttribute('content', 'v2');
+      await expect
+        .poll(() => page.evaluate(() => localStorage.getItem('pinta-brayan:v1:update-test')))
+        .toBe('guardado');
+      await expect
+        .poll(() =>
+          page.evaluate(async () => (await navigator.serviceWorker.getRegistrations()).length),
+        )
+        .toBe(1);
+    } finally {
+      if (child) {
+        await stopAppServer(child);
+      }
+      rmSync(temp, { recursive: true, force: true });
+    }
   });
 });
 

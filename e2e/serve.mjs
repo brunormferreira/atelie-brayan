@@ -2,7 +2,7 @@ import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize, resolve, sep } from 'node:path';
 
-const root = resolve('dist/paint-brayan/browser');
+const root = resolve(process.env['E2E_ROOT'] ?? 'dist/paint-brayan/browser');
 const host = '127.0.0.1';
 const port = Number(process.env['PORT'] ?? 4300);
 
@@ -40,7 +40,7 @@ async function resolveFile(pathname) {
   return extname(requested) ? { status: 404 } : { file: join(root, 'index.html') };
 }
 
-createServer(async (request, response) => {
+const server = createServer(async (request, response) => {
   const url = new URL(request.url ?? '/', `http://${host}:${port}`);
   const resolved = await resolveFile(decodeURIComponent(url.pathname));
 
@@ -59,6 +59,10 @@ createServer(async (request, response) => {
   } catch {
     response.writeHead(404).end('Not found');
   }
-}).listen(port, host, () => {
-  console.log(`E2E server on http://${host}:${port}`);
+});
+
+server.listen(port, host, () => {
+  const address = server.address();
+  const actualPort = typeof address === 'object' && address ? address.port : port;
+  console.log(`E2E server on http://${host}:${actualPort}`);
 });
