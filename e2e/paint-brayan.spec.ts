@@ -130,4 +130,168 @@ test.describe('Pinta, Brayan!', () => {
 
     expect(errors).toEqual([]);
   });
+
+  test('brinca de ligar, contar, seguir caminho e ligar números, guardando o progresso', async ({
+    page,
+  }) => {
+    const errors: string[] = [];
+    page.on('console', (message) => {
+      if (message.type() === 'error') {
+        errors.push(message.text());
+      }
+    });
+    page.on('pageerror', (error) => errors.push(error.message));
+
+    await page.goto('/');
+    await expect(page.getByRole('heading', { name: 'Pinta, Brayan!' })).toBeVisible();
+    await page.getByRole('link', { name: /Brincar de pensar/ }).click();
+    await expect(page).toHaveURL(/#\/atividades$/);
+    await expect(page.getByRole('heading', { name: 'Brincar de pensar' })).toBeVisible();
+    await expect(page.locator('.activity-card')).toHaveCount(4);
+    await expect(page.locator('.activities__note')).toContainText('0 de 14 desafios concluídos');
+
+    // Ligar pares: um erro tranquilo, acertos e o desenho da linha.
+    await page.locator('.activity-card').filter({ hasText: 'Quem combina?' }).click();
+    await expect(page).toHaveURL(/#\/atividades\/pares\/bichos$/);
+    await expect(page.getByRole('heading', { name: 'Quem combina?' })).toBeVisible();
+    expect(await page.locator('.match__col').first().locator('.match-card').count()).toBe(3);
+    expect(await page.locator('.match__col').nth(1).locator('.match-card').count()).toBe(3);
+
+    await page.getByRole('button', { name: 'Cachorro', exact: true }).click();
+    await page.getByRole('button', { name: 'Peixinho', exact: true }).click();
+    await expect(page.locator('.match__status')).toContainText('Quase!');
+    await expect(page.getByRole('button', { name: 'Cachorro', exact: true })).toBeEnabled();
+
+    await page.getByRole('button', { name: 'Cachorro', exact: true }).click();
+    await page.getByRole('button', { name: 'Ossinho', exact: true }).click();
+    await expect(page.locator('.match__line')).toHaveCount(1);
+    await expect(page.getByRole('button', { name: 'Cachorro', exact: true })).toBeDisabled();
+
+    await page.getByRole('button', { name: 'Gatinho', exact: true }).click();
+    await page.getByRole('button', { name: 'Peixinho', exact: true }).click();
+    await page.getByRole('button', { name: 'Coelhinho', exact: true }).click();
+    await page.getByRole('button', { name: 'Cenourinha', exact: true }).click();
+    await expect(page.locator('.match__line')).toHaveCount(3);
+    await expect(page.locator('.match__status')).toContainText('Você completou todos os pares!');
+    await expect(page.locator('.activity-done')).toContainText(
+      'Você juntou cada bicho à sua comida!',
+    );
+    await expect(page.locator('.toast')).toContainText('Você juntou cada bicho à sua comida!');
+
+    // O progresso sobrevive a recarregar a página.
+    await page.reload();
+    await expect(page).toHaveURL(/#\/atividades\/pares\/bichos$/);
+    await expect(page.locator('.activity-step--done')).toHaveCount(1);
+    await expect(page.locator('.activity__done-chip')).toContainText('Já brincou');
+
+    await page.getByRole('link', { name: 'Desafio 2: Frutas e cores' }).click();
+    await expect(page).toHaveURL(/#\/atividades\/pares\/frutas$/);
+    await expect(page.locator('.activity__prompt h2')).toHaveText('Frutas e cores');
+
+    // Ligar números de 1 a 5: alternativa por teclado e desenho revelado.
+    await page.goto('/#/atividades/numeros/casinha');
+    await expect(page.getByRole('heading', { name: 'Ligue os números' })).toBeVisible();
+    await expect(page.locator('.activity__prompt h2')).toHaveText('Casinha');
+
+    await page.getByRole('button', { name: 'Número 3', exact: true }).click();
+    await expect(page.locator('.numbers__status')).toContainText('Esse é o 3. Comece pelo 1.');
+    await page.getByRole('button', { name: 'Número 1', exact: true }).click();
+    await page.getByRole('button', { name: 'Número 2', exact: true }).click();
+    await page.getByRole('button', { name: 'Número 3', exact: true }).focus();
+    await page.keyboard.press('Enter');
+    await page.getByRole('button', { name: 'Número 4', exact: true }).click();
+    await page.getByRole('button', { name: 'Número 5', exact: true }).click();
+    await expect(page.locator('.numbers__board--done')).toBeVisible();
+    await expect(page.locator('.number-art__fill')).toHaveCount(1);
+    await expect(page.locator('.activity-done')).toContainText('Olha a casinha!');
+    await expect(page.locator('.activity-step')).toHaveCount(6);
+
+    // Um dos novos desenhos: o peixinho.
+    await page.getByRole('link', { name: 'Desafio 4: Peixinho' }).click();
+    await expect(page).toHaveURL(/#\/atividades\/numeros\/peixinho$/);
+    await expect(page.locator('.activity__prompt h2')).toHaveText('Peixinho');
+    for (const number of [1, 2, 3, 4, 5]) {
+      await page.getByRole('button', { name: `Número ${number}`, exact: true }).click();
+    }
+    await expect(page.locator('.numbers__board--done')).toBeVisible();
+    await expect(page.locator('.number-art__detail')).toBeVisible();
+    await expect(page.locator('.activity-done')).toContainText('Olha o peixinho!');
+
+    // Seguir a linha: o dedo (mouse) acompanha o caminho curvo até o fim.
+    await page.goto('/#/atividades/caminho/flor');
+    await expect(page.getByRole('heading', { name: 'Siga a linha' })).toBeVisible();
+    const trace = page.locator('.trace__board');
+    await expect(trace).toBeVisible();
+    const traceBox = await trace.boundingBox();
+    if (!traceBox) {
+      throw new Error('O tabuleiro de seguir a linha não tem dimensões');
+    }
+    const waypoints = [
+      [12, 58],
+      [30, 44],
+      [50, 60],
+      [70, 44],
+      [88, 50],
+    ] as const;
+    const boardPoint = ([x, y]: readonly [number, number]): { x: number; y: number } => ({
+      x: traceBox.x + (traceBox.width * x) / 100,
+      y: traceBox.y + (traceBox.height * y) / 100,
+    });
+    const start = boardPoint(waypoints[0]);
+    await page.mouse.move(start.x, start.y);
+    await page.mouse.down();
+    for (const waypoint of waypoints.slice(1)) {
+      const target = boardPoint(waypoint);
+      await page.mouse.move(target.x, target.y, { steps: 14 });
+    }
+    await page.mouse.up();
+    await expect(trace).toHaveClass(/trace__board--done/);
+    await expect(page.locator('.activity-done')).toContainText('A abelha chegou à flor');
+
+    // Contar até 5: ligar cada grupo ao numeral.
+    await page.goto('/#/atividades/conte/ate-5');
+    await expect(page.getByRole('heading', { name: 'Conte e ligue' })).toBeVisible();
+    await expect(page.locator('.match-card__cluster')).toHaveCount(3);
+    await page.getByRole('button', { name: 'Grupo com 2 morangos' }).click();
+    await page.getByRole('button', { name: 'Número 2', exact: true }).click();
+    await page.getByRole('button', { name: 'Grupo com 4 peixinhos' }).click();
+    await page.getByRole('button', { name: 'Número 4', exact: true }).click();
+    await page.getByRole('button', { name: 'Grupo com 5 estrelinhas' }).click();
+    await page.getByRole('button', { name: 'Número 5', exact: true }).click();
+    await expect(page.locator('.activity-done')).toContainText('Você contou até 5!');
+
+    // O seletor mostra o resumo guardado, mesmo depois de recarregar.
+    await page.goto('/#/atividades');
+    await expect(page.locator('.activities__note')).toContainText('5 de 14 desafios concluídos');
+    await expect(page.locator('.activity-card').filter({ hasText: 'Quem combina?' })).toContainText(
+      '1 de 3',
+    );
+    await expect(
+      page.locator('.activity-card').filter({ hasText: 'Ligue os números' }),
+    ).toContainText('2 de 6');
+    await page.reload();
+    await expect(page.locator('.activities__note')).toContainText('5 de 14 desafios concluídos');
+    await expect(page.locator('.activity-card').filter({ hasText: 'Siga a linha' })).toContainText(
+      '1 de 3',
+    );
+
+    // Recomeçar as brincadeiras zera o progresso dos desafios, sem apagar o resto.
+    await page.getByRole('button', { name: 'Recomeçar as brincadeiras' }).click();
+    const dialog = page.getByRole('alertdialog', { name: 'Recomeçar as brincadeiras?' });
+    await expect(dialog).toContainText('Seus desenhos e as cores das figuras continuam guardados');
+    await dialog.getByRole('button', { name: 'Recomeçar', exact: true }).click();
+    await expect(dialog).toBeHidden();
+    await expect(page.locator('.activities__note')).toContainText('0 de 14 desafios concluídos');
+    await expect(
+      page.locator('.activity-card').filter({ hasText: 'Ligue os números' }),
+    ).toContainText('Começar');
+    await expect(page.getByRole('button', { name: 'Recomeçar as brincadeiras' })).toHaveCount(0);
+    await page.reload();
+    await expect(page.locator('.activities__note')).toContainText('0 de 14 desafios concluídos');
+    await expect(page.locator('.activity-card').filter({ hasText: 'Quem combina?' })).toContainText(
+      'Começar',
+    );
+
+    expect(errors).toEqual([]);
+  });
 });

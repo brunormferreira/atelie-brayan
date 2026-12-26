@@ -152,6 +152,19 @@ test.describe('PWA offline', () => {
     await page.goto('/#/gallery');
     await expect(page.locator('.art-card')).toHaveCount(1);
 
+    // As atividades também abrem, brincam e recarregam sem internet.
+    await page.goto('/#/atividades');
+    await expect(page.locator('.activity-card')).toHaveCount(4);
+    await page.locator('.activity-card').filter({ hasText: 'Ligue os números' }).click();
+    await expect(page).toHaveURL(/#\/atividades\/numeros\/casinha$/);
+    for (const number of [1, 2, 3, 4, 5]) {
+      await page.getByRole('button', { name: `Número ${number}`, exact: true }).click();
+    }
+    await expect(page.locator('.activity-done')).toContainText('Olha a casinha!');
+    await page.reload();
+    await expect(page.locator('.activity__done-chip')).toContainText('Já brincou');
+    await expect(page.locator('.activity-step--done')).toHaveCount(1);
+
     expect(errors).toEqual([]);
   });
 });
