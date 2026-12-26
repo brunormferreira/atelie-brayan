@@ -54,10 +54,10 @@ Este documento organiza o que já está pronto e o que vem depois. A ordem prior
 ## ✅ Concluído — Atividades de cognição (MVP)
 
 - [x] Quarta aventura **Brincar de pensar** na home, exibindo desafios feitos e atividades completas
-- [x] Rota própria `/atividades`, com seletor de 4 atividades e 14 desafios que retoma o primeiro desafio em aberto
+- [x] Rota própria `/atividades`, com seletor de 4 atividades e 17 desafios que retoma o primeiro desafio em aberto
 - [x] **Quem combina?** (3 desafios de ligar pares) e **Conte e ligue** (contar grupinhos e ligar ao numeral, até 3 e até 5)
 - [x] **Ligue os números**: conectar 1 → 2 → 3 → 4 → 5 para revelar seis desenhos (casinha, foguete, barquinho, peixinho, gatinho e balão), com "Mostrar o caminho"
-- [x] **Siga a linha**: tracejar 3 caminhos curvos com Pointer Events, tolerância proporcional ao tabuleiro, suavização Catmull-Rom e "Mostrar o caminho" (instantâneo com `prefers-reduced-motion`)
+- [x] **Siga a linha**: tracejar 6 caminhos em complexidade crescente (ondas, vale, arco, degraus e zigue-zagues) com Pointer Events, tolerância proporcional ao tabuleiro, suavização Catmull-Rom e "Mostrar o caminho" (instantâneo com `prefers-reduced-motion`)
 - [x] Feedback calmo sem placar, cronômetro ou som de erro; tentativa que não combina volta e pode ser repetida; progresso local idempotente e sanitizado em `pinta-brayan:v1:activities:progress`
 - [x] Botão **Recomeçar as brincadeiras** no seletor, com confirmação, zerando só o progresso dos desafios e preservando desenhos, cores e galeria
 - [x] Testes unitários de catálogo, geometria, store, tabuleiros e páginas (hoje são 129) e E2E dos quatro tipos nos dois motores, incluindo teclado, recarregar, reset do progresso e offline
