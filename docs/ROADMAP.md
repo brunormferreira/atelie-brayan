@@ -62,6 +62,12 @@ Este documento organiza o que já está pronto e o que vem depois. A ordem prior
 - [x] Botão **Recomeçar as brincadeiras** no seletor, com confirmação, zerando só o progresso dos desafios e preservando desenhos, cores e galeria
 - [x] Testes unitários de catálogo, geometria, store, tabuleiros e páginas (hoje são 129) e E2E dos quatro tipos nos dois motores, incluindo teclado, recarregar, reset do progresso e offline
 
+## ✅ Concluído — Grupo Dinossauros no colorir
+
+- [x] Quarto grupo do livro de colorir, **Dinossauros**, com 8 figuras autorais em SVG (tiranossauro, tricerátops, estegossauro, braquiossauro, pterodáctilo, vulcão, ovo de dino e pegadas), 15 partes pintáveis grandes por figura e detalhes pequenos fora das regiões
+- [x] Seletor com 4 grupos e 32 figuras no total, mantendo o progresso por figura e por grupo
+- [x] Testes unitários de catálogo/grupos atualizados (hoje são 130) e novo fluxo E2E de escolher, colorir, recarregar e completar uma figura de dinossauro nos dois motores
+
 ## 🚀 Próxima entrega de infraestrutura
 
 ### Fluxo de release por tag
@@ -76,7 +82,7 @@ Este documento organiza o que já está pronto e o que vem depois. A ordem prior
 
 ### 1. Mais conteúdo para colorir
 
-- [ ] Novos grupos temáticos: dinossauros, unicórnios, castelo, fundo do mar, fazenda
+- [ ] Novos grupos temáticos: unicórnios, castelo, fundo do mar, fazenda
 - [ ] Mais veículos (moto, bicicleta, helicóptero) no grupo que já existe
 - [ ] Figuras sazonais (Natal, Páscoa, festa junina)
 - [ ] Indicação visual de "novidade" no seletor
@@ -124,7 +130,7 @@ O MVP de ligar pares, ligar números, seguir caminhos e contar/ligar quantidades
 ### 4. Qualidade e acessibilidade
 
 - [x] Testes E2E com Playwright no Chromium e no WebKit: desenhar, colorir, salvar, recarregar, apagar, brincar de pensar (pares, números, tracejo e contagem), reset completo, PWA offline real, atualização sem reinstalar entre duas versões e tela de emergência
-- [x] Mais testes unitários de componentes e serviços, além de casos de borda das stores (hoje são 129 testes)
+- [x] Mais testes unitários de componentes e serviços, além de casos de borda das stores (hoje são 130 testes)
 - [x] Navegação por teclado e foco visível nas regiões, diálogos e lightbox
 - [x] Rótulos e instruções para leitores de tela nas regiões do colorir
 - [x] Revisar `prefers-reduced-motion` em confetes e animações
