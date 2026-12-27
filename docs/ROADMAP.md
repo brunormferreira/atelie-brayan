@@ -74,6 +74,12 @@ Este documento organiza o que já está pronto e o que vem depois. A ordem prior
 - [x] Seletor de grupos com cartões retangulares (emoji, nome, subtítulo e progresso) que quebram em novas linhas em vez de rolar na horizontal: duas colunas no celular (a última ímpar ocupa a linha inteira) e até cinco cartões lado a lado no desktop, mantendo o destaque do grupo ativo
 - [x] Catálogo com 5 grupos e 40 figuras no total, testes unitários de catálogo/grupos atualizados (hoje são 131) e novo fluxo E2E de escolher, colorir, recarregar e completar uma figura do fundo do mar nos dois motores
 
+## ✅ Concluído — Grupo Unicórnios e dados por grupo
+
+- [x] Sexto grupo do livro de colorir, **Unicórnios**, com 8 figuras autorais em SVG (unicórnio, unicórnio alado, unicórnio bebê, narval, arco-íris, estrela cadente, lua sonhadora e coração mágico), 15 partes pintáveis grandes por figura e detalhes pequenos decorativos fora das regiões
+- [x] Catálogo dividido por grupo: modelo em `coloring-page.model.ts`, categorias em `coloring-categories.ts`, arte de cada grupo em `data/coloring-pages/<grupo>.ts` e `data/coloring-pages/index.ts` apenas agregando e extraindo as regiões
+- [x] Catálogo com 6 grupos e 48 figuras no total, testes unitários de catálogo/grupos atualizados (hoje são 132) e novo fluxo E2E de escolher, colorir, recarregar e completar uma figura de unicórnio nos dois motores
+
 ## 🚀 Próxima entrega de infraestrutura
 
 ### Fluxo de release por tag
@@ -88,7 +94,7 @@ Este documento organiza o que já está pronto e o que vem depois. A ordem prior
 
 ### 1. Mais conteúdo para colorir
 
-- [ ] Novos grupos temáticos: unicórnios, castelo, fazenda
+- [ ] Novos grupos temáticos: castelo, fazenda, espaço
 - [ ] Mais veículos (moto, bicicleta, helicóptero) no grupo que já existe
 - [ ] Figuras sazonais (Natal, Páscoa, festa junina)
 - [ ] Indicação visual de "novidade" no seletor
@@ -136,7 +142,7 @@ O MVP de ligar pares, ligar números, seguir caminhos e contar/ligar quantidades
 ### 4. Qualidade e acessibilidade
 
 - [x] Testes E2E com Playwright no Chromium e no WebKit: desenhar, colorir, salvar, recarregar, apagar, brincar de pensar (pares, números, tracejo e contagem), reset completo, PWA offline real, atualização sem reinstalar entre duas versões e tela de emergência
-- [x] Mais testes unitários de componentes e serviços, além de casos de borda das stores (hoje são 131 testes)
+- [x] Mais testes unitários de componentes e serviços, além de casos de borda das stores (hoje são 132 testes)
 - [x] Navegação por teclado e foco visível nas regiões, diálogos e lightbox
 - [x] Rótulos e instruções para leitores de tela nas regiões do colorir
 - [x] Revisar `prefers-reduced-motion` em confetes e animações
