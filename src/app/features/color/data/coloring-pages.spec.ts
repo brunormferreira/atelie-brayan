@@ -2,7 +2,7 @@ import { COLORING_CATEGORIES, COLORING_PAGES, findColoringPage } from './colorin
 
 describe('coloring pages', () => {
   it('ships unique pages grouped into categories', () => {
-    expect(COLORING_PAGES.length).toBe(24);
+    expect(COLORING_PAGES.length).toBe(32);
     const ids = new Set(COLORING_PAGES.map((page) => page.id));
     expect(ids.size).toBe(COLORING_PAGES.length);
 
@@ -16,13 +16,16 @@ describe('coloring pages', () => {
   });
 
   it('balances every group with eight figures each', () => {
-    const classics = COLORING_PAGES.filter((page) => page.category === 'classicos');
-    const vehicles = COLORING_PAGES.filter((page) => page.category === 'veiculos');
-    const heroes = COLORING_PAGES.filter((page) => page.category === 'herois');
+    expect(COLORING_CATEGORIES.map((category) => category.id)).toEqual([
+      'classicos',
+      'veiculos',
+      'herois',
+      'dinossauros',
+    ]);
+    for (const category of COLORING_CATEGORIES) {
+      expect(COLORING_PAGES.filter((page) => page.category === category.id)).toHaveLength(8);
+    }
 
-    expect(classics.length).toBe(8);
-    expect(vehicles.length).toBe(8);
-    expect(heroes.length).toBe(8);
     expect(findColoringPage('heroi')?.category).toBe('herois');
     expect(findColoringPage('escudo')?.category).toBe('herois');
     expect(findColoringPage('joaninha')?.category).toBe('classicos');
@@ -30,6 +33,26 @@ describe('coloring pages', () => {
     expect(findColoringPage('trator')?.name).toBe('Trator');
     expect(findColoringPage('trator')?.category).toBe('veiculos');
     expect(findColoringPage('carro')?.category).toBe('veiculos');
+  });
+
+  it('ships the dinosaur group with rich artwork of 13 to 15 regions', () => {
+    const dinosaurs = COLORING_PAGES.filter((page) => page.category === 'dinossauros');
+
+    expect(dinosaurs.map((page) => page.id)).toEqual([
+      'tiranossauro',
+      'triceratops',
+      'estegossauro',
+      'braquiossauro',
+      'pterodactilo',
+      'vulcao',
+      'ovo-de-dino',
+      'pegadas',
+    ]);
+    for (const page of dinosaurs) {
+      expect(page.regionCount).toBeGreaterThanOrEqual(13);
+      expect(page.regionCount).toBeLessThanOrEqual(15);
+      expect(page.regionIds).toContain('fundo');
+    }
   });
 
   it('has valid, unique regions per page', () => {

@@ -74,9 +74,14 @@ describe('ColoringStore', () => {
   it('groups the catalog by category with per-group progress', () => {
     const groups = store.catalogGroups();
 
-    expect(groups.map((group) => group.category.id)).toEqual(['classicos', 'veiculos', 'herois']);
+    expect(groups.map((group) => group.category.id)).toEqual([
+      'classicos',
+      'veiculos',
+      'herois',
+      'dinossauros',
+    ]);
     expect(groups.reduce((total, group) => total + group.total, 0)).toBe(store.catalog().length);
-    expect(groups.map((group) => group.total)).toEqual([8, 8, 8]);
+    expect(groups.map((group) => group.total)).toEqual([8, 8, 8, 8]);
     expect(
       groups.every((group) =>
         group.items.every((item) => item.page.category === group.category.id),
@@ -174,6 +179,6 @@ describe('ColoringStore', () => {
     expect(restored.fillsFor('peixe')).toEqual({ corpo: '#ff5d6c' });
     expect(restored.fillsFor('quebrada')).toEqual({});
     expect(restored.fillsFor('lista')).toEqual({});
-    expect(restored.catalogGroups()).toHaveLength(3);
+    expect(restored.catalogGroups()).toHaveLength(4);
   });
 });
