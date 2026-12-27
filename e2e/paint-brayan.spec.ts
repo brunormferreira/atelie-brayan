@@ -195,6 +195,72 @@ test.describe('Pinta, Brayan!', () => {
     expect(errors).toEqual([]);
   });
 
+  test('escolhe o fundo do mar, colore uma figura e guarda o progresso no grupo', async ({
+    page,
+  }) => {
+    const errors: string[] = [];
+    page.on('console', (message) => {
+      if (message.type() === 'error') {
+        errors.push(message.text());
+      }
+    });
+    page.on('pageerror', (error) => errors.push(error.message));
+
+    await page.goto('/#/color');
+    await expect(page.getByRole('heading', { name: 'Livro de colorir' })).toBeVisible();
+
+    const seaTab = page.locator('.group-tab').filter({ hasText: 'Fundo do mar' });
+    await expect(seaTab).toContainText('0/8');
+    await seaTab.click();
+    await expect(seaTab).toHaveClass(/group-tab--active/);
+    await expect(page.locator('.figure-card')).toHaveCount(8);
+
+    await page.locator('.figure-card').filter({ hasText: 'Polvo' }).click();
+    await expect(page).toHaveURL(/#\/color\/polvo$/);
+    await expect(page.getByRole('heading', { name: 'Polvo' })).toBeVisible();
+
+    const progress = page.locator('.color-caption__progress');
+    await expect(progress).toContainText('0 de 15');
+
+    const arm = page.locator('.coloring-art [data-region="braco-3"]');
+    await arm.click();
+    await expect(arm).toHaveAttribute('fill', '#ff5d6c');
+    await expect(progress).toContainText('1 de 15');
+
+    await page.getByRole('button', { name: 'Azul', exact: true }).click();
+    const head = page.locator('.coloring-art [data-region="cabeca"]');
+    await head.focus();
+    await page.keyboard.press('Enter');
+    await expect(head).toHaveAttribute('fill', '#4d9bff');
+    await expect(progress).toContainText('2 de 15');
+
+    await page.reload();
+    await expect(page.locator('.coloring-art [data-region="braco-3"]')).toHaveAttribute(
+      'fill',
+      '#ff5d6c',
+    );
+    await expect(page.locator('.coloring-art [data-region="cabeca"]')).toHaveAttribute(
+      'fill',
+      '#4d9bff',
+    );
+
+    await page.goto('/#/color');
+    await page.locator('.group-tab').filter({ hasText: 'Fundo do mar' }).click();
+    const card = page.locator('.figure-card').filter({ hasText: 'Polvo' });
+    await expect(card.locator('.figure-card__progress')).toHaveText('2/15');
+
+    await card.click();
+    await page.getByRole('button', { name: 'Colorir tudo com mágica' }).click();
+    await expect(page.locator('.color-caption__done')).toContainText('Pronto!');
+    await expect(page.locator('.coloring-art [data-region][fill="#ffffff"]')).toHaveCount(0);
+
+    await page.goto('/#/color');
+    await page.locator('.group-tab').filter({ hasText: 'Fundo do mar' }).click();
+    await expect(page.locator('.figure-card__done')).toHaveCount(1);
+
+    expect(errors).toEqual([]);
+  });
+
   test('brinca de ligar, contar, seguir caminho e ligar números, guardando o progresso', async ({
     page,
   }) => {
