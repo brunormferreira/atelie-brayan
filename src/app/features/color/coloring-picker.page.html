@@ -36,6 +36,7 @@
       <button
         type="button"
         class="group-tab"
+        [attr.data-category]="group.category.id"
         [class.group-tab--active]="group.category.id === activeGroup()?.category.id"
         [style.--accent]="group.category.accent"
         [attr.aria-pressed]="group.category.id === activeGroup()?.category.id"
