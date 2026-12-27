@@ -2,7 +2,7 @@ import { COLORING_CATEGORIES, COLORING_PAGES, findColoringPage } from './colorin
 
 describe('coloring pages', () => {
   it('ships unique pages grouped into categories', () => {
-    expect(COLORING_PAGES.length).toBe(32);
+    expect(COLORING_PAGES.length).toBe(40);
     const ids = new Set(COLORING_PAGES.map((page) => page.id));
     expect(ids.size).toBe(COLORING_PAGES.length);
 
@@ -21,6 +21,7 @@ describe('coloring pages', () => {
       'veiculos',
       'herois',
       'dinossauros',
+      'fundo-do-mar',
     ]);
     for (const category of COLORING_CATEGORIES) {
       expect(COLORING_PAGES.filter((page) => page.category === category.id)).toHaveLength(8);
@@ -49,6 +50,26 @@ describe('coloring pages', () => {
       'pegadas',
     ]);
     for (const page of dinosaurs) {
+      expect(page.regionCount).toBeGreaterThanOrEqual(13);
+      expect(page.regionCount).toBeLessThanOrEqual(15);
+      expect(page.regionIds).toContain('fundo');
+    }
+  });
+
+  it('ships the sea group with rich artwork of 13 to 15 regions', () => {
+    const sea = COLORING_PAGES.filter((page) => page.category === 'fundo-do-mar');
+
+    expect(sea.map((page) => page.id)).toEqual([
+      'polvo',
+      'tartaruga',
+      'caranguejo',
+      'baleia',
+      'golfinho',
+      'peixe-palhaco',
+      'estrela-do-mar',
+      'concha',
+    ]);
+    for (const page of sea) {
       expect(page.regionCount).toBeGreaterThanOrEqual(13);
       expect(page.regionCount).toBeLessThanOrEqual(15);
       expect(page.regionIds).toContain('fundo');

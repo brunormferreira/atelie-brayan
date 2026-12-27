@@ -79,9 +79,10 @@ describe('ColoringStore', () => {
       'veiculos',
       'herois',
       'dinossauros',
+      'fundo-do-mar',
     ]);
     expect(groups.reduce((total, group) => total + group.total, 0)).toBe(store.catalog().length);
-    expect(groups.map((group) => group.total)).toEqual([8, 8, 8, 8]);
+    expect(groups.map((group) => group.total)).toEqual([8, 8, 8, 8, 8]);
     expect(
       groups.every((group) =>
         group.items.every((item) => item.page.category === group.category.id),
@@ -179,6 +180,6 @@ describe('ColoringStore', () => {
     expect(restored.fillsFor('peixe')).toEqual({ corpo: '#ff5d6c' });
     expect(restored.fillsFor('quebrada')).toEqual({});
     expect(restored.fillsFor('lista')).toEqual({});
-    expect(restored.catalogGroups()).toHaveLength(4);
+    expect(restored.catalogGroups()).toHaveLength(5);
   });
 });
