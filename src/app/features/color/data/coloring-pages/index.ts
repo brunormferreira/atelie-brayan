@@ -4,6 +4,7 @@ import { CLASSICOS } from './classicos';
 import { DINOSSAUROS } from './dinossauros';
 import { FUNDO_DO_MAR } from './fundo-do-mar';
 import { HEROIS } from './herois';
+import { UNICORNIOS } from './unicornios';
 import { VEICULOS } from './veiculos';
 
 export * from '../coloring-categories';
@@ -19,6 +20,7 @@ const PAGES_BY_CATEGORY: Readonly<Record<ColoringCategoryId, readonly ColoringPa
   herois: HEROIS,
   dinossauros: DINOSSAUROS,
   'fundo-do-mar': FUNDO_DO_MAR,
+  unicornios: UNICORNIOS,
 };
 
 function extractRegions(svg: string): readonly string[] {

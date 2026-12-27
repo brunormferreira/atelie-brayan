@@ -1,5 +1,5 @@
 export type ColoringCategoryId =
-  'classicos' | 'veiculos' | 'herois' | 'dinossauros' | 'fundo-do-mar';
+  'classicos' | 'veiculos' | 'herois' | 'dinossauros' | 'fundo-do-mar' | 'unicornios';
 
 export interface ColoringCategory {
   readonly id: ColoringCategoryId;

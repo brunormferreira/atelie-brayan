@@ -37,4 +37,11 @@ export const COLORING_CATEGORIES: readonly ColoringCategory[] = [
     tagline: 'Bolhas e aventuras',
     accent: '#63c7ff',
   },
+  {
+    id: 'unicornios',
+    name: 'Unicórnios',
+    emoji: '🦄',
+    tagline: 'Magia e arco-íris',
+    accent: '#f58ed2',
+  },
 ];

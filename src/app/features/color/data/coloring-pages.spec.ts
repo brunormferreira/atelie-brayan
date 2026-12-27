@@ -2,7 +2,7 @@ import { COLORING_CATEGORIES, COLORING_PAGES, findColoringPage } from './colorin
 
 describe('coloring pages', () => {
   it('ships unique pages grouped into categories', () => {
-    expect(COLORING_PAGES.length).toBe(40);
+    expect(COLORING_PAGES.length).toBe(48);
     const ids = new Set(COLORING_PAGES.map((page) => page.id));
     expect(ids.size).toBe(COLORING_PAGES.length);
 
@@ -22,6 +22,7 @@ describe('coloring pages', () => {
       'herois',
       'dinossauros',
       'fundo-do-mar',
+      'unicornios',
     ]);
     for (const category of COLORING_CATEGORIES) {
       expect(COLORING_PAGES.filter((page) => page.category === category.id)).toHaveLength(8);
@@ -70,6 +71,26 @@ describe('coloring pages', () => {
       'concha',
     ]);
     for (const page of sea) {
+      expect(page.regionCount).toBeGreaterThanOrEqual(13);
+      expect(page.regionCount).toBeLessThanOrEqual(15);
+      expect(page.regionIds).toContain('fundo');
+    }
+  });
+
+  it('ships the unicorn group with rich artwork of 13 to 15 regions', () => {
+    const unicorns = COLORING_PAGES.filter((page) => page.category === 'unicornios');
+
+    expect(unicorns.map((page) => page.id)).toEqual([
+      'unicornio',
+      'unicornio-alado',
+      'unicornio-bebe',
+      'narval',
+      'arco-iris',
+      'estrela-cadente',
+      'lua-sonhadora',
+      'coracao-magico',
+    ]);
+    for (const page of unicorns) {
       expect(page.regionCount).toBeGreaterThanOrEqual(13);
       expect(page.regionCount).toBeLessThanOrEqual(15);
       expect(page.regionIds).toContain('fundo');
