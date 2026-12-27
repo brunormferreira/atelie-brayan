@@ -68,6 +68,12 @@ Este documento organiza o que já está pronto e o que vem depois. A ordem prior
 - [x] Seletor com 4 grupos e 32 figuras no total, mantendo o progresso por figura e por grupo
 - [x] Testes unitários de catálogo/grupos atualizados (hoje são 130) e novo fluxo E2E de escolher, colorir, recarregar e completar uma figura de dinossauro nos dois motores
 
+## ✅ Concluído — Grupo Fundo do mar e seletor em linhas
+
+- [x] Quinto grupo do livro de colorir, **Fundo do mar**, com 8 figuras autorais em SVG (polvo, tartaruga, caranguejo, baleia, golfinho, peixe-palhaço, estrela-do-mar e concha), 15 partes pintáveis grandes por figura e detalhes pequenos decorativos fora das regiões
+- [x] Seletor de grupos com cartões retangulares (emoji, nome, subtítulo e progresso) que quebram em novas linhas em vez de rolar na horizontal: duas colunas no celular (a última ímpar ocupa a linha inteira) e até cinco cartões lado a lado no desktop, mantendo o destaque do grupo ativo
+- [x] Catálogo com 5 grupos e 40 figuras no total, testes unitários de catálogo/grupos atualizados (hoje são 131) e novo fluxo E2E de escolher, colorir, recarregar e completar uma figura do fundo do mar nos dois motores
+
 ## 🚀 Próxima entrega de infraestrutura
 
 ### Fluxo de release por tag
@@ -82,7 +88,7 @@ Este documento organiza o que já está pronto e o que vem depois. A ordem prior
 
 ### 1. Mais conteúdo para colorir
 
-- [ ] Novos grupos temáticos: unicórnios, castelo, fundo do mar, fazenda
+- [ ] Novos grupos temáticos: unicórnios, castelo, fazenda
 - [ ] Mais veículos (moto, bicicleta, helicóptero) no grupo que já existe
 - [ ] Figuras sazonais (Natal, Páscoa, festa junina)
 - [ ] Indicação visual de "novidade" no seletor
@@ -130,7 +136,7 @@ O MVP de ligar pares, ligar números, seguir caminhos e contar/ligar quantidades
 ### 4. Qualidade e acessibilidade
 
 - [x] Testes E2E com Playwright no Chromium e no WebKit: desenhar, colorir, salvar, recarregar, apagar, brincar de pensar (pares, números, tracejo e contagem), reset completo, PWA offline real, atualização sem reinstalar entre duas versões e tela de emergência
-- [x] Mais testes unitários de componentes e serviços, além de casos de borda das stores (hoje são 130 testes)
+- [x] Mais testes unitários de componentes e serviços, além de casos de borda das stores (hoje são 131 testes)
 - [x] Navegação por teclado e foco visível nas regiões, diálogos e lightbox
 - [x] Rótulos e instruções para leitores de tela nas regiões do colorir
 - [x] Revisar `prefers-reduced-motion` em confetes e animações
