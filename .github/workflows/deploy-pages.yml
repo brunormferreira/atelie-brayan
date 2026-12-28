@@ -1,12 +1,9 @@
 name: Deploy to GitHub Pages
 
 on:
+  push:
+    tags: ['v*']
   workflow_dispatch:
-    inputs:
-      tag:
-        description: 'Tag vX.Y.Z para publicar (em branco: tag mais recente da ref)'
-        required: false
-        type: string
 
 permissions:
   contents: read
@@ -20,16 +17,10 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    env:
-      # Explicit tag input keeps the build on the requested release even though
-      # the workflow runs on main to satisfy the github-pages environment rule.
-      APP_VERSION: ${{ inputs.tag }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          # Build the requested release tag; fall back to the dispatched ref.
-          ref: ${{ inputs.tag || github.ref }}
           # Tags are needed to resolve the app version, including on manual runs.
           fetch-depth: 0
 

@@ -83,7 +83,7 @@ Este documento organiza o que já está pronto e o que vem depois. A ordem prior
 ## ✅ Concluído — Fluxo de release por tag
 
 - [x] Deploy do GitHub Pages disparado por `push` de tags `v*`, mantendo o disparo manual (`workflow_dispatch`)
-- [x] Tags disparam o deploy na `main` com a tag como entrada, respeitando a proteção do ambiente `github-pages` (que só aceita implantações da branch `main`) e mantendo checkout e build no commit da tag
+- [x] Regra do ambiente `github-pages` liberada para tags `v*`, com build e deploy diretamente na ref da tag
 - [x] Versão do app resolvida pela tag no momento do build (`scripts/app-version.mjs` → `app-version.generated.ts` → `APP_INFO.version`), sem bump manual em `package.json` ou `app-info.ts`
 - [x] Checks de formatação, lint, testes do script de versão, testes unitários e E2E continuam obrigatórios antes do deploy
 - [x] Builds locais seguem funcionando com a tag mais recente ou a versão de `package.json` como reserva; tags fora de `vX.Y.Z` falham com mensagem clara
@@ -111,12 +111,12 @@ Este documento organiza o que já está pronto e o que vem depois. A ordem prior
 - [x] Validação manual em iPhone e Android físicos feita pelo responsável; novos problemas serão tratados como bugs pontuais
 - [x] Verificação completa: formatação, lint, 11 testes do script de versão, 143 testes unitários, 22 E2E (Chromium + WebKit) e build
 
-## ✅ Concluído — Correção do deploy por tag (v1.6.1)
+## ✅ Concluído — Correção do deploy por tag (v1.6.1 → v1.6.2)
 
-- [x] `v1.6.0` teve o deploy barrado pela proteção do ambiente `github-pages`, que só aceita implantações da `main`
-- [x] `.github/workflows/tag-release.yml` passa a iniciar o deploy na `main` com a tag como entrada, mantendo o ambiente protegido
-- [x] O build do deploy faz checkout da tag pedida e define `APP_VERSION` com ela; disparo manual (`workflow_dispatch`) aceita tag opcional
-- [x] `v1.6.1` publicada pelo fluxo corrigido, com o mesmo conteúdo da `v1.6.0`
+- [x] `v1.6.0` teve o deploy barrado pela proteção do ambiente `github-pages`, que só aceitava implantações da `main`
+- [x] `v1.6.1` publicou pelo caminho alternativo: `tag-release.yml` disparava o deploy na `main` com a tag como entrada
+- [x] Regra do ambiente `github-pages` liberada para tags `v*`; `.github/workflows/deploy-pages.yml` voltou a disparar direto no `push` de tags `v*` e no `workflow_dispatch`, com checkout, build e deploy na própria ref da tag
+- [x] `v1.6.2` publicada pelo fluxo direto de tag
 
 ## 🚀 Planejamento pós-v1.6.0
 
