@@ -6,6 +6,9 @@
 /out-tsc
 /bazel-out
 
+# Version generated from the release tag at build time
+/src/app/core/app-version.generated.ts
+
 # Node
 /node_modules
 npm-debug.log
