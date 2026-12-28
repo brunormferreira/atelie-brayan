@@ -44,4 +44,11 @@ export const COLORING_CATEGORIES: readonly ColoringCategory[] = [
     tagline: 'Magia e arco-íris',
     accent: '#f58ed2',
   },
+  {
+    id: 'castelo',
+    name: 'Castelo',
+    emoji: '🏰',
+    tagline: 'Reis, dragões e magia',
+    accent: '#b79cff',
+  },
 ];
