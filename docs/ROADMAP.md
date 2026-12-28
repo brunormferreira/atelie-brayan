@@ -80,21 +80,35 @@ Este documento organiza o que já está pronto e o que vem depois. A ordem prior
 - [x] Catálogo dividido por grupo: modelo em `coloring-page.model.ts`, categorias em `coloring-categories.ts`, arte de cada grupo em `data/coloring-pages/<grupo>.ts` e `data/coloring-pages/index.ts` apenas agregando e extraindo as regiões
 - [x] Catálogo com 6 grupos e 48 figuras no total, testes unitários de catálogo/grupos atualizados (hoje são 132) e novo fluxo E2E de escolher, colorir, recarregar e completar uma figura de unicórnio nos dois motores
 
-## 🚀 Próxima entrega de infraestrutura
+## ✅ Concluído — Fluxo de release por tag
 
-### Fluxo de release por tag
+- [x] Deploy do GitHub Pages disparado por `push` de tags `v*`, mantendo o disparo manual (`workflow_dispatch`)
+- [x] Versão do app resolvida pela tag no momento do build (`scripts/app-version.mjs` → `app-version.generated.ts` → `APP_INFO.version`), sem bump manual em `package.json` ou `app-info.ts`
+- [x] Checks de formatação, lint, testes do script de versão, testes unitários e E2E continuam obrigatórios antes do deploy
+- [x] Builds locais seguem funcionando com a tag mais recente ou a versão de `package.json` como reserva; tags fora de `vX.Y.Z` falham com mensagem clara
+- [x] Documentação de release atualizada no README
 
-- [ ] Disparar o deploy do GitHub Pages por `push` de tags `v*` (mantendo o disparo manual)
-- [ ] Gerar a versão do app a partir da tag no build (fim do bump manual em `package.json`/`app-info.ts`)
-- [ ] Manter os checks antes do deploy e validar o fluxo com a próxima tag
+**Por quê:** a tag vira a fonte da verdade da versão publicada e do commit implantado; sem tag nova, nada é publicado.
 
-**Por quê:** a tag vira a fonte da verdade da versão publicada e do commit implantado; sem tag nova, nada é publicado. A implementação envolve o workflow `.github/workflows/deploy-pages.yml`, um script que resolve a tag e gera a versão para o build, e `APP_INFO.version` lendo esse valor.
+## ✅ Concluído — Grupo Castelo no colorir
+
+- [x] Sétimo grupo do livro de colorir, **Castelo**, com 8 figuras autorais em SVG (castelo, poço dos desejos, cavaleiro, dragão, fada, mago, coroa e carruagem), 15 partes pintáveis grandes por figura e detalhes pequenos decorativos fora das regiões
+- [x] Categoria registrada em `coloring-categories.ts`, arte própria em `data/coloring-pages/castelo.ts` e lista agregada em `PAGES_BY_CATEGORY`
+- [x] Catálogo com 7 grupos e 56 figuras no total, testes unitários de catálogo/grupos atualizados e novo fluxo E2E de escolher, colorir, recarregar e completar uma figura do castelo nos dois motores
+
+## ✅ Concluído — Classificar e guardar
+
+- [x] Quinta atividade de cognição, **Classificar e guardar**, com 4 desafios: por cor, por tamanho, frutas e bichos, roupas e brinquedos
+- [x] Potes grandes com itens que podem ser guardados tocando (selecionar e tocar no pote) ou arrastando com Pointer Events; soltar no pote errado devolve o item com calma, sem som de erro ou perda de progresso
+- [x] Alternativa por teclado (Enter/Espaço nos botões), status acessível com `aria-live`, alvos de toque grandes e animações desligadas com `prefers-reduced-motion`
+- [x] Progresso local idempotente em `pinta-brayan:v1:activities:progress`, compatível com dados já salvos e incluído no **Recomeçar as brincadeiras**
+- [x] Seletor com 5 atividades e 21 desafios, resumo da home atualizado e testes unitários/E2E do fluxo de toque e arrasto nos dois motores
 
 ## 🎯 Próximos passos
 
 ### 1. Mais conteúdo para colorir
 
-- [ ] Novos grupos temáticos: castelo, fazenda, espaço
+- [ ] Novos grupos temáticos: fazenda, espaço
 - [ ] Mais veículos (moto, bicicleta, helicóptero) no grupo que já existe
 - [ ] Figuras sazonais (Natal, Páscoa, festa junina)
 - [ ] Indicação visual de "novidade" no seletor
@@ -113,11 +127,10 @@ Este documento organiza o que já está pronto e o que vem depois. A ordem prior
 
 ### 3. Atividades de cognição (inspiração Montessori) — próximos ciclos
 
-O MVP de ligar pares, ligar números, seguir caminhos e contar/ligar quantidades já está no ar. Para os próximos ciclos, mantendo a mesma calma e o mesmo cuidado com o erro, ficam:
+O MVP de ligar pares, ligar números, seguir caminhos, contar/ligar quantidades e classificar/guardar já está no ar. Para os próximos ciclos, mantendo a mesma calma e o mesmo cuidado com o erro, ficam:
 
-- [ ] **Classificar e guardar:** agrupar por cor, tamanho ou categoria em "potes" grandes, tocando ou arrastando para o lugar certo
 - [ ] **Sequências e noções básicas:** completar sequências simples (1-2-1-2), ordenar do menor ao maior, igual/diferente, dentro/fora
-- [ ] Mais desafios nos quatro tipos já existentes (novos pares, desenhos, caminhos e contagens)
+- [ ] Mais desafios nos cinco tipos já existentes (novos pares, desenhos, caminhos, contagens e potes)
 - [ ] Instrução também por ícone/som e novos temas visuais nos tabuleiros, sem depender só de texto ou cor
 
 **Princípios Montessori e de UX infantil (já aplicados no MVP):**
@@ -141,8 +154,8 @@ O MVP de ligar pares, ligar números, seguir caminhos e contar/ligar quantidades
 
 ### 4. Qualidade e acessibilidade
 
-- [x] Testes E2E com Playwright no Chromium e no WebKit: desenhar, colorir, salvar, recarregar, apagar, brincar de pensar (pares, números, tracejo e contagem), reset completo, PWA offline real, atualização sem reinstalar entre duas versões e tela de emergência
-- [x] Mais testes unitários de componentes e serviços, além de casos de borda das stores (hoje são 132 testes)
+- [x] Testes E2E com Playwright no Chromium e no WebKit: desenhar, colorir, salvar, recarregar, apagar, brincar de pensar (pares, números, tracejo, contagem e classificação), reset completo, PWA offline real, atualização sem reinstalar entre duas versões e tela de emergência
+- [x] Mais testes unitários de componentes e serviços, além de casos de borda das stores (hoje são 143 testes, mais os testes do script de versão)
 - [x] Navegação por teclado e foco visível nas regiões, diálogos e lightbox
 - [x] Rótulos e instruções para leitores de tela nas regiões do colorir
 - [x] Revisar `prefers-reduced-motion` em confetes e animações
