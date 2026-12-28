@@ -1,0 +1,23 @@
+name: Release tag
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  dispatch-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dispatch Pages deploy from main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        # The github-pages environment only allows deployments from main.
+        # Dispatching the deploy workflow on main keeps that protection while
+        # the deploy workflow checks out the tag commit to build and test it.
+        run: gh workflow run deploy-pages.yml --repo "$REPO" --ref main -f "tag=$TAG"

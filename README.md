@@ -123,7 +123,9 @@ O deploy no GitHub Pages roda verificação de formatação, lint, testes unitá
 
 ### Release por tag
 
-A versão publicada e o commit implantado vêm da **tag Git**. O workflow `.github/workflows/deploy-pages.yml` roda a cada `push` de tag `v*` (e também por disparo manual em **Actions → Deploy to GitHub Pages → Run workflow**), executa todos os checks e só então publica no GitHub Pages. Push para `main` não publica nada por si só.
+A versão publicada e o commit implantado vêm da **tag Git**. Um `push` de tag `v*` dispara o workflow `.github/workflows/tag-release.yml`, que inicia `.github/workflows/deploy-pages.yml` na `main` com a tag como entrada. O deploy também pode ser disparado à mão em **Actions → Deploy to GitHub Pages → Run workflow**, informando ou não uma tag. O workflow faz checkout da tag pedida, executa todos os checks e só então publica no GitHub Pages. Push para `main` não publica nada por si só.
+
+O deploy roda a partir da `main` de propósito: o ambiente `github-pages` só aceita implantações dessa branch, então a tag é usada para escolher o commit e a versão do build, enquanto o ambiente continua protegido. Tags `v*` só disparam o deploy se `.github/workflows/tag-release.yml` existir no commit da tag (todas as tags criadas depois desta mudança já têm o arquivo).
 
 O script `scripts/app-version.mjs` resolve a versão nesta ordem: variável `APP_VERSION` (opcional, útil para testes locais), tag do evento do GitHub Actions, tag exata no commit atual, tag `v*` mais recente alcançável e, por fim, `package.json` quando o repositório ainda não tem tags. O resultado é gravado em `src/app/core/app-version.generated.ts` (fora do Git) e lido por `APP_INFO.version`, então não é mais preciso editar `package.json` nem `app-info.ts` a cada release.
 
