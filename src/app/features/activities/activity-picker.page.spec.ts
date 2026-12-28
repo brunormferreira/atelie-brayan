@@ -43,21 +43,23 @@ describe('ActivityPickerPage', () => {
     );
   }
 
-  it('apresenta as quatro atividades com seus desafios', () => {
+  it('apresenta as cinco atividades com seus desafios', () => {
     const links = cards();
-    expect(links).toHaveLength(4);
+    expect(links).toHaveLength(5);
     expect(links.map((link) => link.querySelector('strong')?.textContent)).toEqual([
       'Quem combina?',
       'Ligue os números',
       'Siga a linha',
       'Conte e ligue',
+      'Classificar e guardar',
     ]);
     expect(links[0]?.getAttribute('href')).toBe('/atividades/pares/bichos');
     expect(links[1]?.getAttribute('href')).toBe('/atividades/numeros/casinha');
     expect(links[2]?.getAttribute('href')).toBe('/atividades/caminho/flor');
     expect(links[3]?.getAttribute('href')).toBe('/atividades/conte/ate-3');
+    expect(links[4]?.getAttribute('href')).toBe('/atividades/classificar/cores');
     expect(links.every((link) => link.textContent?.includes('Começar'))).toBe(true);
-    expect(fixture.nativeElement.textContent).toContain('0 de 17 desafios concluídos');
+    expect(fixture.nativeElement.textContent).toContain('0 de 21 desafios concluídos');
 
     const navigate = vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
     links[0]?.click();
@@ -73,7 +75,7 @@ describe('ActivityPickerPage', () => {
     const first = cards()[0]!;
     expect(first.querySelector('.activity-card__status')?.textContent).toContain('2 de 3');
     expect(first.getAttribute('href')).toBe('/atividades/pares/cantinhos');
-    expect(fixture.nativeElement.textContent).toContain('2 de 17 desafios concluídos');
+    expect(fixture.nativeElement.textContent).toContain('2 de 21 desafios concluídos');
 
     store.complete('pares', 'cantinhos');
     fixture.detectChanges();
@@ -118,9 +120,15 @@ describe('ActivityPickerPage', () => {
     await flush();
 
     expect(store.totalCompleted()).toBe(0);
-    expect(store.completed()).toEqual({ pares: [], numeros: [], caminho: [], conte: [] });
+    expect(store.completed()).toEqual({
+      pares: [],
+      numeros: [],
+      caminho: [],
+      conte: [],
+      classificar: [],
+    });
     expect(resetButton()).toBeNull();
-    expect(fixture.nativeElement.textContent).toContain('0 de 17 desafios concluídos');
+    expect(fixture.nativeElement.textContent).toContain('0 de 21 desafios concluídos');
     expect(cards().every((card) => card.textContent?.includes('Começar'))).toBe(true);
     expect(cards()[1]?.getAttribute('href')).toBe('/atividades/numeros/casinha');
     expect(audio.play).toHaveBeenCalledWith('clear');

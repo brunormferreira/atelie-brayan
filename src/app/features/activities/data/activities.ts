@@ -1,6 +1,6 @@
 import type { Point } from '../utils/trace-path';
 
-export const ACTIVITY_IDS = ['pares', 'numeros', 'caminho', 'conte'] as const;
+export const ACTIVITY_IDS = ['pares', 'numeros', 'caminho', 'conte', 'classificar'] as const;
 
 export type ActivityId = (typeof ACTIVITY_IDS)[number];
 
@@ -88,8 +88,39 @@ export interface TraceActivity extends ActivityBase {
   readonly challenges: readonly TraceChallenge[];
 }
 
-export type Activity = MatchActivity | NumbersActivity | TraceActivity;
-export type ActivityChallenge = MatchChallenge | NumberPuzzle | TraceChallenge;
+export interface SortBin {
+  readonly id: string;
+  readonly label: string;
+  readonly emoji: string;
+  readonly color: string;
+  readonly soft: string;
+}
+
+export interface SortItem {
+  readonly id: string;
+  readonly binId: string;
+  readonly label: string;
+  readonly emoji: string;
+  /** Scales the art so size sorting is visible without relying on text. */
+  readonly size?: 'big' | 'small';
+}
+
+export interface SortChallenge {
+  readonly id: string;
+  readonly title: string;
+  readonly prompt: string;
+  readonly success: string;
+  readonly bins: readonly SortBin[];
+  readonly items: readonly SortItem[];
+}
+
+export interface SortActivity extends ActivityBase {
+  readonly type: 'sort';
+  readonly challenges: readonly SortChallenge[];
+}
+
+export type Activity = MatchActivity | NumbersActivity | TraceActivity | SortActivity;
+export type ActivityChallenge = MatchChallenge | NumberPuzzle | TraceChallenge | SortChallenge;
 
 const PAIR_COLORS = ['#c94f5a', '#2f6fd0', '#1f8a70', '#7a4fc9', '#b86e00', '#c24b8a'] as const;
 
@@ -486,6 +517,121 @@ export const ACTIVITIES: readonly Activity[] = [
             left: { kind: 'count', emoji: '⭐', count: 5, label: '5 estrelinhas' },
             right: { kind: 'numeral', numeral: 5, label: 'Número 5' },
           },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'classificar',
+    type: 'sort',
+    title: 'Classificar e guardar',
+    tagline: 'Guarde cada coisa no pote certo',
+    description: 'Por cor, tamanho e categoria',
+    emoji: '🧺',
+    accent: '#7a4fc9',
+    accentSoft: '#ece4ff',
+    challenges: [
+      {
+        id: 'cores',
+        title: 'Por cor',
+        prompt: 'Guarde cada coisa no pote da sua cor.',
+        success: 'Tudo guardado por cor! Que organização.',
+        bins: [
+          { id: 'vermelho', label: 'Vermelho', emoji: '🔴', color: '#d64550', soft: '#ffe3e3' },
+          { id: 'azul', label: 'Azul', emoji: '🔵', color: '#2f6fd0', soft: '#dbe9ff' },
+          { id: 'amarelo', label: 'Amarelo', emoji: '🟡', color: '#c99700', soft: '#fff3c4' },
+        ],
+        items: [
+          { id: 'maca', binId: 'vermelho', label: 'Maçã', emoji: '🍎' },
+          { id: 'peixinho', binId: 'azul', label: 'Peixinho', emoji: '🐟' },
+          { id: 'sol', binId: 'amarelo', label: 'Sol', emoji: '☀️' },
+          { id: 'coracao', binId: 'vermelho', label: 'Coração', emoji: '❤️' },
+          { id: 'baleia', binId: 'azul', label: 'Baleia', emoji: '🐳' },
+          { id: 'estrela', binId: 'amarelo', label: 'Estrela', emoji: '⭐' },
+        ],
+      },
+      {
+        id: 'tamanhos',
+        title: 'Por tamanho',
+        prompt: 'Grande vai no pote dos grandes; pequeno vai no dos pequenos.',
+        success: 'Você separou os grandes dos pequenos!',
+        bins: [
+          { id: 'grande', label: 'Grandes', emoji: '🐘', color: '#7a4fc9', soft: '#ece4ff' },
+          { id: 'pequeno', label: 'Pequenos', emoji: '🐭', color: '#1f8a70', soft: '#d8f6ec' },
+        ],
+        items: [
+          {
+            id: 'estrela-grande',
+            binId: 'grande',
+            label: 'Estrela grande',
+            emoji: '⭐',
+            size: 'big',
+          },
+          {
+            id: 'coracao-pequeno',
+            binId: 'pequeno',
+            label: 'Coração pequeno',
+            emoji: '❤️',
+            size: 'small',
+          },
+          { id: 'flor-grande', binId: 'grande', label: 'Flor grande', emoji: '🌸', size: 'big' },
+          {
+            id: 'estrela-pequena',
+            binId: 'pequeno',
+            label: 'Estrela pequena',
+            emoji: '⭐',
+            size: 'small',
+          },
+          {
+            id: 'coracao-grande',
+            binId: 'grande',
+            label: 'Coração grande',
+            emoji: '❤️',
+            size: 'big',
+          },
+          {
+            id: 'flor-pequena',
+            binId: 'pequeno',
+            label: 'Flor pequena',
+            emoji: '🌸',
+            size: 'small',
+          },
+        ],
+      },
+      {
+        id: 'frutas-bichos',
+        title: 'Frutas e bichos',
+        prompt: 'Frutas em um pote, bichos no outro.',
+        success: 'Frutas e bichos, cada um no seu pote!',
+        bins: [
+          { id: 'frutas', label: 'Frutas', emoji: '🍉', color: '#d8663c', soft: '#ffe8dc' },
+          { id: 'bichos', label: 'Bichos', emoji: '🐾', color: '#1f8a70', soft: '#d8f6ec' },
+        ],
+        items: [
+          { id: 'fruta-maca', binId: 'frutas', label: 'Maçã', emoji: '🍎' },
+          { id: 'bicho-cachorro', binId: 'bichos', label: 'Cachorro', emoji: '🐶' },
+          { id: 'fruta-banana', binId: 'frutas', label: 'Banana', emoji: '🍌' },
+          { id: 'bicho-gatinho', binId: 'bichos', label: 'Gatinho', emoji: '🐱' },
+          { id: 'fruta-morango', binId: 'frutas', label: 'Morango', emoji: '🍓' },
+          { id: 'bicho-coelhinho', binId: 'bichos', label: 'Coelhinho', emoji: '🐰' },
+        ],
+      },
+      {
+        id: 'roupas-brinquedos',
+        title: 'Roupas e brinquedos',
+        prompt: 'Guarde as roupas e os brinquedos nos potes certos.',
+        success: 'Tudo guardado: roupas e brinquedos!',
+        bins: [
+          { id: 'roupas', label: 'Roupas', emoji: '👕', color: '#c24b8a', soft: '#ffe3f1' },
+          { id: 'brinquedos', label: 'Brinquedos', emoji: '🧸', color: '#b86e00', soft: '#ffefd6' },
+        ],
+        items: [
+          { id: 'roupa-camiseta', binId: 'roupas', label: 'Camiseta', emoji: '👕' },
+          { id: 'brinquedo-ursinho', binId: 'brinquedos', label: 'Ursinho', emoji: '🧸' },
+          { id: 'roupa-meia', binId: 'roupas', label: 'Meia', emoji: '🧦' },
+          { id: 'brinquedo-bola', binId: 'brinquedos', label: 'Bola', emoji: '⚽' },
+          { id: 'roupa-tenis', binId: 'roupas', label: 'Tênis', emoji: '👟' },
+          { id: 'brinquedo-balao', binId: 'brinquedos', label: 'Balão', emoji: '🎈' },
         ],
       },
     ],

@@ -407,8 +407,8 @@ test.describe('Pinta, Brayan!', () => {
     await page.getByRole('link', { name: /Brincar de pensar/ }).click();
     await expect(page).toHaveURL(/#\/atividades$/);
     await expect(page.getByRole('heading', { name: 'Brincar de pensar' })).toBeVisible();
-    await expect(page.locator('.activity-card')).toHaveCount(4);
-    await expect(page.locator('.activities__note')).toContainText('0 de 17 desafios concluídos');
+    await expect(page.locator('.activity-card')).toHaveCount(5);
+    await expect(page.locator('.activities__note')).toContainText('0 de 21 desafios concluídos');
 
     // Ligar pares: um erro tranquilo, acertos e o desenho da linha.
     await page.locator('.activity-card').filter({ hasText: 'Quem combina?' }).click();
@@ -529,17 +529,62 @@ test.describe('Pinta, Brayan!', () => {
     await page.getByRole('button', { name: 'Número 5', exact: true }).click();
     await expect(page.locator('.activity-done')).toContainText('Você contou até 5!');
 
+    // Classificar e guardar: pote errado devolve com calma, arrastar e tocar guardam.
+    await page.goto('/#/atividades/classificar/cores');
+    await expect(page.getByRole('heading', { name: 'Classificar e guardar' })).toBeVisible();
+    await expect(page.locator('.sort-item')).toHaveCount(6);
+    await expect(page.locator('.sort-bin')).toHaveCount(3);
+
+    await page.getByRole('button', { name: 'Maçã', exact: true }).click();
+    await page.getByRole('button', { name: 'Pote Azul', exact: true }).click();
+    await expect(page.locator('.sort__status')).toContainText('Quase!');
+    await expect(page.getByRole('button', { name: 'Maçã', exact: true })).toBeVisible();
+    await expect(page.locator('.sort-bin--wrong')).toHaveCount(1);
+
+    const apple = page.getByRole('button', { name: 'Maçã', exact: true });
+    const redBin = page.locator('.sort-bin[data-bin-id="vermelho"]');
+    const appleBox = await apple.boundingBox();
+    const redBox = await redBin.boundingBox();
+    if (!appleBox || !redBox) {
+      throw new Error('Os potes ou os itens de classificar não têm dimensões');
+    }
+    await page.mouse.move(appleBox.x + appleBox.width / 2, appleBox.y + appleBox.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(redBox.x + redBox.width / 2, redBox.y + redBox.height / 2, {
+      steps: 12,
+    });
+    await page.mouse.up();
+    await expect(redBin).toContainText('🍎');
+    await expect(page.locator('.sort__ghost')).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Maçã', exact: true })).toHaveCount(0);
+
+    await page.getByRole('button', { name: 'Peixinho', exact: true }).click();
+    await page.getByRole('button', { name: 'Pote Azul', exact: true }).click();
+    await page.getByRole('button', { name: 'Sol', exact: true }).click();
+    await page.getByRole('button', { name: 'Pote Amarelo', exact: true }).click();
+    await page.getByRole('button', { name: 'Coração', exact: true }).click();
+    await page.getByRole('button', { name: 'Pote Vermelho', exact: true }).click();
+    await page.getByRole('button', { name: 'Baleia', exact: true }).click();
+    await page.getByRole('button', { name: 'Pote Azul', exact: true }).click();
+    await page.getByRole('button', { name: 'Estrela', exact: true }).click();
+    await page.getByRole('button', { name: 'Pote Amarelo', exact: true }).click();
+    await expect(page.locator('.activity-done')).toContainText('Tudo guardado por cor!');
+    await expect(page.locator('.activity-step')).toHaveCount(4);
+
     // O seletor mostra o resumo guardado, mesmo depois de recarregar.
     await page.goto('/#/atividades');
-    await expect(page.locator('.activities__note')).toContainText('6 de 17 desafios concluídos');
+    await expect(page.locator('.activities__note')).toContainText('7 de 21 desafios concluídos');
     await expect(page.locator('.activity-card').filter({ hasText: 'Quem combina?' })).toContainText(
       '1 de 3',
     );
     await expect(
       page.locator('.activity-card').filter({ hasText: 'Ligue os números' }),
     ).toContainText('2 de 6');
+    await expect(
+      page.locator('.activity-card').filter({ hasText: 'Classificar e guardar' }),
+    ).toContainText('1 de 4');
     await page.reload();
-    await expect(page.locator('.activities__note')).toContainText('6 de 17 desafios concluídos');
+    await expect(page.locator('.activities__note')).toContainText('7 de 21 desafios concluídos');
     await expect(page.locator('.activity-card').filter({ hasText: 'Siga a linha' })).toContainText(
       '2 de 6',
     );
@@ -550,13 +595,13 @@ test.describe('Pinta, Brayan!', () => {
     await expect(dialog).toContainText('Seus desenhos e as cores das figuras continuam guardados');
     await dialog.getByRole('button', { name: 'Recomeçar', exact: true }).click();
     await expect(dialog).toBeHidden();
-    await expect(page.locator('.activities__note')).toContainText('0 de 17 desafios concluídos');
+    await expect(page.locator('.activities__note')).toContainText('0 de 21 desafios concluídos');
     await expect(
       page.locator('.activity-card').filter({ hasText: 'Ligue os números' }),
     ).toContainText('Começar');
     await expect(page.getByRole('button', { name: 'Recomeçar as brincadeiras' })).toHaveCount(0);
     await page.reload();
-    await expect(page.locator('.activities__note')).toContainText('0 de 17 desafios concluídos');
+    await expect(page.locator('.activities__note')).toContainText('0 de 21 desafios concluídos');
     await expect(page.locator('.activity-card').filter({ hasText: 'Quem combina?' })).toContainText(
       'Começar',
     );

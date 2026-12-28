@@ -16,8 +16,15 @@ import { Icon } from '../../shared/icon/icon';
 import { SoundToggle } from '../../shared/sound-toggle/sound-toggle';
 import { MatchBoard } from './components/match-board';
 import { NumbersBoard } from './components/numbers-board';
+import { SortBoard } from './components/sort-board';
 import { TraceBoard } from './components/trace-board';
-import { findActivity, MatchChallenge, NumberPuzzle, TraceChallenge } from './data/activities';
+import {
+  findActivity,
+  MatchChallenge,
+  NumberPuzzle,
+  SortChallenge,
+  TraceChallenge,
+} from './data/activities';
 import { ActivitiesStore } from './state/activities.store';
 
 interface StepView {
@@ -31,7 +38,7 @@ interface StepView {
 @Component({
   selector: 'app-activity-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, Icon, SoundToggle, MatchBoard, NumbersBoard, TraceBoard],
+  imports: [RouterLink, Icon, SoundToggle, MatchBoard, NumbersBoard, SortBoard, TraceBoard],
   templateUrl: './activity.page.html',
   styleUrl: './activity.page.scss',
 })
@@ -122,6 +129,15 @@ export class ActivityPage {
     const activity = this.activity();
     const challenge = this.challenge();
     if (activity?.type !== 'trace' || !challenge || !('waypoints' in challenge)) {
+      return null;
+    }
+    return challenge;
+  });
+
+  protected readonly sortChallenge = computed<SortChallenge | null>(() => {
+    const activity = this.activity();
+    const challenge = this.challenge();
+    if (activity?.type !== 'sort' || !challenge || !('bins' in challenge)) {
       return null;
     }
     return challenge;

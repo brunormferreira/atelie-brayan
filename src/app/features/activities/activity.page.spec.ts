@@ -136,6 +136,53 @@ describe('ActivityPage', () => {
     expect(fixture.nativeElement.querySelector('app-trace-board')).not.toBeNull();
     expect(fixture.nativeElement.querySelector('app-numbers-board')).toBeNull();
     expect(TestBed.inject(Title).getTitle()).toBe('Abelha e a flor · Pinta, Brayan!');
+
+    fixture.componentRef.setInput('activityId', 'classificar');
+    fixture.componentRef.setInput('challengeId', 'cores');
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('app-sort-board .sort')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('app-trace-board')).toBeNull();
+    expect(fixture.nativeElement.querySelector('h1')?.textContent).toContain(
+      'Classificar e guardar',
+    );
+    expect(TestBed.inject(Title).getTitle()).toBe('Por cor · Pinta, Brayan!');
+    expect(fixture.nativeElement.querySelectorAll('.activity-step')).toHaveLength(4);
+    expect(button('Maçã')).toBeTruthy();
+    expect(button('Pote Vermelho')).toBeTruthy();
+  });
+
+  it('conclui um desafio de classificar e guardar, salva o progresso e permite repetir', () => {
+    create('classificar', 'cores');
+
+    button('Maçã').click();
+    button('Pote Vermelho').click();
+    button('Peixinho').click();
+    button('Pote Azul').click();
+    button('Sol').click();
+    button('Pote Amarelo').click();
+    button('Coração').click();
+    button('Pote Vermelho').click();
+    button('Baleia').click();
+    button('Pote Azul').click();
+    button('Estrela').click();
+    button('Pote Amarelo').click();
+    fixture.detectChanges();
+
+    expect(store.isChallengeDone('classificar', 'cores')).toBe(true);
+    expect(feedback.celebrate).toHaveBeenCalledWith(
+      'Tudo guardado por cor! Que organização.',
+      expect.any(Array),
+    );
+    const done = fixture.nativeElement.querySelector('.activity-done') as HTMLElement;
+    expect(done).not.toBeNull();
+    const next = done.querySelector('.activity-done__next') as HTMLAnchorElement;
+    expect(next.textContent).toContain('Próximo: Por tamanho');
+    expect(next.getAttribute('href')).toBe('/atividades/classificar/tamanhos');
+
+    (done.querySelector('.activity-done__again') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.activity-done')).toBeNull();
+    expect(button('Maçã')).toBeTruthy();
   });
 
   it('escolhe sozinho o próximo desafio em aberto', () => {

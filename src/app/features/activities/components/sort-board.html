@@ -1,0 +1,73 @@
+<div class="sort">
+  <div class="sort__tray" role="group" aria-label="Coisas para guardar">
+    @for (item of remainingItems(); track item.id) {
+      <button
+        type="button"
+        class="sort-item"
+        [class.sort-item--selected]="selectedId() === item.id"
+        [class.sort-item--dragging]="dragging()?.id === item.id"
+        [class.sort-item--wrong]="wrongItemId() === item.id"
+        [class.sort-item--small]="item.size === 'small'"
+        [class.sort-item--big]="item.size === 'big'"
+        [attr.aria-label]="item.label"
+        [attr.aria-pressed]="selectedId() === item.id"
+        (click)="onItemClick(item)"
+        (pointerdown)="onItemPointerDown($event, item)"
+        (pointermove)="onItemPointerMove($event)"
+        (pointerup)="onItemPointerUp($event)"
+        (pointercancel)="onItemPointerCancel($event)"
+      >
+        <span class="sort-item__emoji" aria-hidden="true">{{ item.emoji }}</span>
+      </button>
+    }
+
+    @if (remainingItems().length === 0) {
+      <p class="sort__tray-empty" aria-hidden="true">✨ Tudo guardado!</p>
+    }
+  </div>
+
+  <div class="sort__bins" role="group" aria-label="Potes para guardar">
+    @for (bin of bins(); track bin.id) {
+      <button
+        type="button"
+        class="sort-bin"
+        [class.sort-bin--hover]="hoverBinId() === bin.id"
+        [class.sort-bin--wrong]="wrongBinId() === bin.id"
+        [attr.data-bin-id]="bin.id"
+        [attr.aria-label]="'Pote ' + bin.label"
+        [style.--bin-color]="bin.color"
+        [style.--bin-soft]="bin.soft"
+        (click)="onBinClick(bin)"
+      >
+        <span class="sort-bin__pocket" aria-hidden="true">
+          @for (placed of bin.placed; track placed.id) {
+            <span
+              class="sort-bin__item"
+              [class.sort-bin__item--small]="placed.size === 'small'"
+              [class.sort-bin__item--big]="placed.size === 'big'"
+              >{{ placed.emoji }}</span
+            >
+          }
+        </span>
+        <span class="sort-bin__label">
+          <span class="sort-bin__emoji" aria-hidden="true">{{ bin.emoji }}</span>
+          {{ bin.label }}
+        </span>
+      </button>
+    }
+  </div>
+
+  <p class="sort__status" role="status" aria-live="polite">{{ status() }}</p>
+
+  @if (dragging(); as drag) {
+    <span
+      class="sort__ghost"
+      [class.sort__ghost--small]="drag.size === 'small'"
+      [class.sort__ghost--big]="drag.size === 'big'"
+      aria-hidden="true"
+      [style.left.px]="drag.x"
+      [style.top.px]="drag.y"
+      >{{ drag.emoji }}</span
+    >
+  }
+</div>

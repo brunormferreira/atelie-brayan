@@ -18,11 +18,17 @@ describe('ActivitiesStore', () => {
   });
 
   it('começa sem desafios concluídos', () => {
-    expect(store.totalActivities).toBe(4);
+    expect(store.totalActivities).toBe(5);
     expect(store.totalCompleted()).toBe(0);
     expect(store.completedActivities()).toBe(0);
     expect(store.progressFor('pares')).toEqual({ completed: 0, total: 3, allComplete: false });
+    expect(store.progressFor('classificar')).toEqual({
+      completed: 0,
+      total: 4,
+      allComplete: false,
+    });
     expect(store.nextChallenge('pares')?.id).toBe('bichos');
+    expect(store.nextChallenge('classificar')?.id).toBe('cores');
     expect(store.nextChallenge('nao-existe' as ActivityId)).toBeUndefined();
   });
 
@@ -41,7 +47,32 @@ describe('ActivitiesStore', () => {
       numeros: [],
       caminho: [],
       conte: [],
+      classificar: [],
     });
+  });
+
+  it('guarda o progresso de classificar e guardar sem duplicar', () => {
+    expect(store.complete('classificar', 'cores')).toBe(true);
+    expect(store.complete('classificar', 'cores')).toBe(false);
+    expect(store.complete('classificar', 'inventado')).toBe(false);
+    expect(store.progressFor('classificar')).toEqual({
+      completed: 1,
+      total: 4,
+      allComplete: false,
+    });
+    expect(store.isChallengeDone('classificar', 'cores')).toBe(true);
+    expect(store.nextChallenge('classificar')?.id).toBe('tamanhos');
+
+    for (const id of ['tamanhos', 'frutas-bichos', 'roupas-brinquedos']) {
+      expect(store.complete('classificar', id)).toBe(true);
+    }
+    expect(store.progressFor('classificar')).toEqual({
+      completed: 4,
+      total: 4,
+      allComplete: true,
+    });
+    expect(store.completedActivities()).toBe(1);
+    expect(store.nextChallenge('classificar')?.id).toBe('cores');
   });
 
   it('marca uma atividade completa e volta ao primeiro desafio depois de tudo pronto', () => {
@@ -74,6 +105,7 @@ describe('ActivitiesStore', () => {
       numeros: [],
       caminho: ['flor'],
       conte: [],
+      classificar: [],
     });
     expect(restored.totalCompleted()).toBe(2);
 
@@ -95,6 +127,7 @@ describe('ActivitiesStore', () => {
       numeros: [],
       caminho: [],
       conte: [],
+      classificar: [],
     });
     expect(store.totalCompleted()).toBe(0);
     expect(store.completedActivities()).toBe(0);

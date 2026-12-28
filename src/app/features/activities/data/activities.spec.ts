@@ -6,6 +6,7 @@ import {
   findActivityChallenge,
   MatchActivity,
   NumbersActivity,
+  SortActivity,
   TOTAL_CHALLENGES,
   TraceActivity,
 } from './activities';
@@ -17,11 +18,11 @@ function activitiesOfType<T extends Activity['type']>(type: T): Extract<Activity
 }
 
 describe('catálogo de atividades', () => {
-  it('tem quatro atividades e dezessete desafios', () => {
-    expect(ACTIVITY_IDS).toEqual(['pares', 'numeros', 'caminho', 'conte']);
+  it('tem cinco atividades e vinte e um desafios', () => {
+    expect(ACTIVITY_IDS).toEqual(['pares', 'numeros', 'caminho', 'conte', 'classificar']);
     expect(ACTIVITIES.map((activity) => activity.id)).toEqual([...ACTIVITY_IDS]);
-    expect(TOTAL_CHALLENGES).toBe(17);
-    expect(ACTIVITIES.map((activity) => activity.challenges.length)).toEqual([3, 6, 6, 2]);
+    expect(TOTAL_CHALLENGES).toBe(21);
+    expect(ACTIVITIES.map((activity) => activity.challenges.length)).toEqual([3, 6, 6, 2, 4]);
   });
 
   it('mantém ids de atividade e de desafio únicos', () => {
@@ -121,6 +122,53 @@ describe('catálogo de atividades', () => {
       }
     }
     expect(waypointCounts).toEqual([...waypointCounts].sort((a, b) => a - b));
+  });
+
+  it('descreve potes e itens válidos em classificar e guardar', () => {
+    const sorting: SortActivity[] = activitiesOfType('sort');
+    expect(sorting).toHaveLength(1);
+    expect(sorting[0]!.challenges.map((challenge) => challenge.id)).toEqual([
+      'cores',
+      'tamanhos',
+      'frutas-bichos',
+      'roupas-brinquedos',
+    ]);
+
+    for (const challenge of sorting[0]!.challenges) {
+      expect(challenge.bins.length).toBeGreaterThanOrEqual(2);
+      expect(challenge.bins.length).toBeLessThanOrEqual(3);
+      expect(challenge.items.length).toBeGreaterThanOrEqual(6);
+      expect(challenge.prompt.length).toBeGreaterThan(0);
+      expect(challenge.success.length).toBeGreaterThan(0);
+
+      const binIds = challenge.bins.map((bin) => bin.id);
+      expect(new Set(binIds).size).toBe(binIds.length);
+      const itemIds = challenge.items.map((item) => item.id);
+      expect(new Set(itemIds).size).toBe(itemIds.length);
+
+      for (const bin of challenge.bins) {
+        expect(bin.label.length).toBeGreaterThan(0);
+        expect(bin.emoji.length).toBeGreaterThan(0);
+        expect(bin.color).toMatch(/^#[0-9a-f]{6}$/i);
+        expect(bin.soft).toMatch(/^#[0-9a-f]{6}$/i);
+      }
+
+      for (const item of challenge.items) {
+        expect(item.label.length).toBeGreaterThan(0);
+        expect(item.emoji.length).toBeGreaterThan(0);
+        expect(binIds).toContain(item.binId);
+      }
+
+      // Every pocket should receive at least one item, and the items should be mixed.
+      for (const binId of binIds) {
+        expect(challenge.items.some((item) => item.binId === binId)).toBe(true);
+      }
+      expect(challenge.items[0]!.binId).not.toBe(challenge.items.at(-1)!.binId);
+    }
+
+    const sizes = sorting[0]!.challenges.find((challenge) => challenge.id === 'tamanhos');
+    expect(sizes?.items.filter((item) => item.size === 'big')).toHaveLength(3);
+    expect(sizes?.items.filter((item) => item.size === 'small')).toHaveLength(3);
   });
 
   it('encontra atividades e desafios por id', () => {

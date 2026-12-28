@@ -97,6 +97,11 @@
                 <app-trace-board [challenge]="traceChallenge" (solved)="onSolved()" />
               }
             }
+            @case ('sort') {
+              @if (sortChallenge(); as sortChallenge) {
+                <app-sort-board [challenge]="sortChallenge" (solved)="onSolved()" />
+              }
+            }
           }
         }
       </section>

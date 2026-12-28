@@ -130,13 +130,13 @@ describe('HomePage', () => {
 
     expect(link).toBeTruthy();
     expect(link?.getAttribute('href')).toBe('/atividades');
-    expect(link?.textContent).toContain('Ligar, contar e seguir caminhos');
+    expect(link?.textContent).toContain('Ligar, contar, guardar e seguir caminhos');
 
     const activities = TestBed.inject(ActivitiesStore);
     activities.complete('pares', 'bichos');
     fixture.detectChanges();
-    expect(link?.textContent).toContain('1 de 17 desafios feitos');
-    expect(link?.textContent).toContain('1/17');
+    expect(link?.textContent).toContain('1 de 21 desafios feitos');
+    expect(link?.textContent).toContain('1/21');
 
     for (const activity of ACTIVITIES) {
       for (const challenge of activity.challenges) {
@@ -145,7 +145,7 @@ describe('HomePage', () => {
     }
     fixture.detectChanges();
     expect(link?.textContent).toContain('Tudo explorado! Pode repetir');
-    expect(link?.textContent).toContain('17/17');
+    expect(link?.textContent).toContain('21/21');
   });
 
   it('shows a friendly message when the automatic update fails', async () => {

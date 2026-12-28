@@ -96,12 +96,11 @@ export class ActivitiesStore {
 }
 
 function emptyProgress(): CompletedByActivity {
-  return {
-    pares: [],
-    numeros: [],
-    caminho: [],
-    conte: [],
-  };
+  const result = {} as Record<ActivityId, string[]>;
+  for (const id of ACTIVITY_IDS) {
+    result[id] = [];
+  }
+  return result;
 }
 
 function sanitizeProgress(raw: unknown): CompletedByActivity {
