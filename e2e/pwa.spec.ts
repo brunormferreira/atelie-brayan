@@ -154,7 +154,7 @@ test.describe('PWA offline', () => {
 
     // As atividades também abrem, brincam e recarregam sem internet.
     await page.goto('/#/atividades');
-    await expect(page.locator('.activity-card')).toHaveCount(5);
+    await expect(page.locator('.activity-card')).toHaveCount(6);
     await page.locator('.activity-card').filter({ hasText: 'Ligue os números' }).click();
     await expect(page).toHaveURL(/#\/atividades\/numeros\/casinha$/);
     for (const number of [1, 2, 3, 4, 5]) {

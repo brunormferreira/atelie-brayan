@@ -18,7 +18,7 @@ describe('ActivitiesStore', () => {
   });
 
   it('começa sem desafios concluídos', () => {
-    expect(store.totalActivities).toBe(5);
+    expect(store.totalActivities).toBe(6);
     expect(store.totalCompleted()).toBe(0);
     expect(store.completedActivities()).toBe(0);
     expect(store.progressFor('pares')).toEqual({ completed: 0, total: 3, allComplete: false });
@@ -27,8 +27,14 @@ describe('ActivitiesStore', () => {
       total: 4,
       allComplete: false,
     });
+    expect(store.progressFor('sequencias')).toEqual({
+      completed: 0,
+      total: 4,
+      allComplete: false,
+    });
     expect(store.nextChallenge('pares')?.id).toBe('bichos');
     expect(store.nextChallenge('classificar')?.id).toBe('cores');
+    expect(store.nextChallenge('sequencias')?.id).toBe('padrao');
     expect(store.nextChallenge('nao-existe' as ActivityId)).toBeUndefined();
   });
 
@@ -48,7 +54,30 @@ describe('ActivitiesStore', () => {
       caminho: [],
       conte: [],
       classificar: [],
+      sequencias: [],
     });
+  });
+
+  it('guarda o progresso de sequências e noções sem duplicar', () => {
+    expect(store.complete('sequencias', 'padrao')).toBe(true);
+    expect(store.complete('sequencias', 'padrao')).toBe(false);
+    expect(store.complete('sequencias', 'inventado')).toBe(false);
+    expect(store.progressFor('sequencias')).toEqual({
+      completed: 1,
+      total: 4,
+      allComplete: false,
+    });
+    expect(store.nextChallenge('sequencias')?.id).toBe('tamanho');
+
+    for (const id of ['tamanho', 'igual-diferente', 'dentro-fora']) {
+      expect(store.complete('sequencias', id)).toBe(true);
+    }
+    expect(store.progressFor('sequencias')).toEqual({
+      completed: 4,
+      total: 4,
+      allComplete: true,
+    });
+    expect(store.nextChallenge('sequencias')?.id).toBe('padrao');
   });
 
   it('guarda o progresso de classificar e guardar sem duplicar', () => {
@@ -106,6 +135,7 @@ describe('ActivitiesStore', () => {
       caminho: ['flor'],
       conte: [],
       classificar: [],
+      sequencias: [],
     });
     expect(restored.totalCompleted()).toBe(2);
 
@@ -128,6 +158,7 @@ describe('ActivitiesStore', () => {
       caminho: [],
       conte: [],
       classificar: [],
+      sequencias: [],
     });
     expect(store.totalCompleted()).toBe(0);
     expect(store.completedActivities()).toBe(0);

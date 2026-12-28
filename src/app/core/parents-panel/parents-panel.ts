@@ -87,7 +87,8 @@ import { SoundToggle } from '../../shared/sound-toggle/sound-toggle';
                 </li>
                 <li>
                   <strong>Brincar de pensar:</strong> ligue pares, ligue números de 1 a 5 para
-                  formar desenhos, siga caminhos com o dedo e conte até 5.
+                  formar desenhos, siga caminhos com o dedo, conte, classifique e complete
+                  sequências.
                 </li>
                 <li>
                   <strong>Galeria:</strong> salve as obras, veja em tela cheia e baixe como imagem.

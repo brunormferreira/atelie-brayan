@@ -1,6 +1,13 @@
 import type { Point } from '../utils/trace-path';
 
-export const ACTIVITY_IDS = ['pares', 'numeros', 'caminho', 'conte', 'classificar'] as const;
+export const ACTIVITY_IDS = [
+  'pares',
+  'numeros',
+  'caminho',
+  'conte',
+  'classificar',
+  'sequencias',
+] as const;
 
 export type ActivityId = (typeof ACTIVITY_IDS)[number];
 
@@ -119,8 +126,92 @@ export interface SortActivity extends ActivityBase {
   readonly challenges: readonly SortChallenge[];
 }
 
-export type Activity = MatchActivity | NumbersActivity | TraceActivity | SortActivity;
-export type ActivityChallenge = MatchChallenge | NumberPuzzle | TraceChallenge | SortChallenge;
+export type SequenceToken =
+  | { readonly id: string; readonly kind: 'emoji'; readonly emoji: string; readonly label: string }
+  | {
+      readonly id: string;
+      readonly kind: 'numeral';
+      readonly value: number;
+      readonly label: string;
+    };
+
+export interface PatternChallenge {
+  readonly id: string;
+  readonly kind: 'pattern';
+  readonly title: string;
+  readonly prompt: string;
+  readonly success: string;
+  readonly icon: string;
+  readonly sequence: readonly SequenceToken[];
+  readonly answer: SequenceToken;
+  readonly options: readonly SequenceToken[];
+}
+
+export type OrderSize = 'small' | 'medium' | 'big';
+
+export interface OrderPiece {
+  readonly id: string;
+  /** 1 is the smallest piece, 3 is the biggest. */
+  readonly rank: 1 | 2 | 3;
+  readonly size: OrderSize;
+  readonly emoji: string;
+  readonly label: string;
+}
+
+export interface OrderChallenge {
+  readonly id: string;
+  readonly kind: 'order';
+  readonly title: string;
+  readonly prompt: string;
+  readonly success: string;
+  readonly icon: string;
+  readonly pieces: readonly OrderPiece[];
+}
+
+export interface ChoiceOption {
+  readonly id: string;
+  readonly emoji: string;
+  readonly label: string;
+}
+
+export interface ChoiceScene {
+  readonly containerEmoji: string;
+  readonly containerLabel: string;
+  readonly inside: readonly ChoiceOption[];
+  readonly outside: readonly ChoiceOption[];
+}
+
+export interface ChoiceRound {
+  readonly id: string;
+  readonly prompt: string;
+  readonly layout: 'reference' | 'scene';
+  readonly reference?: ChoiceOption;
+  readonly options?: readonly ChoiceOption[];
+  readonly scene?: ChoiceScene;
+  readonly answerId: string;
+}
+
+export interface ChoiceChallenge {
+  readonly id: string;
+  readonly kind: 'choice';
+  readonly title: string;
+  readonly prompt: string;
+  readonly success: string;
+  readonly icon: string;
+  readonly rounds: readonly ChoiceRound[];
+}
+
+export type SequenceChallenge = PatternChallenge | OrderChallenge | ChoiceChallenge;
+
+export interface SequencesActivity extends ActivityBase {
+  readonly type: 'sequences';
+  readonly challenges: readonly SequenceChallenge[];
+}
+
+export type Activity =
+  MatchActivity | NumbersActivity | TraceActivity | SortActivity | SequencesActivity;
+export type ActivityChallenge =
+  MatchChallenge | NumberPuzzle | TraceChallenge | SortChallenge | SequenceChallenge;
 
 const PAIR_COLORS = ['#c94f5a', '#2f6fd0', '#1f8a70', '#7a4fc9', '#b86e00', '#c24b8a'] as const;
 
@@ -632,6 +723,142 @@ export const ACTIVITIES: readonly Activity[] = [
           { id: 'brinquedo-bola', binId: 'brinquedos', label: 'Bola', emoji: '⚽' },
           { id: 'roupa-tenis', binId: 'roupas', label: 'Tênis', emoji: '👟' },
           { id: 'brinquedo-balao', binId: 'brinquedos', label: 'Balão', emoji: '🎈' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'sequencias',
+    type: 'sequences',
+    title: 'Sequências e noções',
+    tagline: 'Padrões, tamanhos e lugares',
+    description: 'Complete, ordene, compare e descubra',
+    emoji: '🧠',
+    accent: '#c24b8a',
+    accentSoft: '#ffe3f1',
+    challenges: [
+      {
+        id: 'padrao',
+        kind: 'pattern',
+        title: 'O que vem depois?',
+        prompt: 'Olhe: maçã, banana, maçã, banana. Qual vem depois?',
+        success: 'Você completou a sequência: maçã, banana, maçã, banana, maçã!',
+        icon: '🍎',
+        sequence: [
+          { id: 'seq-maca', kind: 'emoji', emoji: '🍎', label: 'Maçã' },
+          { id: 'seq-banana', kind: 'emoji', emoji: '🍌', label: 'Banana' },
+          { id: 'seq-maca-b', kind: 'emoji', emoji: '🍎', label: 'Maçã' },
+          { id: 'seq-banana-b', kind: 'emoji', emoji: '🍌', label: 'Banana' },
+        ],
+        answer: { id: 'resp-maca', kind: 'emoji', emoji: '🍎', label: 'Maçã' },
+        options: [
+          { id: 'opcao-banana', kind: 'emoji', emoji: '🍌', label: 'Banana' },
+          { id: 'resp-maca', kind: 'emoji', emoji: '🍎', label: 'Maçã' },
+        ],
+      },
+      {
+        id: 'tamanho',
+        kind: 'order',
+        title: 'Do menor ao maior',
+        prompt: 'Coloque as estrelas em ordem: da menor para a maior.',
+        success: 'Pequena, média e grande! Você ordenou direitinho.',
+        icon: '📏',
+        pieces: [
+          {
+            id: 'estrela-grande',
+            rank: 3,
+            size: 'big',
+            emoji: '⭐',
+            label: 'Estrela grande',
+          },
+          {
+            id: 'estrela-pequena',
+            rank: 1,
+            size: 'small',
+            emoji: '⭐',
+            label: 'Estrela pequena',
+          },
+          {
+            id: 'estrela-media',
+            rank: 2,
+            size: 'medium',
+            emoji: '⭐',
+            label: 'Estrela média',
+          },
+        ],
+      },
+      {
+        id: 'igual-diferente',
+        kind: 'choice',
+        title: 'Igual ou diferente',
+        prompt: 'Olhe o modelo e toque no que é igual ou diferente.',
+        success: 'Você achou o igual e o diferente!',
+        icon: '👀',
+        rounds: [
+          {
+            id: 'igual',
+            prompt: 'Toque no que é igual ao modelo.',
+            layout: 'reference',
+            reference: { id: 'sapo-modelo', emoji: '🐸', label: 'Sapo' },
+            options: [
+              { id: 'porco', emoji: '🐷', label: 'Porco' },
+              { id: 'sapo', emoji: '🐸', label: 'Sapo' },
+              { id: 'macaco', emoji: '🐵', label: 'Macaco' },
+            ],
+            answerId: 'sapo',
+          },
+          {
+            id: 'diferente',
+            prompt: 'Agora toque no que é diferente do modelo.',
+            layout: 'reference',
+            reference: { id: 'cachorro-modelo', emoji: '🐶', label: 'Cachorro' },
+            options: [
+              { id: 'gato', emoji: '🐱', label: 'Gato' },
+              { id: 'cachorro', emoji: '🐶', label: 'Cachorro' },
+              { id: 'coelho', emoji: '🐰', label: 'Coelho' },
+            ],
+            answerId: 'gato',
+          },
+        ],
+      },
+      {
+        id: 'dentro-fora',
+        kind: 'choice',
+        title: 'Dentro ou fora',
+        prompt: 'Olhe a cesta e a caixa e descubra o que está dentro ou fora.',
+        success: 'Dentro da cesta e fora da caixa! Você descobriu!',
+        icon: '📦',
+        rounds: [
+          {
+            id: 'dentro',
+            prompt: 'Toque no que está dentro da cesta.',
+            layout: 'scene',
+            scene: {
+              containerEmoji: '🧺',
+              containerLabel: 'Cesta',
+              inside: [{ id: 'ursinho', emoji: '🧸', label: 'Ursinho' }],
+              outside: [
+                { id: 'bola', emoji: '⚽', label: 'Bola' },
+                { id: 'balao', emoji: '🎈', label: 'Balão' },
+              ],
+            },
+            answerId: 'ursinho',
+          },
+          {
+            id: 'fora',
+            prompt: 'Agora toque no que está fora da caixa.',
+            layout: 'scene',
+            scene: {
+              containerEmoji: '📦',
+              containerLabel: 'Caixa',
+              inside: [
+                { id: 'carrinho', emoji: '🚗', label: 'Carrinho' },
+                { id: 'bloco', emoji: '🧱', label: 'Bloco' },
+              ],
+              outside: [{ id: 'estrela', emoji: '⭐', label: 'Estrela' }],
+            },
+            answerId: 'estrela',
+          },
         ],
       },
     ],

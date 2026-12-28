@@ -1,0 +1,221 @@
+<div class="seq" [class.seq--done]="completed()">
+  @if (pattern(); as pattern) {
+    <div class="seq__panel seq__panel--pattern">
+      <div
+        class="seq__strip"
+        role="group"
+        [attr.aria-label]="'Sequência: ' + patternSequenceLabel()"
+      >
+        @for (token of pattern.sequence; track token.id; let index = $index) {
+          <span
+            class="seq__token"
+            [class.seq__token--tail]="
+              patternWrongCount() > 0 && index >= pattern.sequence.length - 2
+            "
+            aria-hidden="true"
+            >{{ tokenText(token) }}</span
+          >
+        }
+        <div
+          class="seq__slot"
+          data-slot-id="pattern"
+          role="img"
+          [class.seq__slot--hover]="hoverSlot() === 'pattern'"
+          [class.seq__slot--wrong]="wrongSlot() === 'pattern'"
+          [class.seq__slot--filled]="filledPattern()"
+          [attr.aria-label]="patternSlotLabel()"
+        >
+          @if (filledPattern(); as filled) {
+            <span aria-hidden="true">{{ tokenText(filled) }}</span>
+          } @else {
+            <span class="seq__slot-mark" aria-hidden="true">?</span>
+          }
+        </div>
+      </div>
+
+      <div class="seq__options" role="group" aria-label="Qual vem depois?">
+        @for (token of pattern.options; track token.id) {
+          <button
+            type="button"
+            class="seq__option"
+            [class.seq__option--hint]="patternWrongCount() >= 2 && token.id === pattern.answer.id"
+            [class.seq__option--wrong]="wrongId() === token.id"
+            [class.seq__option--dragging]="dragging()?.id === token.id"
+            [attr.aria-label]="token.label"
+            [disabled]="filledPattern() !== null"
+            (click)="onTokenClick(token)"
+            (pointerdown)="onPiecePointerDown($event, token)"
+            (pointermove)="onPiecePointerMove($event)"
+            (pointerup)="onPiecePointerUp($event)"
+            (pointercancel)="onPiecePointerCancel($event)"
+          >
+            <span aria-hidden="true">{{ tokenText(token) }}</span>
+          </button>
+        }
+      </div>
+    </div>
+  }
+
+  @if (order(); as order) {
+    <div class="seq__panel seq__panel--order">
+      <div class="seq__order-slots" role="group" aria-label="Lugares da menor para a maior">
+        @for (slot of orderSlots(); track slot.rank) {
+          <button
+            type="button"
+            class="seq__order-slot"
+            [attr.data-slot-id]="slot.rank"
+            [class.seq__order-slot--hover]="hoverSlot() === slotId(slot.rank)"
+            [class.seq__order-slot--wrong]="wrongSlot() === slotId(slot.rank)"
+            [class.seq__order-slot--filled]="slot.piece"
+            [attr.aria-label]="
+              'Lugar ' + slot.label + (slot.piece ? ': ' + slot.piece.label : ' vazio')
+            "
+            [disabled]="slot.piece !== null"
+            (click)="onOrderSlotClick(slot.rank)"
+          >
+            @if (slot.piece; as piece) {
+              <span
+                class="seq__order-star"
+                [class.seq__order-star--small]="piece.size === 'small'"
+                [class.seq__order-star--big]="piece.size === 'big'"
+                aria-hidden="true"
+                >{{ piece.emoji }}</span
+              >
+            } @else {
+              <span class="seq__order-dot" aria-hidden="true"></span>
+            }
+            <span class="seq__order-label">{{ slot.label }}</span>
+          </button>
+        }
+      </div>
+
+      <div class="seq__tray" role="group" aria-label="Estrelas para ordenar">
+        @for (piece of remainingPieces(); track piece.id) {
+          <button
+            type="button"
+            class="seq__piece"
+            [class.seq__piece--small]="piece.size === 'small'"
+            [class.seq__piece--big]="piece.size === 'big'"
+            [class.seq__piece--selected]="selectedId() === piece.id"
+            [class.seq__piece--wrong]="wrongId() === piece.id"
+            [class.seq__piece--dragging]="dragging()?.id === piece.id"
+            [attr.aria-label]="piece.label"
+            [attr.aria-pressed]="selectedId() === piece.id"
+            (click)="onPieceClick(piece)"
+            (pointerdown)="onOrderPointerDown($event, piece)"
+            (pointermove)="onPiecePointerMove($event)"
+            (pointerup)="onPiecePointerUp($event)"
+            (pointercancel)="onPiecePointerCancel($event)"
+          >
+            <span aria-hidden="true">{{ piece.emoji }}</span>
+          </button>
+        }
+        @if (remainingPieces().length === 0) {
+          <p class="seq__tray-empty" aria-hidden="true">✨ Em ordem!</p>
+        }
+      </div>
+    </div>
+  }
+
+  @if (choice(); as choice) {
+    <div class="seq__panel seq__panel--choice">
+      @if (roundCount() > 1) {
+        <p class="seq__round" aria-hidden="true">
+          Rodada {{ roundNumber() }} de {{ roundCount() }}
+        </p>
+      }
+
+      @if (currentRound(); as round) {
+        @if (round.layout === 'reference') {
+          @if (round.reference; as reference) {
+            <div class="seq__reference">
+              <span class="seq__reference-label" aria-hidden="true">Modelo</span>
+              <span class="seq__reference-emoji" aria-hidden="true">{{ reference.emoji }}</span>
+              <span class="seq__reference-name">{{ reference.label }}</span>
+            </div>
+          }
+
+          <div class="seq__choices" role="group" [attr.aria-label]="round.prompt">
+            @for (option of round.options ?? []; track option.id) {
+              <button
+                type="button"
+                class="seq__choice"
+                [class.seq__choice--wrong]="wrongId() === option.id"
+                [attr.aria-label]="option.label"
+                (click)="onChoiceClick(option)"
+              >
+                <span class="seq__choice-emoji" aria-hidden="true">{{ option.emoji }}</span>
+                <span class="seq__choice-label">{{ option.label }}</span>
+              </button>
+            }
+          </div>
+        } @else if (round.scene; as scene) {
+          <div class="seq__scene">
+            <div
+              class="seq__container"
+              role="group"
+              [attr.aria-label]="'Dentro de ' + scene.containerLabel.toLowerCase()"
+            >
+              <span class="seq__container-title" aria-hidden="true">
+                <span class="seq__container-emoji">{{ scene.containerEmoji }}</span>
+                Dentro de {{ scene.containerLabel.toLowerCase() }}
+              </span>
+              <div class="seq__container-pocket">
+                @for (option of scene.inside; track option.id) {
+                  <button
+                    type="button"
+                    class="seq__choice seq__choice--scene"
+                    [class.seq__choice--wrong]="wrongId() === option.id"
+                    [attr.aria-label]="option.label"
+                    (click)="onChoiceClick(option)"
+                  >
+                    <span class="seq__choice-emoji" aria-hidden="true">{{ option.emoji }}</span>
+                    <span class="seq__choice-label">{{ option.label }}</span>
+                  </button>
+                }
+              </div>
+            </div>
+
+            <div
+              class="seq__outside"
+              role="group"
+              [attr.aria-label]="'Fora de ' + scene.containerLabel.toLowerCase()"
+            >
+              <span class="seq__outside-title" aria-hidden="true">
+                Fora de {{ scene.containerLabel.toLowerCase() }}
+              </span>
+              <div class="seq__outside-items">
+                @for (option of scene.outside; track option.id) {
+                  <button
+                    type="button"
+                    class="seq__choice seq__choice--scene"
+                    [class.seq__choice--wrong]="wrongId() === option.id"
+                    [attr.aria-label]="option.label"
+                    (click)="onChoiceClick(option)"
+                  >
+                    <span class="seq__choice-emoji" aria-hidden="true">{{ option.emoji }}</span>
+                    <span class="seq__choice-label">{{ option.label }}</span>
+                  </button>
+                }
+              </div>
+            </div>
+          </div>
+        }
+      }
+    </div>
+  }
+
+  <p class="seq__status" role="status" aria-live="polite">{{ status() }}</p>
+
+  @if (dragging(); as drag) {
+    <span
+      class="seq__ghost"
+      [class.seq__ghost--small]="drag.size === 'small'"
+      [class.seq__ghost--big]="drag.size === 'big'"
+      aria-hidden="true"
+      [style.left.px]="drag.x"
+      [style.top.px]="drag.y"
+      >{{ drag.text }}</span
+    >
+  }
+</div>

@@ -2,6 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Title } from '@angular/platform-browser';
 import { provideRouter, Router } from '@angular/router';
 import { AudioService } from '../../core/audio/audio.service';
+import { SpeechService } from '../../core/audio/speech.service';
 import { FeedbackService } from '../../core/feedback/feedback.service';
 import { ActivityPage } from './activity.page';
 import { ActivitiesStore } from './state/activities.store';
@@ -12,11 +13,17 @@ describe('ActivityPage', () => {
   let router: Router;
   let navigate: ReturnType<typeof vi.spyOn>;
   let audio: { play: ReturnType<typeof vi.fn> };
+  let speech: {
+    supported: boolean;
+    speak: ReturnType<typeof vi.fn>;
+    cancel: ReturnType<typeof vi.fn>;
+  };
   let feedback: { celebrate: ReturnType<typeof vi.fn> };
 
   beforeEach(async () => {
     localStorage.clear();
     audio = { play: vi.fn() };
+    speech = { supported: true, speak: vi.fn(), cancel: vi.fn() };
     feedback = { celebrate: vi.fn() };
 
     await TestBed.configureTestingModule({
@@ -24,6 +31,7 @@ describe('ActivityPage', () => {
       providers: [
         provideRouter([]),
         { provide: AudioService, useValue: audio },
+        { provide: SpeechService, useValue: speech },
         { provide: FeedbackService, useValue: feedback },
       ],
     }).compileComponents();
@@ -68,6 +76,10 @@ describe('ActivityPage', () => {
       'Bichos e comidas',
     );
     expect(fixture.nativeElement.querySelectorAll('.activity-step')).toHaveLength(3);
+
+    const listen = button('Ouvir a instrução');
+    listen.click();
+    expect(speech.speak).toHaveBeenCalledWith('Toque em um bicho e depois na comida dele.');
 
     button('Cachorro').click();
     button('Ossinho').click();
@@ -149,6 +161,52 @@ describe('ActivityPage', () => {
     expect(fixture.nativeElement.querySelectorAll('.activity-step')).toHaveLength(4);
     expect(button('Maçã')).toBeTruthy();
     expect(button('Pote Vermelho')).toBeTruthy();
+
+    fixture.componentRef.setInput('activityId', 'sequencias');
+    fixture.componentRef.setInput('challengeId', 'padrao');
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('app-sequence-board .seq')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('app-sort-board')).toBeNull();
+    expect(fixture.nativeElement.querySelector('h1')?.textContent).toContain('Sequências e noções');
+    expect(TestBed.inject(Title).getTitle()).toBe('O que vem depois? · Pinta, Brayan!');
+    expect(fixture.nativeElement.querySelectorAll('.activity-step')).toHaveLength(4);
+    expect(fixture.nativeElement.querySelector('.activity__prompt-icon')?.textContent).toContain(
+      '🍎',
+    );
+    expect(button('Maçã')).toBeTruthy();
+    expect(button('Banana')).toBeTruthy();
+    expect(fixture.nativeElement.querySelector('button[aria-label="Número 1"]')).toBeNull();
+  });
+
+  it('conclui a sequência de frutas, salva o progresso e permite repetir', () => {
+    create('sequencias', 'padrao');
+
+    button('Maçã').click();
+    fixture.detectChanges();
+
+    expect(store.isChallengeDone('sequencias', 'padrao')).toBe(true);
+    expect(feedback.celebrate).toHaveBeenCalledWith(
+      'Você completou a sequência: maçã, banana, maçã, banana, maçã!',
+      expect.any(Array),
+    );
+    expect(audio.play).toHaveBeenCalledWith('celebrate', { delay: 0.1 });
+
+    const done = fixture.nativeElement.querySelector('.activity-done') as HTMLElement;
+    expect(done).not.toBeNull();
+    const next = done.querySelector('.activity-done__next') as HTMLAnchorElement;
+    expect(next.textContent).toContain('Próximo: Do menor ao maior');
+    expect(next.getAttribute('href')).toBe('/atividades/sequencias/tamanho');
+
+    (done.querySelector('.activity-done__again') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.activity-done')).toBeNull();
+    expect(button('Maçã').disabled).toBe(false);
+    expect(button('Banana').disabled).toBe(false);
+    expect(fixture.nativeElement.querySelector('.seq__slot')?.getAttribute('aria-label')).toContain(
+      'Espaço vazio',
+    );
+    expect(fixture.nativeElement.querySelector('.seq__slot')?.textContent).toContain('?');
+    expect(speech.cancel).toHaveBeenCalled();
   });
 
   it('conclui um desafio de classificar e guardar, salva o progresso e permite repetir', () => {

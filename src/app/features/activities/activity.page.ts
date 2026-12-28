@@ -2,6 +2,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  DestroyRef,
   effect,
   inject,
   input,
@@ -11,17 +12,20 @@ import {
 import { Title } from '@angular/platform-browser';
 import { Router, RouterLink } from '@angular/router';
 import { AudioService } from '../../core/audio/audio.service';
+import { SpeechService } from '../../core/audio/speech.service';
 import { FeedbackService } from '../../core/feedback/feedback.service';
 import { Icon } from '../../shared/icon/icon';
 import { SoundToggle } from '../../shared/sound-toggle/sound-toggle';
 import { MatchBoard } from './components/match-board';
 import { NumbersBoard } from './components/numbers-board';
+import { SequenceBoard } from './components/sequence-board';
 import { SortBoard } from './components/sort-board';
 import { TraceBoard } from './components/trace-board';
 import {
   findActivity,
   MatchChallenge,
   NumberPuzzle,
+  SequenceChallenge,
   SortChallenge,
   TraceChallenge,
 } from './data/activities';
@@ -38,7 +42,16 @@ interface StepView {
 @Component({
   selector: 'app-activity-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, Icon, SoundToggle, MatchBoard, NumbersBoard, SortBoard, TraceBoard],
+  imports: [
+    RouterLink,
+    Icon,
+    SoundToggle,
+    MatchBoard,
+    NumbersBoard,
+    SequenceBoard,
+    SortBoard,
+    TraceBoard,
+  ],
   templateUrl: './activity.page.html',
   styleUrl: './activity.page.scss',
 })
@@ -143,12 +156,36 @@ export class ActivityPage {
     return challenge;
   });
 
+  protected readonly sequenceChallenge = computed<SequenceChallenge | null>(() => {
+    const activity = this.activity();
+    const challenge = this.challenge();
+    if (activity?.type !== 'sequences' || !challenge || !('icon' in challenge)) {
+      return null;
+    }
+    return challenge;
+  });
+
+  protected readonly challengeIcon = computed(() => {
+    const activity = this.activity();
+    const challenge = this.challenge();
+    if (!activity || !challenge) {
+      return '';
+    }
+    const icon = (challenge as { readonly icon?: string }).icon;
+    return icon ?? activity.emoji;
+  });
+
   private readonly audio = inject(AudioService);
+  private readonly speech = inject(SpeechService);
+  protected readonly speechSupported = this.speech.supported;
   private readonly feedback = inject(FeedbackService);
   private readonly router = inject(Router);
   private readonly title = inject(Title);
+  private readonly destroyRef = inject(DestroyRef);
 
   constructor() {
+    this.destroyRef.onDestroy(() => this.speech.cancel());
+
     effect(() => {
       const activity = findActivity(this.activityId());
       const requested = this.challengeId();
@@ -188,6 +225,7 @@ export class ActivityPage {
       untracked(() => {
         this.solvedNow.set(false);
         this.attempts.set([0]);
+        this.speech.cancel();
       });
       this.title.setTitle(`${challenge.title} · Pinta, Brayan!`);
     });
@@ -195,6 +233,14 @@ export class ActivityPage {
 
   protected playPage(): void {
     this.audio.play('page');
+  }
+
+  protected speakPrompt(): void {
+    const challenge = this.challenge();
+    if (!challenge) {
+      return;
+    }
+    this.speech.speak(challenge.prompt);
   }
 
   protected onSolved(): void {

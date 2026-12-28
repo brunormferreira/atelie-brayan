@@ -407,8 +407,8 @@ test.describe('Pinta, Brayan!', () => {
     await page.getByRole('link', { name: /Brincar de pensar/ }).click();
     await expect(page).toHaveURL(/#\/atividades$/);
     await expect(page.getByRole('heading', { name: 'Brincar de pensar' })).toBeVisible();
-    await expect(page.locator('.activity-card')).toHaveCount(5);
-    await expect(page.locator('.activities__note')).toContainText('0 de 21 desafios concluídos');
+    await expect(page.locator('.activity-card')).toHaveCount(6);
+    await expect(page.locator('.activities__note')).toContainText('0 de 25 desafios concluídos');
 
     // Ligar pares: um erro tranquilo, acertos e o desenho da linha.
     await page.locator('.activity-card').filter({ hasText: 'Quem combina?' }).click();
@@ -571,9 +571,97 @@ test.describe('Pinta, Brayan!', () => {
     await expect(page.locator('.activity-done')).toContainText('Tudo guardado por cor!');
     await expect(page.locator('.activity-step')).toHaveCount(4);
 
+    // Sequências e noções: padrão de frutas com toque direto, dica e áudio opcional.
+    await page.goto('/#/atividades/sequencias/padrao');
+    await expect(page.getByRole('heading', { name: 'Sequências e noções' })).toBeVisible();
+    await expect(page.locator('.seq__token')).toHaveCount(4);
+    const listen = page.getByRole('button', { name: 'Ouvir a instrução' });
+    if ((await listen.count()) > 0) {
+      await listen.click();
+    }
+    const sequenceApple = page.getByRole('button', { name: 'Maçã', exact: true });
+    const sequenceBanana = page.getByRole('button', { name: 'Banana', exact: true });
+    await sequenceBanana.click();
+    await expect(page.locator('.seq__status')).toContainText('Quase! Olha: maçã, banana');
+    await expect(sequenceBanana).toBeEnabled();
+    await expect(sequenceApple).not.toHaveClass(/seq__option--hint/);
+    await expect(page.locator('.seq__token--tail')).toHaveCount(2);
+    await sequenceBanana.click();
+    await expect(page.locator('.seq__status')).toContainText('Quase! Olha a dica');
+    await expect(sequenceApple).toHaveClass(/seq__option--hint/);
+    await expect(sequenceBanana).toBeEnabled();
+    await sequenceApple.click();
+    await expect(page.locator('.activity-done')).toContainText(
+      'Você completou a sequência: maçã, banana, maçã, banana, maçã!',
+    );
+
+    // Do menor ao maior: teclado, toque e arrasto até os lugares certos.
+    await page.goto('/#/atividades/sequencias/tamanho');
+    await expect(page.locator('.seq__order-slot')).toHaveCount(3);
+    await page.getByRole('button', { name: 'Lugar Menor vazio', exact: true }).click();
+    await expect(page.locator('.seq__status')).toContainText('Primeiro toque em uma estrela');
+    await page.getByRole('button', { name: 'Estrela grande', exact: true }).click();
+    await page.getByRole('button', { name: 'Lugar Menor vazio', exact: true }).click();
+    await expect(page.locator('.seq__status')).toContainText('Quase!');
+    await expect(page.getByRole('button', { name: 'Estrela grande', exact: true })).toBeEnabled();
+
+    const smallPiece = page.getByRole('button', { name: 'Estrela pequena', exact: true });
+    await smallPiece.focus();
+    await page.keyboard.press('Enter');
+    await expect(smallPiece).toHaveAttribute('aria-pressed', 'true');
+    const smallSlot = page.getByRole('button', { name: 'Lugar Menor vazio', exact: true });
+    await smallSlot.focus();
+    await page.keyboard.press('Enter');
+    await expect(
+      page.getByRole('button', { name: 'Lugar Menor: Estrela pequena', exact: true }),
+    ).toBeDisabled();
+
+    await page.getByRole('button', { name: 'Estrela média', exact: true }).click();
+    await page.getByRole('button', { name: 'Lugar Médio vazio', exact: true }).click();
+
+    const bigPiece = page.getByRole('button', { name: 'Estrela grande', exact: true });
+    const bigSlot = page.getByRole('button', { name: 'Lugar Maior vazio', exact: true });
+    const bigBox = await bigPiece.boundingBox();
+    const slotBox = await bigSlot.boundingBox();
+    if (!bigBox || !slotBox) {
+      throw new Error('A estrela ou o lugar de ordenar não tem dimensões');
+    }
+    await page.mouse.move(bigBox.x + bigBox.width / 2, bigBox.y + bigBox.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(slotBox.x + slotBox.width / 2, slotBox.y + slotBox.height / 2, {
+      steps: 12,
+    });
+    await page.mouse.up();
+    await expect(page.locator('.activity-done')).toContainText(
+      'Pequena, média e grande! Você ordenou direitinho.',
+    );
+
+    // Igual/diferente e dentro/fora com duas rodadas cada.
+    await page.goto('/#/atividades/sequencias/igual-diferente');
+    await page.getByRole('button', { name: 'Porco', exact: true }).click();
+    await expect(page.locator('.seq__status')).toContainText('Quase!');
+    await page.getByRole('button', { name: 'Sapo', exact: true }).click();
+    await expect(page.locator('.seq__round')).toContainText('Rodada 2 de 2');
+    await page.getByRole('button', { name: 'Coelho', exact: true }).click();
+    await expect(page.locator('.seq__status')).toContainText('Quase!');
+    await page.getByRole('button', { name: 'Gato', exact: true }).click();
+    await expect(page.locator('.activity-done')).toContainText('Você achou o igual e o diferente!');
+
+    await page.goto('/#/atividades/sequencias/dentro-fora');
+    await page.getByRole('button', { name: 'Bola', exact: true }).click();
+    await expect(page.locator('.seq__status')).toContainText('Quase!');
+    await page.getByRole('button', { name: 'Ursinho', exact: true }).click();
+    await expect(page.locator('.seq__status')).toContainText('fora da caixa');
+    await page.getByRole('button', { name: 'Carrinho', exact: true }).click();
+    await expect(page.locator('.seq__status')).toContainText('Quase!');
+    await page.getByRole('button', { name: 'Estrela', exact: true }).click();
+    await expect(page.locator('.activity-done')).toContainText(
+      'Dentro da cesta e fora da caixa! Você descobriu!',
+    );
+
     // O seletor mostra o resumo guardado, mesmo depois de recarregar.
     await page.goto('/#/atividades');
-    await expect(page.locator('.activities__note')).toContainText('7 de 21 desafios concluídos');
+    await expect(page.locator('.activities__note')).toContainText('11 de 25 desafios concluídos');
     await expect(page.locator('.activity-card').filter({ hasText: 'Quem combina?' })).toContainText(
       '1 de 3',
     );
@@ -583,8 +671,11 @@ test.describe('Pinta, Brayan!', () => {
     await expect(
       page.locator('.activity-card').filter({ hasText: 'Classificar e guardar' }),
     ).toContainText('1 de 4');
+    await expect(
+      page.locator('.activity-card').filter({ hasText: 'Sequências e noções' }),
+    ).toContainText('Pronto!');
     await page.reload();
-    await expect(page.locator('.activities__note')).toContainText('7 de 21 desafios concluídos');
+    await expect(page.locator('.activities__note')).toContainText('11 de 25 desafios concluídos');
     await expect(page.locator('.activity-card').filter({ hasText: 'Siga a linha' })).toContainText(
       '2 de 6',
     );
@@ -595,13 +686,16 @@ test.describe('Pinta, Brayan!', () => {
     await expect(dialog).toContainText('Seus desenhos e as cores das figuras continuam guardados');
     await dialog.getByRole('button', { name: 'Recomeçar', exact: true }).click();
     await expect(dialog).toBeHidden();
-    await expect(page.locator('.activities__note')).toContainText('0 de 21 desafios concluídos');
+    await expect(page.locator('.activities__note')).toContainText('0 de 25 desafios concluídos');
     await expect(
       page.locator('.activity-card').filter({ hasText: 'Ligue os números' }),
     ).toContainText('Começar');
+    await expect(
+      page.locator('.activity-card').filter({ hasText: 'Sequências e noções' }),
+    ).toContainText('Começar');
     await expect(page.getByRole('button', { name: 'Recomeçar as brincadeiras' })).toHaveCount(0);
     await page.reload();
-    await expect(page.locator('.activities__note')).toContainText('0 de 21 desafios concluídos');
+    await expect(page.locator('.activities__note')).toContainText('0 de 25 desafios concluídos');
     await expect(page.locator('.activity-card').filter({ hasText: 'Quem combina?' })).toContainText(
       'Começar',
     );

@@ -16,7 +16,7 @@ import { SettingsStore } from '../../core/state/settings.store';
 import { Icon } from '../../shared/icon/icon';
 import { Mascot } from '../../shared/mascot/mascot';
 import { SoundToggle } from '../../shared/sound-toggle/sound-toggle';
-import { COLORING_PAGES } from '../color/data/coloring-pages';
+import { COLORING_PAGE_COUNT } from '../color/data/coloring-categories';
 import { TOTAL_CHALLENGES } from '../activities/data/activities';
 import { ActivitiesStore } from '../activities/state/activities.store';
 import { GalleryStore } from '../gallery/state/gallery.store';
@@ -35,7 +35,7 @@ export class HomePage {
   protected readonly activities = inject(ActivitiesStore);
   protected readonly gallery = inject(GalleryStore);
   protected readonly pwa = inject(PwaService);
-  protected readonly coloringCount = COLORING_PAGES.length;
+  protected readonly coloringCount = COLORING_PAGE_COUNT;
   protected readonly totalChallenges = TOTAL_CHALLENGES;
   protected readonly version = APP_INFO.version;
 

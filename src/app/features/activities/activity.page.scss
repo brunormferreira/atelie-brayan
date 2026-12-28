@@ -203,12 +203,67 @@
   line-height: 1.04;
 }
 
+.activity__title-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+}
+
+.activity__prompt-icon {
+  display: grid;
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  font-size: 1.2rem;
+  line-height: 1;
+  background: var(--accent-soft, #fff2d9);
+  border: 1px solid color-mix(in srgb, var(--accent, #33304d) 30%, transparent);
+  border-radius: 12px;
+  place-items: center;
+}
+
 .activity__instruction {
   max-width: 48ch;
   font-size: clamp(0.9rem, 1.3vw, 1rem);
   font-weight: 700;
   line-height: 1.4;
   color: var(--ink-soft);
+}
+
+.activity__listen {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 14px;
+  margin-top: 2px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--ink);
+  cursor: pointer;
+  background: #fff;
+  border: 2px solid rgba(51, 48, 77, 0.16);
+  border-radius: 999px;
+  box-shadow: 0 3px 0 rgba(51, 48, 77, 0.1);
+  transition:
+    transform 140ms var(--ease-bounce),
+    background-color 160ms ease;
+}
+
+.activity__listen:hover {
+  background: var(--accent-soft, #fff7d6);
+  transform: translateY(-2px);
+}
+
+.activity__listen:active {
+  transform: translateY(1px);
+}
+
+.activity__listen app-icon {
+  width: 18px;
+  height: 18px;
 }
 
 .activity-done {
@@ -323,5 +378,9 @@
 @media (prefers-reduced-motion: reduce) {
   .activity-done {
     animation: none;
+  }
+
+  .activity__listen {
+    transition: none;
   }
 }

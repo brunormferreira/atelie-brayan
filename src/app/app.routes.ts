@@ -1,6 +1,5 @@
 import { Routes } from '@angular/router';
 import { OfflinePage } from './core/offline/offline.page';
-import { ColoringStore } from './features/color/state/coloring.store';
 
 const activityPage = () =>
   import('./features/activities/activity.page').then((module) => module.ActivityPage);
@@ -18,23 +17,8 @@ export const routes: Routes = [
   },
   {
     path: 'color',
-    providers: [ColoringStore],
-    children: [
-      {
-        path: '',
-        title: 'Colorir · Pinta, Brayan!',
-        loadComponent: () =>
-          import('./features/color/coloring-picker.page').then(
-            (module) => module.ColoringPickerPage,
-          ),
-      },
-      {
-        path: ':pageId',
-        title: 'Colorir · Pinta, Brayan!',
-        loadComponent: () =>
-          import('./features/color/coloring.page').then((module) => module.ColoringPage),
-      },
-    ],
+    loadChildren: () =>
+      import('./features/color/color.routes').then((module) => module.COLOR_ROUTES),
   },
   {
     path: 'atividades',

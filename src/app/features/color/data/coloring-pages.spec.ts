@@ -1,8 +1,14 @@
-import { COLORING_CATEGORIES, COLORING_PAGES, findColoringPage } from './coloring-pages';
+import {
+  COLORING_CATEGORIES,
+  COLORING_PAGE_COUNT,
+  COLORING_PAGES,
+  findColoringPage,
+} from './coloring-pages';
 
 describe('coloring pages', () => {
   it('ships unique pages grouped into categories', () => {
     expect(COLORING_PAGES.length).toBe(56);
+    expect(COLORING_PAGE_COUNT).toBe(COLORING_PAGES.length);
     const ids = new Set(COLORING_PAGES.map((page) => page.id));
     expect(ids.size).toBe(COLORING_PAGES.length);
 

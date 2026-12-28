@@ -71,9 +71,23 @@
                 </span>
               }
             </p>
-            <h2>{{ challenge.title }}</h2>
+            <div class="activity__title-row">
+              <span class="activity__prompt-icon" aria-hidden="true">{{ challengeIcon() }}</span>
+              <h2>{{ challenge.title }}</h2>
+            </div>
           </div>
           <p class="activity__instruction">{{ challenge.prompt }}</p>
+          @if (speechSupported) {
+            <button
+              type="button"
+              class="activity__listen"
+              aria-label="Ouvir a instrução"
+              (click)="speakPrompt()"
+            >
+              <app-icon name="volume" />
+              <span>Ouvir</span>
+            </button>
+          }
         </header>
 
         @for (run of currentRun(); track run) {
@@ -100,6 +114,11 @@
             @case ('sort') {
               @if (sortChallenge(); as sortChallenge) {
                 <app-sort-board [challenge]="sortChallenge" (solved)="onSolved()" />
+              }
+            }
+            @case ('sequences') {
+              @if (sequenceChallenge(); as sequenceChallenge) {
+                <app-sequence-board [challenge]="sequenceChallenge" (solved)="onSolved()" />
               }
             }
           }

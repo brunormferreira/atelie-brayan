@@ -6,6 +6,8 @@ import {
   findActivityChallenge,
   MatchActivity,
   NumbersActivity,
+  SequenceChallenge,
+  SequencesActivity,
   SortActivity,
   TOTAL_CHALLENGES,
   TraceActivity,
@@ -18,11 +20,18 @@ function activitiesOfType<T extends Activity['type']>(type: T): Extract<Activity
 }
 
 describe('catálogo de atividades', () => {
-  it('tem cinco atividades e vinte e um desafios', () => {
-    expect(ACTIVITY_IDS).toEqual(['pares', 'numeros', 'caminho', 'conte', 'classificar']);
+  it('tem seis atividades e vinte e cinco desafios', () => {
+    expect(ACTIVITY_IDS).toEqual([
+      'pares',
+      'numeros',
+      'caminho',
+      'conte',
+      'classificar',
+      'sequencias',
+    ]);
     expect(ACTIVITIES.map((activity) => activity.id)).toEqual([...ACTIVITY_IDS]);
-    expect(TOTAL_CHALLENGES).toBe(21);
-    expect(ACTIVITIES.map((activity) => activity.challenges.length)).toEqual([3, 6, 6, 2, 4]);
+    expect(TOTAL_CHALLENGES).toBe(25);
+    expect(ACTIVITIES.map((activity) => activity.challenges.length)).toEqual([3, 6, 6, 2, 4, 4]);
   });
 
   it('mantém ids de atividade e de desafio únicos', () => {
@@ -169,6 +178,69 @@ describe('catálogo de atividades', () => {
     const sizes = sorting[0]!.challenges.find((challenge) => challenge.id === 'tamanhos');
     expect(sizes?.items.filter((item) => item.size === 'big')).toHaveLength(3);
     expect(sizes?.items.filter((item) => item.size === 'small')).toHaveLength(3);
+  });
+
+  it('descreve sequências, ordem e escolhas com respostas válidas', () => {
+    const sequences: SequencesActivity[] = activitiesOfType('sequences');
+    expect(sequences).toHaveLength(1);
+    expect(sequences[0]!.challenges.map((challenge) => challenge.id)).toEqual([
+      'padrao',
+      'tamanho',
+      'igual-diferente',
+      'dentro-fora',
+    ]);
+
+    for (const challenge of sequences[0]!.challenges) {
+      expect(challenge.prompt.length).toBeGreaterThan(0);
+      expect(challenge.success.length).toBeGreaterThan(0);
+      expect(challenge.icon.length).toBeGreaterThan(0);
+
+      if (challenge.kind === 'pattern') {
+        expect(challenge.title).toBe('O que vem depois?');
+        expect(challenge.prompt).toContain('maçã, banana, maçã, banana');
+        expect(
+          challenge.sequence.map((token) => (token.kind === 'numeral' ? token.value : token.emoji)),
+        ).toEqual(['🍎', '🍌', '🍎', '🍌']);
+        expect(challenge.answer).toMatchObject({ kind: 'emoji', emoji: '🍎', label: 'Maçã' });
+        expect(
+          challenge.options.map((option) =>
+            option.kind === 'numeral' ? option.value : option.emoji,
+          ),
+        ).toEqual(['🍌', '🍎']);
+        expect(challenge.options).toHaveLength(2);
+        expect(challenge.options.map((option) => option.id)).toContain(challenge.answer.id);
+        expect(new Set(challenge.options.map((option) => option.id)).size).toBe(
+          challenge.options.length,
+        );
+      } else if (challenge.kind === 'order') {
+        expect(challenge.pieces.map((piece) => piece.rank).sort()).toEqual([1, 2, 3]);
+        expect(new Set(challenge.pieces.map((piece) => piece.id)).size).toBe(3);
+      } else {
+        expect(challenge.rounds.length).toBe(2);
+      }
+    }
+
+    const choice = sequences[0]!.challenges.find(
+      (challenge): challenge is Extract<SequenceChallenge, { kind: 'choice' }> =>
+        challenge.kind === 'choice',
+    );
+    expect(choice).toBeDefined();
+
+    for (const challenge of sequences[0]!.challenges) {
+      if (challenge.kind !== 'choice') {
+        continue;
+      }
+      for (const round of challenge.rounds) {
+        const optionIds =
+          round.layout === 'reference'
+            ? (round.options ?? []).map((option) => option.id)
+            : [...(round.scene?.inside ?? []), ...(round.scene?.outside ?? [])].map(
+                (option) => option.id,
+              );
+        expect(optionIds).toContain(round.answerId);
+        expect(new Set(optionIds).size).toBe(optionIds.length);
+      }
+    }
   });
 
   it('encontra atividades e desafios por id', () => {

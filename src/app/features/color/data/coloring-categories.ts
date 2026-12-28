@@ -1,5 +1,8 @@
 import { ColoringCategory } from './coloring-page.model';
 
+/** Every group ships eight figures; checked by the catalog spec. */
+export const COLORING_PAGES_PER_CATEGORY = 8;
+
 /** Groups shown in the coloring book picker. Order here is the display order. */
 export const COLORING_CATEGORIES: readonly ColoringCategory[] = [
   {
@@ -52,3 +55,6 @@ export const COLORING_CATEGORIES: readonly ColoringCategory[] = [
     accent: '#b79cff',
   },
 ];
+
+/** Lightweight count for the home card without loading the SVG catalog. */
+export const COLORING_PAGE_COUNT = COLORING_CATEGORIES.length * COLORING_PAGES_PER_CATEGORY;
