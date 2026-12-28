@@ -104,7 +104,60 @@ Este documento organiza o que já está pronto e o que vem depois. A ordem prior
 - [x] Progresso local idempotente em `pinta-brayan:v1:activities:progress`, compatível com dados já salvos e incluído no **Recomeçar as brincadeiras**
 - [x] Seletor com 5 atividades e 21 desafios, resumo da home atualizado e testes unitários/E2E do fluxo de toque e arrasto nos dois motores
 
-## 🎯 Próximos passos
+## ✅ Concluído — Release v1.6.0
+
+- [x] Tag `v1.6.0` publicada pelo novo fluxo de release, com fluxo por tag, grupo Castelo (8 figuras, poço dos desejos no lugar da princesa) e atividade Classificar e guardar
+- [x] Validação manual em iPhone e Android físicos feita pelo responsável; novos problemas serão tratados como bugs pontuais
+- [x] Verificação completa: formatação, lint, 11 testes do script de versão, 143 testes unitários, 22 E2E (Chromium + WebKit) e build
+
+## 🚀 Planejamento pós-v1.6.0
+
+Plano em ciclos pequenos: cada ciclo fecha com os checks completos e uma tag nova, que dispara o deploy. A ordem prioriza cognição (mais valor imediato), depois conteúdo de colorir, adesivos e, por fim, pais/qualidade.
+
+### Ciclo 1 — v1.7.0: Sequências e noções básicas + saúde do build
+
+**Objetivo:** ampliar o repertório Montessori com padrões e comparações, mantendo a mesma calma e o cuidado com o erro.
+
+- [ ] Novo tipo de desafio **sequências e noções** com 4 desafios iniciais: completar `1-2-1-2`, ordenar do menor ao maior, igual/diferente e dentro/fora
+- [ ] Tabuleiro próprio com peças grandes, toque/arraste e alternativa por teclado, erro calmo sem som de erro e status `aria-live`
+- [ ] Instrução curta acompanhada de ícone e áudio opcional via `SpeechSynthesis` em PT-BR (com fallback silencioso quando não houver voz)
+- [ ] Eliminar o aviso de orçamento do bundle inicial: carregar os dados de colorir por grupo sob demanda ou revisar o orçamento com justificativa registrada; meta é `npm run build` sem avisos
+- [ ] Atualizar contagens em README/ROADMAP, testes unitários e fluxo E2E de sequências nos dois motores
+
+**Pronto quando:** 6 atividades e 25 desafios, E2E cobrindo o novo tabuleiro (toque, teclado, erro calmo e reset), build sem avisos e tag `v1.7.0` publicada.
+
+### Ciclo 2 — v1.8.0: Fazenda e Espaço no colorir + mais desafios
+
+**Objetivo:** mais conteúdo para colorir com custo de manutenção baixo, aproveitando o catálogo modular por grupo.
+
+- [ ] Novo grupo **Fazenda** com 8 figuras × 15 regiões (celeiro, vaca, porco, galinha, cavalo, ovelha, pato e espantalho)
+- [ ] Novo grupo **Espaço** com 8 figuras × 15 regiões (astronauta, planeta, disco voador, cometa, satélite, alienígena, robô espacial e constelação)
+- [ ] Revisão visual de cada figura (regiões grandes ≥~40–45 unidades, decorativos fora das regiões, contraste AA) e testes de catálogo/regiões
+- [ ] +4 desafios distribuídos nos tipos de atividade existentes (total 29) e revisão dos rótulos em português
+- [ ] E2E de um grupo novo (escolher, colorir, recarregar e completar) e atualização do README/ROADMAP
+
+**Pronto quando:** 9 grupos e 72 figuras, 6 atividades e 29 desafios, fluxos E2E atualizados nos dois motores e tag `v1.8.0` publicada.
+
+### Ciclo 3 — v1.9.0: Adesivos criativos
+
+**Objetivo:** dar agência criativa sem exigir coordenação motora fina de desenhar.
+
+- [ ] Camada **adesivos** sobre a figura colorida: tocar e arrastar para posicionar, com adesivos autorais em SVG (olhos, chapéus, estrelas e balões)
+- [ ] Desfazer/refazer compartilhado com os preenchimentos e persistência no progresso da figura
+- [ ] Exportação e salvamento na galeria incluindo os adesivos, com foco/teclado e `prefers-reduced-motion`
+- [ ] Testes unitários e E2E de adicionar, mover, desfazer e salvar
+
+**Pronto quando:** adesivos funcionando offline, acessíveis e com tag `v1.9.0` publicada.
+
+### Backlog priorizado (ciclos seguintes)
+
+1. **Pais e dados:** exportar/importar todas as obras em JSON, indicador de espaço usado, migração versionada dos dados locais e "modo pais" com toque longo.
+2. **Galeria:** migrar de `localStorage` para IndexedDB com miniaturas, removendo o limite prático de 12 obras e o peso do JPEG.
+3. **Colorir:** figuras sazonais (Natal, Páscoa, festa junina), selo de "novidade" no seletor e revisão do orçamento de estilos por componente.
+4. **Voz e histórias:** histórias para colorir com narração curta e voz em português via `SpeechSynthesis`.
+5. **Ferramentas:** script `npm run icons` para regenerar os ícones PNG do manifest a partir do `favicon.svg`.
+
+## 🎯 Próximos passos (backlog detalhado)
 
 ### 1. Mais conteúdo para colorir
 
@@ -164,7 +217,7 @@ O MVP de ligar pares, ligar números, seguir caminhos, contar/ligar quantidades 
 - [x] Encerrar a promise da varredura do quadro ao destruir o componente
 - [x] Mensagem de erro específica quando a galeria não conseguir salvar a obra
 - [x] Scripts de lint e de verificação de formatação no CI
-- [ ] Testes em iOS Safari e Android Chrome reais (a suíte roda em Chromium e WebKit com viewport móvel, mas ainda falta validação em aparelho físico)
+- [x] Testes em iOS Safari e Android Chrome reais (validado manualmente em iPhone e Android na v1.6.0; novos problemas viram bugs pontuais)
 
 ### 5. Proteções extras para os pais
 
@@ -195,7 +248,8 @@ O MVP de ligar pares, ligar números, seguir caminhos, contar/ligar quantidades 
 
 - A galeria usa JPEG em `localStorage` e tem limite de 12 obras. Para crescer, migrar para **IndexedDB** com compressão e miniaturas.
 - Os ícones PNG do manifest são gerados manualmente a partir de `favicon.svg`; vale um script `npm run icons`.
-- Cobertura de testes unitários e E2E já inclui stores, serviços, componentes e os fluxos principais; testes de interação em aparelhos reais (iOS Safari e Android Chrome) ainda são manuais.
+- Cobertura de testes unitários e E2E já inclui stores, serviços, componentes e os fluxos principais; a validação em aparelhos reais (iOS Safari e Android Chrome) é manual e foi feita na v1.6.0, com regressões tratadas como bugs pontuais.
+- O bundle inicial está cerca de 11 kB acima do orçamento de 500 kB; o Ciclo 1 (v1.7.0) prevê carregar os dados de colorir por grupo sob demanda ou revisar o orçamento com justificativa.
 - O orçamento de estilos por componente precisou subir para acomodar as telas ricas; revisar se algum SCSS pode virar utilitário global.
 - O `ColoringArt` aplica `fill` de forma imperativa por design; se a complexidade crescer, avaliar um renderer baseado em template com `@for`.
 - O service worker só é registrado no build de produção; para testar offline localmente é preciso servir `dist/` (o `npm run e2e` já builda e serve) ou usar o app publicado.
