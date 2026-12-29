@@ -1,0 +1,71 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: '09:00'
+      timezone: America/Sao_Paulo
+    open-pull-requests-limit: 5
+    labels:
+      - dependencies
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      angular:
+        patterns:
+          - '@angular/*'
+          - angular-eslint
+        update-types:
+          - minor
+          - patch
+      playwright:
+        patterns:
+          - '@playwright/test'
+        update-types:
+          - minor
+          - patch
+      tooling:
+        patterns:
+          - '@eslint/js'
+          - eslint
+          - eslint-config-prettier
+          - typescript-eslint
+          - typescript
+          - prettier
+          - vitest
+          - jsdom
+        update-types:
+          - minor
+          - patch
+    ignore:
+      - dependency-name: '@angular/*'
+        update-types:
+          - version-update:semver-major
+      - dependency-name: angular-eslint
+        update-types:
+          - version-update:semver-major
+      - dependency-name: '@playwright/test'
+        update-types:
+          - version-update:semver-major
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: '09:00'
+      timezone: America/Sao_Paulo
+    open-pull-requests-limit: 5
+    labels:
+      - dependencies
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      github-actions:
+        patterns:
+          - '*'
+        update-types:
+          - minor
+          - patch
