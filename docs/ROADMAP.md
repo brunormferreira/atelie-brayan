@@ -5,7 +5,7 @@ O plano prioriza **diversão para a criança**, **tranquilidade para os pais** e
 ## ✅ Já no ar
 
 - **Base (v1.0):** quadro livre com pincel, arco-íris, carimbos, borracha e desfazer; livro de colorir em SVG; galeria local; sons sintetizados; painel dos pais; PWA instalável e deploy no GitHub Pages.
-- **Colorir em grupos (v1.1 em diante):** 7 grupos de 8 figuras (56 no total): Clássicos, Veículos, Super-heróis, Dinossauros, Fundo do mar, Unicórnios e Castelo. Seletor em cartões, progresso por figura/grupo, dados separados por grupo e regiões grandes (13–15 por figura) com decorativos fora das áreas pintáveis.
+- **Colorir em grupos (v1.1 em diante):** 9 grupos de 8 figuras (72 no total): Clássicos, Veículos, Super-heróis, Dinossauros, Fundo do mar, Unicórnios, Castelo, Fazenda e Espaço. Seletor em cartões, progresso por figura/grupo, dados separados por grupo e regiões grandes (13–15 por figura; 15 em todas as figuras de Fazenda e Espaço) com decorativos fora das áreas pintáveis.
 - **Experiência e acessibilidade:** limpeza animada com desfazer, `strict`/`strictTemplates`, contraste AA, textos ≥12px, alvos ≥44px, safe areas, foco visível, `prefers-reduced-motion` e alternativas por teclado.
 - **PWA offline (v1.2/v1.2.1):** service worker de produção, fontes self-hosted, tela de emergência quando um chunk falha, aviso de atualização com ativação automática ociosa e reset completo pelo painel dos pais.
 - **Brincar de pensar (MVP):** rota lazy `/atividades`, store global sanitizada, feedback calmo sem placar ou som de erro, **Mostrar o caminho** e botão **Recomeçar as brincadeiras**. Atividades: **Quem combina?**, **Ligue os números**, **Siga a linha**, **Conte e ligue** e **Classificar e guardar**.
@@ -14,17 +14,20 @@ O plano prioriza **diversão para a criança**, **tranquilidade para os pais** e
 
 ## 🚀 Próximos ciclos
 
-### Ciclo 2 — v1.8.0: Fazenda e Espaço no colorir + mais desafios
+### Ciclo 2 — v1.8.0: Fazenda e Espaço no colorir + entrega segura
 
-**Objetivo:** ampliar o catálogo de colorir com custo baixo, aproveitando os grupos modulares.
+**Objetivo:** ampliar o catálogo de colorir com custo baixo, aproveitando os grupos modulares, e proteger a entrega contínua.
 
-- [ ] Grupo **Fazenda** com 8 figuras × 15 regiões (celeiro, vaca, porco, galinha, cavalo, ovelha, pato e espantalho)
-- [ ] Grupo **Espaço** com 8 figuras × 15 regiões (astronauta, planeta, disco voador, cometa, satélite, alienígena, robô espacial e constelação)
-- [ ] Revisão visual e de acessibilidade das figuras (regiões ≥~40–45 unidades, decorativos fora das regiões, contraste AA)
+- [x] Grupo **Fazenda** com 8 figuras × 15 regiões (celeiro, vaca, porco, galinha, cavalo, ovelha, pato e espantalho)
+- [x] Grupo **Espaço** com 8 figuras × 15 regiões (astronauta, planeta, disco voador, cometa, satélite, alienígena, robô espacial e constelação)
+- [x] Revisão visual e de acessibilidade das figuras (regiões grandes, decorativos fora das regiões, contraste AA)
+- [x] E2E dos grupos novos, README/ROADMAP e testes atualizados (158 testes unitários, 26 E2E nos dois motores)
+- [x] CI em `push` na `main` e pull requests, com permissões mínimas, actions fixadas por SHA e deploy por tag com os mesmos checks
+- [x] Dependabot semanal para npm e GitHub Actions, com grupos de Angular, Playwright e ferramentas
+- [x] Proteção da `main` exigindo pull request e o check `CI`, sem force-push nem exclusão
 - [ ] +4 desafios nos tipos existentes (total 29) e revisão dos rótulos em português
-- [ ] E2E de um grupo novo, README/ROADMAP e testes atualizados
 
-**Pronto quando:** 9 grupos, 72 figuras, 6 atividades e 29 desafios, com E2E nos dois motores e tag `v1.8.0` publicada.
+**Pronto quando:** 9 grupos, 72 figuras, 6 atividades e 29 desafios, com E2E nos dois motores e tag `v1.8.0` publicada. Os grupos, o CI, o Dependabot e a proteção da `main` saem na v1.8.0; os +4 desafios ficam para a próxima entrega.
 
 ### Ciclo 3 — v1.9.0: Adesivos criativos
 
