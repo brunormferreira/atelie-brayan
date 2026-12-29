@@ -1,6 +1,6 @@
 {
   "name": "paint-brayan",
-  "version": "1.5.0",
+  "version": "1.8.0",
   "scripts": {
     "ng": "ng",
     "prestart": "node scripts/app-version.mjs",
