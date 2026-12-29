@@ -19,7 +19,7 @@ export const HEROIS: readonly ColoringPageSeed[] = [
           <circle cx="40" cy="214" r="4" fill="#d8ccff"/>
           <path d="M60 384h280" fill="none" stroke="#a8e6cf" stroke-width="8" stroke-linecap="round"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <path data-region="capa" d="M170 150 96 352q104 20 208 0L230 150Z" fill="#ffffff"/>
           <path data-region="calca" d="M156 262h88v76h-36v-56h-16v56h-36Z" fill="#ffffff"/>
           <rect data-region="bota-esq" x="148" y="326" width="50" height="38" rx="14" fill="#ffffff"/>
@@ -65,7 +65,7 @@ export const HEROIS: readonly ColoringPageSeed[] = [
           <circle cx="66" cy="330" r="4" fill="#d8ccff"/>
           <path d="M60 384h280" fill="none" stroke="#a8e6cf" stroke-width="8" stroke-linecap="round"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <path data-region="capa" d="M172 150 104 350q96 18 192 0L228 150Z" fill="#ffffff"/>
           <path data-region="cabelo" d="M146 112c0-40 24-64 54-64s54 24 54 64v58c0 10-10 14-18 8l-10-8h-52l-10 8c-8 6-18 2-18-8Z" fill="#ffffff"/>
           <rect data-region="bota-esq" x="152" y="290" width="46" height="70" rx="14" fill="#ffffff"/>
@@ -76,7 +76,7 @@ export const HEROIS: readonly ColoringPageSeed[] = [
           <circle data-region="luva-esq" cx="137" cy="90" r="19" fill="#ffffff"/>
           <circle data-region="luva-dir" cx="268" cy="246" r="19" fill="#ffffff"/>
           <path data-region="corpo" d="M156 172q0-14 14-14h60q14 0 14 14v72h-88Z" fill="#ffffff"/>
-          <rect data-region="cinto" x="152" y="232" width="96" height="20" rx="8" fill="#ffffff"/>
+          <rect data-region="cinto" x="152" y="229" width="96" height="26" rx="13" fill="#ffffff"/>
           <path data-region="emblema" d="M200 222c-26-16-34-28-34-38 0-10 8-16 16-16 8 0 14 5 18 12 4-7 10-12 18-12 8 0 16 6 16 16 0 10-8 22-34 38Z" fill="#ffffff"/>
           <circle data-region="rosto" cx="200" cy="110" r="44" fill="#ffffff"/>
           <path data-region="tiara" d="M162 82l12-20 14 12 12-22 12 22 14-12 12 20c-24-8-52-8-76 0Z" fill="#ffffff"/>
@@ -111,7 +111,7 @@ export const HEROIS: readonly ColoringPageSeed[] = [
           <circle cx="40" cy="250" r="4" fill="#c7f0e3"/>
           <circle cx="364" cy="160" r="4" fill="#d8ccff"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <path data-region="capa" d="M150 196 86 352q114 26 228 0L250 196Z" fill="#ffffff"/>
           <path data-region="rabo" d="M268 300c40-4 58-30 52-60-14 8-24 26-52 36Z" fill="#ffffff"/>
           <ellipse data-region="corpo" cx="200" cy="292" rx="76" ry="66" fill="#ffffff"/>
@@ -155,7 +155,7 @@ export const HEROIS: readonly ColoringPageSeed[] = [
           <circle cx="44" cy="300" r="4" fill="#c7f0e3"/>
           <circle cx="358" cy="306" r="4" fill="#d8ccff"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <path data-region="capa" d="M144 172 84 350q116 26 232 0L256 172Z" fill="#ffffff"/>
           <ellipse data-region="corpo" cx="200" cy="272" rx="82" ry="86" fill="#ffffff"/>
           <ellipse data-region="barriga" cx="200" cy="286" rx="48" ry="52" fill="#ffffff"/>
@@ -200,7 +200,7 @@ export const HEROIS: readonly ColoringPageSeed[] = [
           <circle cx="360" cy="330" r="4" fill="#d8ccff"/>
           <path d="M60 384h280" fill="none" stroke="#a8e6cf" stroke-width="8" stroke-linecap="round"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <path data-region="capa" d="M140 170 92 350q108 18 216 0L260 170Z" fill="#ffffff"/>
           <path data-region="pernas" d="M150 284h38v50h-38ZM212 284h38v50h-38Z" fill="#ffffff"/>
           <rect data-region="pe-esq" x="134" y="326" width="62" height="34" rx="14" fill="#ffffff"/>
@@ -252,7 +252,7 @@ export const HEROIS: readonly ColoringPageSeed[] = [
           <circle cx="60" cy="350" r="4" fill="#c7f0e3"/>
           <circle cx="340" cy="356" r="4" fill="#d8ccff"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <path data-region="nuvem-1" d="M24 96a18 18 0 0 1 6-34a24 24 0 0 1 44-8a22 22 0 0 1 34 24a16 16 0 0 1-8 18Z" fill="#ffffff"/>
           <path data-region="nuvem-2" d="M294 96a18 18 0 0 1 6-34a24 24 0 0 1 44-8a22 22 0 0 1 34 24a16 16 0 0 1-8 18Z" fill="#ffffff"/>
           <path data-region="capa" d="M150 250 112 376q88 16 176 0L250 250Z" fill="#ffffff"/>
@@ -292,7 +292,7 @@ export const HEROIS: readonly ColoringPageSeed[] = [
           <circle cx="52" cy="340" r="4" fill="#c7f0e3"/>
           <circle cx="348" cy="340" r="4" fill="#d8ccff"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <path data-region="asa-esq" d="M120 150c-40-10-80 0-100 30 24 0 40 6 50 16-20 4-34 16-40 32 22-6 44-4 62 4-12 10-18 24-16 40 16-14 36-20 54-20Z" fill="#ffffff"/>
           <path data-region="asa-dir" d="M280 150c40-10 80 0 100 30-24 0-40 6-50 16 20 4 34 16 40 32-22-6-44-4-62 4 12 10 18 24 16 40-16-14-36-20-54-20Z" fill="#ffffff"/>
           <path data-region="escudo" d="M200 60c40 22 80 28 116 26 4 120-36 210-116 260C120 296 80 206 84 86c36 2 76-4 116-26Z" fill="#ffffff"/>
@@ -324,7 +324,7 @@ export const HEROIS: readonly ColoringPageSeed[] = [
           <circle cx="360" cy="320" r="4" fill="#c7f0e3"/>
           <circle cx="200" cy="110" r="4" fill="#d8ccff"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <path data-region="estrela-1" d="M90 50l9 21.6 23.3 1.9-17.7 15.2 5.4 22.8L90 99.3l-20 12.2 5.4-22.8-17.7-15.2L81 71.6Z" fill="#ffffff"/>
           <path data-region="estrela-2" d="M310 50l9 21.6 23.3 1.9-17.7 15.2 5.4 22.8L310 99.3l-20 12.2 5.4-22.8-17.7-15.2L301 71.6Z" fill="#ffffff"/>
           <path data-region="nuvem" d="M100 370a30 30 0 0 1 4-58a40 40 0 0 1 72-18a44 44 0 0 1 78 10a32 32 0 0 1 46 40a26 26 0 0 1-10 26Z" fill="#ffffff"/>

@@ -18,7 +18,7 @@ export const DINOSSAUROS: readonly ColoringPageSeed[] = [
           <circle cx="376" cy="236" r="4" fill="#d8ccff"/>
           <path d="M26 390h44M332 390h36" fill="none" stroke="#a8e6cf" stroke-width="7" stroke-linecap="round"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <circle data-region="sol" cx="64" cy="64" r="30" fill="#ffffff"/>
           <path data-region="chao" d="M0 342q100-18 200-4t200-8v70H0Z" fill="#ffffff"/>
           <path data-region="cauda" d="M124 202C88 200 52 182 22 144C26 194 58 244 138 276Z" fill="#ffffff"/>
@@ -67,7 +67,7 @@ export const DINOSSAUROS: readonly ColoringPageSeed[] = [
           <circle cx="362" cy="276" r="4" fill="#d8ccff"/>
           <path d="M26 388h40M334 388h42" fill="none" stroke="#a8e6cf" stroke-width="7" stroke-linecap="round"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <circle data-region="sol" cx="58" cy="64" r="30" fill="#ffffff"/>
           <path data-region="nuvem" d="M140 86a18 18 0 0 1 14-28 24 24 0 0 1 42 6 16 16 0 0 1 10 30h-56a12 12 0 0 1-10-8Z" fill="#ffffff"/>
           <path data-region="chao" d="M0 342q100-20 200-4t200-8v70H0Z" fill="#ffffff"/>
@@ -123,7 +123,7 @@ export const DINOSSAUROS: readonly ColoringPageSeed[] = [
           <circle cx="30" cy="300" r="4" fill="#d8ccff"/>
           <path d="M280 388h46" fill="none" stroke="#a8e6cf" stroke-width="7" stroke-linecap="round"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <circle data-region="sol" cx="60" cy="64" r="30" fill="#ffffff"/>
           <path data-region="nuvem" d="M310 76a18 18 0 0 1 14-28 22 22 0 0 1 40 6 15 15 0 0 1 8 28h-52a12 12 0 0 1-10-6Z" fill="#ffffff"/>
           <path data-region="chao" d="M0 344q100-20 200-4t200-8v68H0Z" fill="#ffffff"/>
@@ -176,7 +176,7 @@ export const DINOSSAUROS: readonly ColoringPageSeed[] = [
           <circle cx="104" cy="140" r="4" fill="#d8ccff"/>
           <path d="M60 388h50M300 388h44" fill="none" stroke="#a8e6cf" stroke-width="7" stroke-linecap="round"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <circle data-region="sol" cx="216" cy="58" r="26" fill="#ffffff"/>
           <path data-region="nuvem" d="M44 82a16 16 0 0 1 12-24 20 20 0 0 1 36 6 14 14 0 0 1 6 26h-46a10 10 0 0 1-8-8Z" fill="#ffffff"/>
           <path data-region="montanha" d="M12 318 88 196l52 70 42-44 60 96Z" fill="#ffffff"/>
@@ -227,7 +227,7 @@ export const DINOSSAUROS: readonly ColoringPageSeed[] = [
           <circle cx="370" cy="232" r="4" fill="#d8ccff"/>
           <circle cx="112" cy="378" r="4" fill="#ffe7a3"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <circle data-region="sol" cx="62" cy="64" r="30" fill="#ffffff"/>
           <path data-region="nuvem-1" d="M286 78a18 18 0 0 1 14-28 22 22 0 0 1 40 6 15 15 0 0 1 8 28h-52a12 12 0 0 1-10-6Z" fill="#ffffff"/>
           <path data-region="nuvem-2" d="M126 62a16 16 0 0 1 12-24 20 20 0 0 1 36 6 14 14 0 0 1 6 26h-46a10 10 0 0 1-8-8Z" fill="#ffffff"/>
@@ -272,7 +272,7 @@ export const DINOSSAUROS: readonly ColoringPageSeed[] = [
           <circle cx="378" cy="292" r="4" fill="#d8ccff"/>
           <path d="M12 388h36M228 390h34" fill="none" stroke="#a8e6cf" stroke-width="7" stroke-linecap="round"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <circle data-region="sol" cx="52" cy="56" r="26" fill="#ffffff"/>
           <path data-region="nuvem-1" d="M326 108a14 14 0 0 1 10-22 18 18 0 0 1 32 6 12 12 0 0 1 4 24h-40a8 8 0 0 1-6-8Z" fill="#ffffff"/>
           <path data-region="montanha-esq" d="M0 356 66 236l74 90v30Z" fill="#ffffff"/>
@@ -317,7 +317,7 @@ export const DINOSSAUROS: readonly ColoringPageSeed[] = [
           <circle cx="366" cy="264" r="4" fill="#d8ccff"/>
           <path d="M170 390h44" fill="none" stroke="#a8e6cf" stroke-width="7" stroke-linecap="round"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <circle data-region="sol" cx="64" cy="64" r="30" fill="#ffffff"/>
           <path data-region="nuvem" d="M120 78a16 16 0 0 1 12-24 20 20 0 0 1 36 6 14 14 0 0 1 6 26h-46a10 10 0 0 1-8-8Z" fill="#ffffff"/>
           <path data-region="chao" d="M0 338q100-16 200-2t200-8v72H0Z" fill="#ffffff"/>
@@ -371,7 +371,7 @@ export const DINOSSAUROS: readonly ColoringPageSeed[] = [
           <circle cx="44" cy="272" r="4" fill="#d8ccff"/>
           <path d="M118 394h34M160 394h20" fill="none" stroke="#a8e6cf" stroke-width="6" stroke-linecap="round"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <circle data-region="sol" cx="64" cy="62" r="30" fill="#ffffff"/>
           <path data-region="nuvem" d="M296 78a18 18 0 0 1 14-28 22 22 0 0 1 40 6 15 15 0 0 1 8 28h-52a12 12 0 0 1-10-6Z" fill="#ffffff"/>
           <path data-region="montanha-esq" d="M0 224l66-92 58 92Z" fill="#ffffff"/>

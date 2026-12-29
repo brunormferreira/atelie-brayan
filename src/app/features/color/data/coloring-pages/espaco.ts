@@ -19,7 +19,7 @@ export const ESPACO: readonly ColoringPageSeed[] = [
           <circle cx="292" cy="382" r="4" fill="#d8ccff"/>
           <path d="M22 392h44M332 392h44" fill="none" stroke="#b8d4ff" stroke-width="6" stroke-linecap="round"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <path data-region="lua" d="M84 34C50 50 38 90 58 118C74 140 104 148 130 140C100 130 84 108 84 80C84 62 88 46 84 34Z" fill="#ffffff"/>
           <circle data-region="planeta" cx="342" cy="326" r="40" fill="#ffffff"/>
           <g data-region="estrela-1" fill="#ffffff">
@@ -81,7 +81,7 @@ export const ESPACO: readonly ColoringPageSeed[] = [
           <circle cx="58" cy="374" r="4" fill="#d8ccff"/>
           <circle cx="230" cy="386" r="4" fill="#ffe7a3"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <g data-region="estrela-1" fill="#ffffff">
             <path d="M172 26L181 46L203 48L187 62L192 84L172 72L152 84L157 62L141 48L163 46Z"/>
           </g>
@@ -136,7 +136,7 @@ export const ESPACO: readonly ColoringPageSeed[] = [
           <circle cx="198" cy="388" r="4" fill="#d8ccff"/>
           <path d="M298 72l5 12 12 1-9 8 2 12-10-6-10 6 2-12-9-8 12-1Z" fill="#fff3c4" stroke="none"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <circle data-region="planeta" cx="62" cy="74" r="38" fill="#ffffff"/>
           <path data-region="lua" d="M338 54C310 68 302 104 320 128C334 146 362 152 384 144C358 136 344 116 344 90C344 74 342 64 338 54Z" fill="#ffffff"/>
           <g data-region="estrela-1" fill="#ffffff">
@@ -194,7 +194,7 @@ export const ESPACO: readonly ColoringPageSeed[] = [
           <circle cx="22" cy="252" r="4" fill="#c7f0e3"/>
           <circle cx="274" cy="382" r="4" fill="#d8ccff"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <path data-region="nuvem-cosmica" d="M0 274C46 250 92 260 128 288C166 250 226 244 272 272C314 246 364 258 400 288V400H0Z" fill="#ffffff"/>
           <circle data-region="planeta" cx="342" cy="86" r="40" fill="#ffffff"/>
           <path data-region="lua" d="M60 48C34 60 26 92 42 114C54 132 80 138 102 130C78 122 64 104 64 82C64 68 64 58 60 48Z" fill="#ffffff"/>
@@ -248,7 +248,7 @@ export const ESPACO: readonly ColoringPageSeed[] = [
           <circle cx="24" cy="286" r="4" fill="#c7f0e3"/>
           <circle cx="188" cy="386" r="4" fill="#d8ccff"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <circle data-region="planeta" cx="62" cy="66" r="36" fill="#ffffff"/>
           <path data-region="lua" d="M344 44C318 56 310 90 326 114C340 132 366 138 388 130C362 122 348 104 348 78C348 64 348 54 344 44Z" fill="#ffffff"/>
           <g data-region="estrela-1" fill="#ffffff">
@@ -267,11 +267,11 @@ export const ESPACO: readonly ColoringPageSeed[] = [
             <rect x="262" y="172" width="128" height="80" rx="12"/>
           </g>
           <g data-region="suporte" fill="#ffffff">
-            <rect x="130" y="200" width="44" height="18" rx="8"/>
-            <rect x="226" y="200" width="44" height="18" rx="8"/>
+            <rect x="130" y="197" width="44" height="24" rx="12"/>
+            <rect x="226" y="197" width="44" height="24" rx="12"/>
           </g>
           <path data-region="propulsor" d="M176 272H224L236 304H164Z" fill="#ffffff"/>
-          <path data-region="mastro" d="M190 132H210V166H190Z" fill="#ffffff"/>
+          <path data-region="mastro" d="M186 132H214V166H186Z" fill="#ffffff"/>
           <path data-region="prato" d="M132 112C132 84 162 64 200 64C238 64 268 84 268 112Q200 136 132 112Z" fill="#ffffff"/>
           <g data-region="antena" fill="#ffffff">
             <rect x="246" y="142" width="12" height="42" rx="6" transform="rotate(28 246 142)"/>
@@ -311,7 +311,7 @@ export const ESPACO: readonly ColoringPageSeed[] = [
           <circle cx="42" cy="382" r="4" fill="#d8ccff"/>
           <path d="M128 46l5 12 12 1-9 8 2 12-10-6-10 6 2-12-9-8 12-1Z" fill="#fff3c4" stroke="none"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <circle data-region="planeta" cx="62" cy="70" r="38" fill="#ffffff"/>
           <g data-region="estrela-1" fill="#ffffff">
             <path d="M318 48L327 68L349 70L333 84L338 106L318 94L298 106L303 84L287 70L309 68Z"/>
@@ -376,7 +376,7 @@ export const ESPACO: readonly ColoringPageSeed[] = [
           <circle cx="28" cy="248" r="4" fill="#c7f0e3"/>
           <circle cx="186" cy="386" r="4" fill="#d8ccff"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <path data-region="lua" d="M80 38C52 50 42 82 58 106C72 126 98 132 122 124C96 116 80 98 80 74C80 60 82 48 80 38Z" fill="#ffffff"/>
           <circle data-region="planeta" cx="340" cy="326" r="44" fill="#ffffff"/>
           <g data-region="estrela-1" fill="#ffffff">
@@ -443,7 +443,7 @@ export const ESPACO: readonly ColoringPageSeed[] = [
           <path d="M32 44l5 12 12 1-9 8 2 12-10-6-10 6 2-12-9-8 12-1Z" fill="#fff3c4" stroke="none"/>
           <path d="M366 132l5 12 12 1-9 8 2 12-10-6-10 6 2-12-9-8 12-1Z" fill="#fff3c4" stroke="none"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <path data-region="nuvem-cosmica" d="M0 312C46 282 102 286 144 318C190 284 256 278 306 306C342 282 382 290 400 318V400H0Z" fill="#ffffff"/>
           <path data-region="lua" d="M96 292C64 308 54 344 74 370C90 390 120 394 144 384C114 376 98 354 98 326C98 310 100 302 96 292Z" fill="#ffffff"/>
           <circle data-region="planeta" cx="322" cy="328" r="46" fill="#ffffff"/>

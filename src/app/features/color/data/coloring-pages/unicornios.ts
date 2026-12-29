@@ -19,7 +19,7 @@ export const UNICORNIOS: readonly ColoringPageSeed[] = [
           <circle cx="36" cy="250" r="4" fill="#c7f0e3"/>
           <path d="M330 370l8 12M348 360l4 12M116 380h34" fill="none" stroke="#f6c6e2" stroke-width="6" stroke-linecap="round"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <path data-region="cauda-1" d="M310 220C336 186 372 194 386 226C362 232 342 236 322 252Z" fill="#ffffff"/>
           <path data-region="cauda-2" d="M316 246C344 250 370 264 382 296C352 294 334 280 310 266Z" fill="#ffffff"/>
           <path data-region="perna-1" d="M150 280L144 346Q144 360 158 360H182Q194 360 194 346L194 288Z" fill="#ffffff"/>
@@ -64,7 +64,7 @@ export const UNICORNIOS: readonly ColoringPageSeed[] = [
           <circle cx="40" cy="160" r="4" fill="#c7f0e3"/>
           <path d="M42 372l6 10M60 366l4 10M350 366l4 10" fill="none" stroke="#d8ccff" stroke-width="6" stroke-linecap="round"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <path data-region="asa-dir-1" d="M222 178C244 128 294 100 356 100C328 124 304 140 280 150C300 152 316 158 330 168C290 180 254 184 222 182Z" fill="#ffffff"/>
           <path data-region="asa-dir-2" d="M230 184C262 170 298 162 332 166C312 184 282 194 252 196C242 194 234 190 230 184Z" fill="#ffffff"/>
           <path data-region="asa-esq-1" d="M178 184C186 128 232 78 300 62C290 100 266 128 232 146C250 146 262 152 274 160C240 176 210 184 178 188Z" fill="#ffffff"/>
@@ -111,7 +111,7 @@ export const UNICORNIOS: readonly ColoringPageSeed[] = [
           <circle cx="36" cy="264" r="4" fill="#ffd1dc"/>
           <path d="M58 386h56M286 386h48" fill="none" stroke="#f6c6e2" stroke-width="6" stroke-linecap="round"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <path data-region="cauda-1" d="M264 286C306 266 342 278 360 306C338 308 320 316 304 332Z" fill="#ffffff"/>
           <path data-region="cauda-2" d="M270 312C308 312 336 330 346 360C322 354 302 346 276 342Z" fill="#ffffff"/>
           <path data-region="crina-2" d="M122 84C76 88 62 128 88 152C100 128 110 108 122 84Z" fill="#ffffff"/>
@@ -161,7 +161,7 @@ export const UNICORNIOS: readonly ColoringPageSeed[] = [
           <circle cx="372" cy="150" r="4" fill="#d8ccff"/>
           <path d="M150 390h40M244 390h30" fill="none" stroke="#a8e6cf" stroke-width="7" stroke-linecap="round"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <path data-region="alga" d="M34 356C20 324 46 304 34 274C30 254 46 240 44 218C64 244 56 270 66 296C76 322 54 340 70 356Z" fill="#ffffff"/>
           <path data-region="onda" d="M0 336q50-22 100 0t100 0t100 0t100 0v64H0Z" fill="#ffffff"/>
           <path data-region="areia" d="M0 364q100-16 200-4t200-6v46H0Z" fill="#ffffff"/>
@@ -208,7 +208,7 @@ export const UNICORNIOS: readonly ColoringPageSeed[] = [
           <circle cx="150" cy="150" r="4" fill="#c7f0e3"/>
           <circle cx="230" cy="176" r="4" fill="#ffe7a3"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <path data-region="faixa-1" d="M10 320A190 190 0 0 1 390 320L356 320A156 156 0 0 0 44 320Z" fill="#ffffff"/>
           <path data-region="faixa-2" d="M44 320A156 156 0 0 1 356 320L322 320A122 122 0 0 0 78 320Z" fill="#ffffff"/>
           <path data-region="faixa-3" d="M78 320A122 122 0 0 1 322 320L288 320A88 88 0 0 0 112 320Z" fill="#ffffff"/>
@@ -261,7 +261,7 @@ export const UNICORNIOS: readonly ColoringPageSeed[] = [
           <circle cx="18" cy="330" r="4" fill="#ffe7a3"/>
           <path d="M160 392h44M276 390h34" fill="none" stroke="#d8ccff" stroke-width="6" stroke-linecap="round"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <path data-region="cauda-1" d="M176 108C132 94 80 100 26 128C48 138 66 148 80 160C116 138 148 132 190 138Z" fill="#ffffff"/>
           <path data-region="cauda-2" d="M174 132C122 138 70 164 28 208C50 208 72 212 90 220C118 184 148 160 188 150Z" fill="#ffffff"/>
           <path data-region="cauda-3" d="M172 154C124 174 84 216 52 270C74 264 96 262 114 264C128 224 152 188 184 168Z" fill="#ffffff"/>
@@ -310,7 +310,7 @@ export const UNICORNIOS: readonly ColoringPageSeed[] = [
           <circle cx="392" cy="248" r="4" fill="#d8ccff"/>
           <path d="M4 340l6 10M20 334l4 8" fill="none" stroke="#b39dff" stroke-width="5" stroke-linecap="round"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <path data-region="lua" d="M191.6 83.7A112 112 0 1 0 268.2 263.9A98 98 0 1 1 191.6 83.7Z" fill="#ffffff"/>
           <path data-region="gorro" d="M148 112C146 70 196 38 268 50C246 62 232 78 226 98C200 84 170 92 148 112Z" fill="#ffffff"/>
           <circle data-region="pom-pom" cx="274" cy="48" r="18" fill="#ffffff"/>
@@ -358,7 +358,7 @@ export const UNICORNIOS: readonly ColoringPageSeed[] = [
           <circle cx="370" cy="222" r="4" fill="#ffd1dc"/>
           <path d="M30 394h40M340 392h34" fill="none" stroke="#f6c6e2" stroke-width="6" stroke-linecap="round"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <path data-region="asa-esq-1" d="M116 192C84 154 44 138 12 146C28 162 40 180 46 200C70 190 94 194 116 208Z" fill="#ffffff"/>
           <path data-region="asa-esq-2" d="M112 208C76 186 38 184 10 200C28 212 42 228 52 246C72 228 94 226 114 230Z" fill="#ffffff"/>
           <path data-region="asa-esq-3" d="M114 224C82 222 52 238 36 268C56 264 76 268 92 278C96 258 106 244 122 236Z" fill="#ffffff"/>

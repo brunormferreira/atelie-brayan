@@ -16,6 +16,58 @@ import { ColoringPage } from '../data/coloring-pages';
 const COLOR_NAMES = new Map(PAINT_COLORS.map((color) => [color.value.toLowerCase(), color.name]));
 
 const REGION_POP_MS = 420;
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+/** Mixes a hex color towards white. `white` is how much white wins (0 to 1). */
+function mixWithWhite(hex: string, white: number): string {
+  const clean = hex.replace('#', '');
+  const full = clean.length === 3 ? clean.replace(/./g, (char) => char + char) : clean;
+  const channels = [0, 2, 4].map((index) => Number.parseInt(full.slice(index, index + 2), 16));
+
+  return `#${channels
+    .map((channel) =>
+      Math.round(channel * (1 - white) + 255 * white)
+        .toString(16)
+        .padStart(2, '0'),
+    )
+    .join('')}`;
+}
+
+function paperGradientId(page: ColoringPage): string {
+  return `pinta-papel-${page.id}`;
+}
+
+/**
+ * Adds a soft gradient made from the figure accent. It gives every sheet its
+ * own pastel sky without taking a paintable region away from the child.
+ */
+function addPaperGradient(svg: SVGSVGElement, page: ColoringPage): void {
+  const id = paperGradientId(page);
+  if (svg.querySelector(`#${id}`)) {
+    return;
+  }
+
+  const gradient = document.createElementNS(SVG_NS, 'linearGradient');
+  gradient.setAttribute('id', id);
+  gradient.setAttribute('x1', '0');
+  gradient.setAttribute('y1', '0');
+  gradient.setAttribute('x2', '0.35');
+  gradient.setAttribute('y2', '1');
+
+  for (const [offset, white] of [
+    ['0', 0.68],
+    ['1', 0.9],
+  ] as const) {
+    const stop = document.createElementNS(SVG_NS, 'stop');
+    stop.setAttribute('offset', offset);
+    stop.setAttribute('stop-color', mixWithWhite(page.accent, white));
+    gradient.append(stop);
+  }
+
+  const defs = document.createElementNS(SVG_NS, 'defs');
+  defs.append(gradient);
+  svg.prepend(defs);
+}
 
 export interface RegionTap {
   readonly regionId: string;
@@ -101,6 +153,13 @@ export class ColoringArt {
         host.dataset['pageId'] = page.id;
       }
 
+      const svg = host.querySelector('svg');
+      if (svg) {
+        addPaperGradient(svg, page);
+      }
+
+      const paper = `url(#${paperGradientId(page)})`;
+
       host.querySelectorAll<SVGElement>('[data-region]').forEach((element) => {
         const regionId = element.getAttribute('data-region');
         if (!regionId) {
@@ -108,7 +167,7 @@ export class ColoringArt {
         }
 
         const fill = fills[regionId];
-        element.setAttribute('fill', fill ?? WHITE);
+        element.setAttribute('fill', fill ?? (regionId === 'fundo' ? paper : WHITE));
 
         if (!interactive) {
           // Previews live inside a link; they must not become nested targets.
