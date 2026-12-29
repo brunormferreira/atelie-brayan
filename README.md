@@ -122,7 +122,7 @@ npm run format:check  # confere a formatação sem alterar arquivos
 
 O workflow `.github/workflows/ci.yml` roda em todo `push` na `main`, em pull requests e por disparo manual, com permissão apenas de leitura (`contents: read`): instala com `npm ci`, valida o script de versão, a formatação, o lint, os testes unitários, os E2E no Chromium e no WebKit e o build para GitHub Pages. As actions são fixadas por commit SHA (com a versão em comentário) e o checkout não guarda credenciais (`persist-credentials: false`).
 
-O Dependabot (`.github/dependabot.yml`) abre atualizações semanais para npm e GitHub Actions, agrupando Angular, Playwright e ferramentas de lint/teste em um único PR por família quando a mudança é minor/patch; mudanças major de Angular, Playwright e `angular-eslint` ficam para revisão manual. Todo PR precisa passar pelo check `CI`.
+O Dependabot (`.github/dependabot.yml`) abre atualizações semanais para npm e GitHub Actions, agrupando Angular, Playwright e ferramentas de lint/teste em um único PR por família quando a mudança é minor/patch; mudanças major de Angular, Playwright, `angular-eslint`, TypeScript e GitHub Actions ficam para revisão manual. Todo PR precisa passar pelo check `CI`.
 
 A branch `main` é protegida: mudanças entram por pull request com o check `CI` verde, sem force-push nem exclusão, e a proteção vale também para administradores.
 
