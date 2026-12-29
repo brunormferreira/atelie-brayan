@@ -35,6 +35,28 @@ Feito com **Angular 22**, **signals** e muito carinho para o Brayan, de 3 anos. 
 
 O app usa **standalone components**, **zoneless change detection**, **signals** e TypeScript estrito com `strictTemplates`. O estado fica em stores de feature, sem conhecer áudio, confete ou navegação.
 
+```text
+src/app/
+├── core/                  # serviços e modelos sem dependência de feature
+│   ├── audio/             # Web Audio + fala opcional (SpeechSynthesis)
+│   ├── dialog/            # confirmação reutilizável
+│   ├── feedback/          # confete + toasts
+│   ├── models/            # cores, traço, obra, geometria
+│   ├── offline/           # tela de emergência quando um chunk não carrega
+│   ├── parents-panel/     # painel "Para os pais"
+│   ├── pwa/               # instalação, atualização, online/offline
+│   ├── state/             # preferências globais (som)
+│   ├── storage/           # wrapper seguro de localStorage
+│   └── utils/             # canvas, SVG, foco, download, id, erros de chunk
+├── features/
+│   ├── home/              # vitrine com as quatro aventuras
+│   ├── draw/              # StudioStore + PaintCanvas + PaintDock
+│   ├── color/             # rota lazy, ColoringStore, páginas SVG e renderer
+│   ├── activities/        # ActivitiesStore, catálogo e tabuleiros de cognição
+│   └── gallery/           # GalleryStore + lightbox
+└── shared/                # ícones, mascote, paleta e botão de som
+```
+
 - **Rotas lazy e bundle inicial leve:** o catálogo de colorir e o `ColoringStore` só carregam em `/color`; as atividades também são lazy. A home usa a contagem leve `COLORING_PAGE_COUNT` e o primeiro carregamento fica bem abaixo do orçamento de 500 kB.
 - **Colorir orientado a dados:** cada figura SVG usa `data-region` e `fill="#ffffff"`; a store guarda só `{ região: cor }`. Adicionar figura ou grupo é editar os dados, sem mexer nas rotas nem nos preenchimentos salvos.
 - **Persistência local tolerante a falhas:** desenhos, progresso e preferências ficam no `localStorage` com o prefixo `pinta-brayan:v1:`. Um wrapper seguro ignora modo privado, cota cheia ou storage desabilitado.
