@@ -54,6 +54,20 @@ export const COLORING_CATEGORIES: readonly ColoringCategory[] = [
     tagline: 'Reis, dragões e magia',
     accent: '#b79cff',
   },
+  {
+    id: 'fazenda',
+    name: 'Fazenda',
+    emoji: '🐄',
+    tagline: 'Bichos e vida no campo',
+    accent: '#9ed36a',
+  },
+  {
+    id: 'espaco',
+    name: 'Espaço',
+    emoji: '🌌',
+    tagline: 'Estrelas e aventuras',
+    accent: '#8aa8ff',
+  },
 ];
 
 /** Lightweight count for the home card without loading the SVG catalog. */

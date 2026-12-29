@@ -3,6 +3,8 @@ import { ColoringCategoryId, ColoringPage, ColoringPageSeed } from '../coloring-
 import { CASTELO } from './castelo';
 import { CLASSICOS } from './classicos';
 import { DINOSSAUROS } from './dinossauros';
+import { ESPACO } from './espaco';
+import { FAZENDA } from './fazenda';
 import { FUNDO_DO_MAR } from './fundo-do-mar';
 import { HEROIS } from './herois';
 import { UNICORNIOS } from './unicornios';
@@ -23,6 +25,8 @@ const PAGES_BY_CATEGORY: Readonly<Record<ColoringCategoryId, readonly ColoringPa
   'fundo-do-mar': FUNDO_DO_MAR,
   unicornios: UNICORNIOS,
   castelo: CASTELO,
+  fazenda: FAZENDA,
+  espaco: ESPACO,
 };
 
 function extractRegions(svg: string): readonly string[] {

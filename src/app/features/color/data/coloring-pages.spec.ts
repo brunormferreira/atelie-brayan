@@ -7,7 +7,7 @@ import {
 
 describe('coloring pages', () => {
   it('ships unique pages grouped into categories', () => {
-    expect(COLORING_PAGES.length).toBe(56);
+    expect(COLORING_PAGES.length).toBe(72);
     expect(COLORING_PAGE_COUNT).toBe(COLORING_PAGES.length);
     const ids = new Set(COLORING_PAGES.map((page) => page.id));
     expect(ids.size).toBe(COLORING_PAGES.length);
@@ -30,6 +30,8 @@ describe('coloring pages', () => {
       'fundo-do-mar',
       'unicornios',
       'castelo',
+      'fazenda',
+      'espaco',
     ]);
     for (const category of COLORING_CATEGORIES) {
       expect(COLORING_PAGES.filter((page) => page.category === category.id)).toHaveLength(8);
@@ -120,6 +122,44 @@ describe('coloring pages', () => {
     for (const page of castle) {
       expect(page.regionCount).toBeGreaterThanOrEqual(13);
       expect(page.regionCount).toBeLessThanOrEqual(15);
+      expect(page.regionIds).toContain('fundo');
+    }
+  });
+
+  it('ships the farm group with 15 regions per figure', () => {
+    const farm = COLORING_PAGES.filter((page) => page.category === 'fazenda');
+
+    expect(farm.map((page) => page.id)).toEqual([
+      'celeiro',
+      'vaca',
+      'porco',
+      'galinha',
+      'cavalo',
+      'ovelha',
+      'pato',
+      'espantalho',
+    ]);
+    for (const page of farm) {
+      expect(page.regionCount).toBe(15);
+      expect(page.regionIds).toContain('fundo');
+    }
+  });
+
+  it('ships the space group with 15 regions per figure', () => {
+    const space = COLORING_PAGES.filter((page) => page.category === 'espaco');
+
+    expect(space.map((page) => page.id)).toEqual([
+      'astronauta',
+      'planeta',
+      'disco-voador',
+      'cometa',
+      'satelite',
+      'alienigena',
+      'robo-espacial',
+      'constelacao',
+    ]);
+    for (const page of space) {
+      expect(page.regionCount).toBe(15);
       expect(page.regionIds).toContain('fundo');
     }
   });
