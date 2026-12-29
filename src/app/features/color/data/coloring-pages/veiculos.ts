@@ -60,9 +60,11 @@ export const VEICULOS: readonly ColoringPageSeed[] = [
           <circle cx="370" cy="100" r="14" fill="#eef6ff" stroke="#33304d" stroke-width="4"/>
         </g>
         <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
-          <circle data-region="sol" cx="58" cy="64" r="30" fill="#ffffff"/>
-          <g pointer-events="none" stroke-width="4">
-            <path d="M58 20v-8M58 116v-8M14 64h-8M110 64h-8M27 33l-6-6M93 101l-6-6M89 33l6-6M23 101l6-6"/>
+          <g transform="translate(-6 -8)">
+            <circle data-region="sol" cx="58" cy="64" r="30" fill="#ffffff"/>
+            <g pointer-events="none" stroke-width="4">
+              <path d="M58 20v-8M58 116v-8M14 64h-8M110 64h-8M27 33l-6-6M93 101l-6-6M89 33l6-6M23 101l6-6"/>
+            </g>
           </g>
           <g pointer-events="none">
             <rect x="0" y="332" width="400" height="68" fill="#fff5df" stroke="none"/>
@@ -102,9 +104,11 @@ export const VEICULOS: readonly ColoringPageSeed[] = [
           <circle cx="368" cy="46" r="4" fill="#ffd1dc"/>
         </g>
         <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
-          <circle data-region="sol" cx="58" cy="64" r="30" fill="#ffffff"/>
-          <g pointer-events="none" stroke-width="4">
-            <path d="M58 20v-8M58 116v-8M14 64h-8M110 64h-8M27 33l-6-6M93 101l-6-6M89 33l6-6M23 101l6-6"/>
+          <g transform="translate(62 0)">
+            <circle data-region="sol" cx="58" cy="64" r="30" fill="#ffffff"/>
+            <g pointer-events="none" stroke-width="4">
+              <path d="M58 20v-8M58 116v-8M14 64h-8M110 64h-8M27 33l-6-6M93 101l-6-6M89 33l6-6M23 101l6-6"/>
+            </g>
           </g>
           <g pointer-events="none">
             <rect x="0" y="334" width="400" height="66" fill="#fff5df" stroke="none"/>
@@ -147,9 +151,11 @@ export const VEICULOS: readonly ColoringPageSeed[] = [
           <circle cx="28" cy="274" r="4" fill="#d8ccff"/>
         </g>
         <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
-          <circle data-region="sol" cx="58" cy="64" r="30" fill="#ffffff"/>
-          <g pointer-events="none" stroke-width="4">
-            <path d="M58 20v-8M58 116v-8M14 64h-8M110 64h-8M27 33l-6-6M93 101l-6-6M89 33l6-6M23 101l6-6"/>
+          <g transform="translate(182 0)">
+            <circle data-region="sol" cx="58" cy="64" r="30" fill="#ffffff"/>
+            <g pointer-events="none" stroke-width="4">
+              <path d="M58 20v-8M58 116v-8M14 64h-8M110 64h-8M27 33l-6-6M93 101l-6-6M89 33l6-6M23 101l6-6"/>
+            </g>
           </g>
           <g pointer-events="none">
             <rect x="0" y="322" width="400" height="78" fill="#fff5df" stroke="none"/>
@@ -196,9 +202,11 @@ export const VEICULOS: readonly ColoringPageSeed[] = [
           <circle cx="372" cy="48" r="4" fill="#ffd1dc"/>
         </g>
         <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
-          <circle data-region="sol" cx="58" cy="64" r="30" fill="#ffffff"/>
-          <g pointer-events="none" stroke-width="4">
-            <path d="M58 20v-8M58 116v-8M14 64h-8M110 64h-8M27 33l-6-6M93 101l-6-6M89 33l6-6M23 101l6-6"/>
+          <g transform="translate(282 -8)">
+            <circle data-region="sol" cx="58" cy="64" r="30" fill="#ffffff"/>
+            <g pointer-events="none" stroke-width="4">
+              <path d="M58 20v-8M58 116v-8M14 64h-8M110 64h-8M27 33l-6-6M93 101l-6-6M89 33l6-6M23 101l6-6"/>
+            </g>
           </g>
           <g pointer-events="none">
             <rect x="0" y="326" width="400" height="74" fill="#fff5df" stroke="none"/>
@@ -239,9 +247,11 @@ export const VEICULOS: readonly ColoringPageSeed[] = [
           <circle cx="148" cy="58" r="3" fill="#c7f0e3"/>
         </g>
         <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
-          <circle data-region="sol" cx="58" cy="64" r="30" fill="#ffffff"/>
-          <g pointer-events="none" stroke-width="4">
-            <path d="M58 20v-8M58 116v-8M14 64h-8M110 64h-8M27 33l-6-6M93 101l-6-6M89 33l6-6M23 101l6-6"/>
+          <g transform="translate(142 40)">
+            <circle data-region="sol" cx="58" cy="64" r="30" fill="#ffffff"/>
+            <g pointer-events="none" stroke-width="4">
+              <path d="M58 20v-8M58 116v-8M14 64h-8M110 64h-8M27 33l-6-6M93 101l-6-6M89 33l6-6M23 101l6-6"/>
+            </g>
           </g>
           <g pointer-events="none">
             <rect x="0" y="330" width="400" height="70" fill="#fff5df" stroke="none"/>
@@ -298,9 +308,11 @@ export const VEICULOS: readonly ColoringPageSeed[] = [
           <circle cx="72" cy="318" r="4" fill="#c7f0e3"/>
         </g>
         <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
-          <circle data-region="sol" cx="186" cy="62" r="28" fill="#ffffff"/>
-          <g pointer-events="none" stroke-width="4">
-            <path d="M186 22v-8M186 102v-8M146 62h-8M226 62h-8M158 34l-6-6M214 90l-6-6M214 34l6-6M158 90l6-6"/>
+          <g transform="translate(-66 2)">
+            <circle data-region="sol" cx="186" cy="62" r="28" fill="#ffffff"/>
+            <g pointer-events="none" stroke-width="4">
+              <path d="M186 22v-8M186 102v-8M146 62h-8M226 62h-8M158 34l-6-6M214 90l-6-6M214 34l6-6M158 90l6-6"/>
+            </g>
           </g>
           <path data-region="cauda" d="M104 180 46 100c-4-6 2-16 10-12 36 16 68 46 92 92Z" fill="#ffffff"/>
           <path data-region="asa" d="M176 252c46 8 90 28 124 58-50 10-110-2-152-38Z" fill="#ffffff"/>
@@ -334,9 +346,11 @@ export const VEICULOS: readonly ColoringPageSeed[] = [
           <circle cx="132" cy="54" r="4" fill="#ffd1dc"/>
         </g>
         <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
-          <circle data-region="sol" cx="76" cy="78" r="34" fill="#ffffff"/>
-          <g pointer-events="none" stroke-width="4">
-            <path d="M76 30v-8M76 126v8M28 78h-8M124 78h8M42 44l-6-6M110 112l6 6M110 44l6-6M42 112l-6 6"/>
+          <g transform="translate(8 -14)">
+            <circle data-region="sol" cx="76" cy="78" r="34" fill="#ffffff"/>
+            <g pointer-events="none" stroke-width="4">
+              <path d="M76 30v-8M76 126v8M28 78h-8M124 78h8M42 44l-6-6M110 112l6 6M110 44l6-6M42 112l-6 6"/>
+            </g>
           </g>
           <path data-region="mar" d="M0 304q50-24 100 0t100 0 100 0 100 0v96H0Z" fill="#ffffff"/>
           <path data-region="vela-grande" d="M188 94v180H92c16-78 50-146 96-180Z" fill="#ffffff"/>
