@@ -110,7 +110,7 @@ export const CLASSICOS: readonly ColoringPageSeed[] = [
           <g pointer-events="none" opacity=".8">
             <path d="M72 88c4-16 22-20 30-8 10-12 29-6 29 9 0 12-9 18-22 18H84c-10 0-16-8-12-19Z" fill="#eef6ff" stroke-width="4"/>
           </g>
-          <rect data-region="caule" x="190" y="232" width="20" height="160" rx="10" fill="#ffffff"/>
+          <rect data-region="caule" x="186" y="232" width="28" height="160" rx="14" fill="#ffffff"/>
           <path data-region="folha-esq" d="M186 300c-38 2-62-18-66-52 34-4 58 12 66 52Z" fill="#ffffff"/>
           <path data-region="folha-dir" d="M214 330c38-2 60-22 64-56-34-4-58 12-64 56Z" fill="#ffffff"/>
           <ellipse data-region="petala-1" cx="200" cy="112" rx="35" ry="52" fill="#ffffff"/>
@@ -266,7 +266,7 @@ export const CLASSICOS: readonly ColoringPageSeed[] = [
             <path d="M76 346h196"/>
             <path d="M96 132l78-70 78 70" opacity=".35"/>
           </g>
-          <rect data-region="tronco" x="326" y="266" width="18" height="80" rx="7" fill="#ffffff"/>
+          <rect data-region="tronco" x="322" y="266" width="26" height="80" rx="13" fill="#ffffff"/>
           <circle data-region="copa" cx="335" cy="238" r="43" fill="#ffffff"/>
           <g pointer-events="none" stroke-width="3.5" opacity=".45">
             <path d="M312 222c10 6 18 12 24 22M356 214c-8 10-12 18-14 28"/>

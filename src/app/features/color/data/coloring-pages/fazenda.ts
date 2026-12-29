@@ -31,7 +31,7 @@ export const FAZENDA: readonly ColoringPageSeed[] = [
             <circle cx="336" cy="254" r="24"/>
             <circle cx="378" cy="262" r="22"/>
           </g>
-          <rect data-region="macieira-tronco" x="350" y="280" width="16" height="62" rx="7" fill="#ffffff"/>
+          <rect data-region="macieira-tronco" x="346" y="280" width="24" height="62" rx="10" fill="#ffffff"/>
           <path data-region="silo-telhado" d="M266 180Q268 148 300 138Q332 148 334 180Z" fill="#ffffff"/>
           <path data-region="silo" d="M272 180H328V334H272Z" fill="#ffffff"/>
           <path data-region="celeiro-parede" d="M114 212H268V336H114Z" fill="#ffffff"/>

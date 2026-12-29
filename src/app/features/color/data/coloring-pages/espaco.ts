@@ -267,11 +267,11 @@ export const ESPACO: readonly ColoringPageSeed[] = [
             <rect x="262" y="172" width="128" height="80" rx="12"/>
           </g>
           <g data-region="suporte" fill="#ffffff">
-            <rect x="130" y="200" width="44" height="18" rx="8"/>
-            <rect x="226" y="200" width="44" height="18" rx="8"/>
+            <rect x="130" y="197" width="44" height="24" rx="12"/>
+            <rect x="226" y="197" width="44" height="24" rx="12"/>
           </g>
           <path data-region="propulsor" d="M176 272H224L236 304H164Z" fill="#ffffff"/>
-          <path data-region="mastro" d="M190 132H210V166H190Z" fill="#ffffff"/>
+          <path data-region="mastro" d="M186 132H214V166H186Z" fill="#ffffff"/>
           <path data-region="prato" d="M132 112C132 84 162 64 200 64C238 64 268 84 268 112Q200 136 132 112Z" fill="#ffffff"/>
           <g data-region="antena" fill="#ffffff">
             <rect x="246" y="142" width="12" height="42" rx="6" transform="rotate(28 246 142)"/>

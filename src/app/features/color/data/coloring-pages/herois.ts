@@ -76,7 +76,7 @@ export const HEROIS: readonly ColoringPageSeed[] = [
           <circle data-region="luva-esq" cx="137" cy="90" r="19" fill="#ffffff"/>
           <circle data-region="luva-dir" cx="268" cy="246" r="19" fill="#ffffff"/>
           <path data-region="corpo" d="M156 172q0-14 14-14h60q14 0 14 14v72h-88Z" fill="#ffffff"/>
-          <rect data-region="cinto" x="152" y="232" width="96" height="20" rx="8" fill="#ffffff"/>
+          <rect data-region="cinto" x="152" y="229" width="96" height="26" rx="13" fill="#ffffff"/>
           <path data-region="emblema" d="M200 222c-26-16-34-28-34-38 0-10 8-16 16-16 8 0 14 5 18 12 4-7 10-12 18-12 8 0 16 6 16 16 0 10-8 22-34 38Z" fill="#ffffff"/>
           <circle data-region="rosto" cx="200" cy="110" r="44" fill="#ffffff"/>
           <path data-region="tiara" d="M162 82l12-20 14 12 12-22 12 22 14-12 12 20c-24-8-52-8-76 0Z" fill="#ffffff"/>

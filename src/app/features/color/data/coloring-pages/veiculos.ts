@@ -69,7 +69,7 @@ export const VEICULOS: readonly ColoringPageSeed[] = [
             <path d="M0 332h400" stroke-width="5"/>
             <path d="M40 372h34M116 372h34M192 372h34M268 372h34M344 372h34" stroke-width="4" opacity=".35"/>
           </g>
-          <rect data-region="escapamento" x="322" y="146" width="18" height="86" rx="9" fill="#ffffff"/>
+          <rect data-region="escapamento" x="318" y="146" width="26" height="86" rx="13" fill="#ffffff"/>
           <path data-region="motor" d="M158 230c0-14 12-24 28-26l120-18c20-3 38 10 42 30l12 56c3 12-6 24-19 24H176c-10 0-18-8-18-18Z" fill="#ffffff"/>
           <rect data-region="teto" x="50" y="106" width="140" height="34" rx="17" fill="#ffffff"/>
           <rect data-region="cabine" x="64" y="134" width="112" height="150" rx="18" fill="#ffffff"/>
@@ -210,7 +210,7 @@ export const VEICULOS: readonly ColoringPageSeed[] = [
           <rect data-region="janela-2" x="136" y="150" width="64" height="56" rx="12" fill="#ffffff"/>
           <rect data-region="janela-3" x="210" y="150" width="64" height="56" rx="12" fill="#ffffff"/>
           <rect data-region="janela-4" x="284" y="150" width="64" height="56" rx="12" fill="#ffffff"/>
-          <rect data-region="faixa" x="52" y="228" width="296" height="22" rx="11" fill="#ffffff"/>
+          <rect data-region="faixa" x="52" y="225" width="296" height="28" rx="14" fill="#ffffff"/>
           <circle data-region="farol" cx="342" cy="268" r="12" fill="#ffffff"/>
           <path d="M62 268h44" stroke-width="4" opacity=".4" pointer-events="none"/>
           <circle data-region="roda-esq" cx="116" cy="304" r="44" fill="#ffffff"/>
@@ -308,7 +308,7 @@ export const VEICULOS: readonly ColoringPageSeed[] = [
           <circle data-region="janela-1" cx="152" cy="210" r="20" fill="#ffffff"/>
           <circle data-region="janela-2" cx="206" cy="210" r="20" fill="#ffffff"/>
           <circle data-region="janela-3" cx="260" cy="210" r="20" fill="#ffffff"/>
-          <rect data-region="faixa" x="98" y="242" width="224" height="16" rx="8" fill="#ffffff"/>
+          <rect data-region="faixa" x="98" y="238" width="224" height="24" rx="12" fill="#ffffff"/>
           <ellipse data-region="helice" cx="372" cy="216" rx="14" ry="60" fill="#ffffff"/>
           <circle data-region="nariz" cx="364" cy="216" r="17" fill="#ffffff"/>
           <circle cx="364" cy="216" r="6" fill="#33304d" stroke="none" pointer-events="none"/>
