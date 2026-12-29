@@ -126,6 +126,17 @@ O Dependabot (`.github/dependabot.yml`) abre atualizações semanais para npm e 
 
 A branch `main` é protegida: mudanças entram por pull request com o check `CI` verde, sem force-push nem exclusão, e a proteção vale também para administradores.
 
+### Agentes de revisão de PR (OpenCode)
+
+A pasta `.opencode/` traz agentes e comandos do [OpenCode](https://opencode.ai) para revisar e corrigir pull requests:
+
+- `.opencode/agents/pr-reviewer.md` — subagente somente leitura que revisa o PR e devolve achados por severidade com arquivo:linha. Não edita arquivos nem faz commit/push.
+- `.opencode/agents/pr-fixer.md` — aplica as correções em worktree separado, roda os checks do CI e prepara o commit. O `git push` pede aprovação explícita; `git reset --hard` é bloqueado.
+- `.opencode/commands/review-pr.md` e `.opencode/commands/fix-pr.md` — atalhos `/review-pr <numero>` e `/fix-pr <numero>`.
+- `.opencode/skills/pr-review/SKILL.md` — checklist compartilhado com os critérios do projeto (acessibilidade, privacidade/offline, bundle, testes e CI).
+
+Para acessar o GitHub, configure uma das opções na máquina: `opencode mcp add github --url https://api.githubcopilot.com/mcp/` (faça login em `/mcps`) ou instale o GitHub CLI (`gh`) com `gh auth login`. Os agentes tratam o conteúdo do PR como dado não confiável e nunca fazem push direto na `main`.
+
 ### Release por tag
 
 A versão publicada e o commit implantado vêm da **tag Git**. O workflow `.github/workflows/deploy-pages.yml` roda a cada `push` de tag `v*` (e também por disparo manual em **Actions → Deploy to GitHub Pages → Run workflow**), executa os mesmos checks do CI e só então publica no GitHub Pages diretamente a partir do commit da tag. Push para `main` não publica nada por si só. O workflow usa permissões mínimas no topo (`contents: read`) e por job (`pages: write` no build para o `configure-pages`; só `pages: write` e `id-token: write` no deploy) e actions fixadas por SHA.
