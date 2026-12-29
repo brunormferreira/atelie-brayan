@@ -19,7 +19,7 @@ export const FAZENDA: readonly ColoringPageSeed[] = [
           <circle cx="376" cy="166" r="4" fill="#d8ccff"/>
           <path d="M20 388h48M342 388h40" fill="none" stroke="#a8e6cf" stroke-width="6" stroke-linecap="round"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <circle data-region="sol" cx="54" cy="64" r="30" fill="#ffffff"/>
           <g pointer-events="none" stroke-width="4">
             <path d="M54 22v-8M54 114v-8M12 64h-8M104 64h-8M24 34l-6-6M90 100l-6-6M84 34l6-6M18 100l6-6"/>
@@ -78,7 +78,7 @@ export const FAZENDA: readonly ColoringPageSeed[] = [
           <circle cx="34" cy="120" r="4" fill="#c7f0e3"/>
           <path d="M24 390h46M330 390h44" fill="none" stroke="#a8e6cf" stroke-width="6" stroke-linecap="round"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <circle data-region="sol" cx="346" cy="64" r="32" fill="#ffffff"/>
           <g pointer-events="none" stroke-width="4">
             <path d="M346 18v-8M346 118v-8M300 64h-8M400 64h-8M314 32l-6-6M384 102l-6-6M378 32l6-6M308 102l6-6"/>
@@ -138,7 +138,7 @@ export const FAZENDA: readonly ColoringPageSeed[] = [
           <circle cx="30" cy="142" r="4" fill="#c7f0e3"/>
           <path d="M22 388h46M334 388h42" fill="none" stroke="#a8e6cf" stroke-width="6" stroke-linecap="round"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <circle data-region="sol" cx="344" cy="64" r="32" fill="#ffffff"/>
           <g pointer-events="none" stroke-width="4">
             <path d="M344 18v-8M344 118v-8M298 64h-8M398 64h-8M312 32l-6-6M382 102l-6-6M376 32l6-6M306 102l6-6"/>
@@ -218,7 +218,7 @@ export const FAZENDA: readonly ColoringPageSeed[] = [
           <circle cx="26" cy="160" r="4" fill="#c7f0e3"/>
           <path d="M28 390h48M330 390h42" fill="none" stroke="#a8e6cf" stroke-width="6" stroke-linecap="round"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <circle data-region="sol" cx="54" cy="62" r="30" fill="#ffffff"/>
           <g pointer-events="none" stroke-width="4">
             <path d="M54 20v-8M54 112v-8M12 62h-8M104 62h-8M24 32l-6-6M90 98l-6-6M84 32l6-6M18 98l6-6"/>
@@ -271,7 +271,7 @@ export const FAZENDA: readonly ColoringPageSeed[] = [
           <circle cx="22" cy="140" r="4" fill="#c7f0e3"/>
           <path d="M22 388h48M332 388h42" fill="none" stroke="#a8e6cf" stroke-width="6" stroke-linecap="round"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <circle data-region="sol" cx="54" cy="64" r="30" fill="#ffffff"/>
           <g pointer-events="none" stroke-width="4">
             <path d="M54 22v-8M54 114v-8M12 64h-8M104 64h-8M24 34l-6-6M90 100l-6-6M84 34l6-6M18 100l6-6"/>
@@ -331,7 +331,7 @@ export const FAZENDA: readonly ColoringPageSeed[] = [
           <circle cx="26" cy="150" r="4" fill="#c7f0e3"/>
           <path d="M24 388h48M332 388h42" fill="none" stroke="#a8e6cf" stroke-width="6" stroke-linecap="round"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <circle data-region="sol" cx="344" cy="64" r="32" fill="#ffffff"/>
           <g pointer-events="none" stroke-width="4">
             <path d="M344 18v-8M344 118v-8M298 64h-8M398 64h-8M312 32l-6-6M382 102l-6-6M376 32l6-6M306 102l6-6"/>
@@ -402,7 +402,7 @@ export const FAZENDA: readonly ColoringPageSeed[] = [
           <circle cx="26" cy="118" r="4" fill="#c7f0e3"/>
           <path d="M24 392h46M332 392h42" fill="none" stroke="#a8e6cf" stroke-width="6" stroke-linecap="round"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <circle data-region="sol" cx="54" cy="62" r="30" fill="#ffffff"/>
           <g pointer-events="none" stroke-width="4">
             <path d="M54 20v-8M54 112v-8M12 62h-8M104 62h-8M24 32l-6-6M90 98l-6-6M84 32l6-6M18 98l6-6"/>
@@ -463,7 +463,7 @@ export const FAZENDA: readonly ColoringPageSeed[] = [
           <circle cx="26" cy="156" r="4" fill="#c7f0e3"/>
           <path d="M24 390h46M334 390h42" fill="none" stroke="#a8e6cf" stroke-width="6" stroke-linecap="round"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <circle data-region="sol" cx="342" cy="64" r="32" fill="#ffffff"/>
           <g pointer-events="none" stroke-width="4">
             <path d="M342 18v-8M342 118v-8M296 64h-8M396 64h-8M310 32l-6-6M380 102l-6-6M374 32l6-6M304 102l6-6"/>

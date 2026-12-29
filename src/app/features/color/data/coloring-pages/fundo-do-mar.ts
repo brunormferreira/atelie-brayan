@@ -19,7 +19,7 @@ export const FUNDO_DO_MAR: readonly ColoringPageSeed[] = [
           <circle cx="376" cy="230" r="4" fill="#d8ccff"/>
           <path d="M118 392h42M236 392h30" fill="none" stroke="#a8e6cf" stroke-width="7" stroke-linecap="round"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <path data-region="areia" d="M0 346q100-20 200-6t200-8v68H0Z" fill="#ffffff"/>
           <path data-region="alga-esq" d="M14 356C0 322 26 298 14 264C6 236 26 214 22 182C44 206 36 234 46 262C58 294 34 322 52 356ZM50 356C40 326 66 306 56 276C74 298 70 328 86 352Z" fill="#ffffff"/>
           <path data-region="alga-dir" d="M314 356C304 328 328 308 318 278C336 300 332 330 350 354ZM346 356C338 326 362 306 352 276C364 252 352 232 356 210C376 232 368 258 378 282C388 306 370 328 384 354Z" fill="#ffffff"/>
@@ -82,7 +82,7 @@ export const FUNDO_DO_MAR: readonly ColoringPageSeed[] = [
           <circle cx="352" cy="302" r="5" fill="#ffd1dc"/>
           <path d="M110 392h40M248 392h30" fill="none" stroke="#a8e6cf" stroke-width="7" stroke-linecap="round"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <path data-region="areia" d="M0 348q100-18 200-4t200-8v64H0Z" fill="#ffffff"/>
           <path data-region="alga-esq" d="M16 362C2 330 26 306 14 274C6 246 24 224 20 194C42 218 34 244 44 272C56 302 32 330 50 362ZM48 362C38 334 62 314 52 286C70 308 66 336 82 360Z" fill="#ffffff"/>
           <path data-region="alga-dir" d="M322 362C312 334 336 314 326 284C344 306 340 334 358 360ZM352 362C344 332 368 312 358 282C380 304 372 334 390 356Z" fill="#ffffff"/>
@@ -131,7 +131,7 @@ export const FUNDO_DO_MAR: readonly ColoringPageSeed[] = [
           <circle cx="372" cy="288" r="4" fill="#d8ccff"/>
           <path d="M104 392h40M238 392h30" fill="none" stroke="#a8e6cf" stroke-width="7" stroke-linecap="round"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <path data-region="areia" d="M0 350q100-20 200-6t200-8v64H0Z" fill="#ffffff"/>
           <path data-region="alga-esq" d="M10 362C-2 332 20 310 10 280C4 256 18 240 16 216C34 238 28 260 36 284C44 310 24 334 40 362ZM34 362C28 338 46 322 40 300C56 316 54 340 64 360Z" fill="#ffffff"/>
           <path data-region="alga-dir" d="M336 362C328 336 346 318 338 294C354 312 350 338 364 360ZM358 362C352 336 372 318 364 294C374 274 366 258 368 240C386 260 380 280 390 300C396 322 380 342 392 360Z" fill="#ffffff"/>
@@ -184,7 +184,7 @@ export const FUNDO_DO_MAR: readonly ColoringPageSeed[] = [
           <circle cx="336" cy="28" r="4" fill="#d8ccff"/>
           <path d="M28 390h42M108 392h22" fill="none" stroke="#a8e6cf" stroke-width="7" stroke-linecap="round"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <path data-region="areia" d="M0 356q100-18 200-4t200-8v56H0Z" fill="#ffffff"/>
           <path data-region="alga-esq" d="M16 368C2 334 28 310 16 276C8 250 28 232 26 208C46 230 38 256 48 282C58 312 36 338 54 366ZM42 368C34 342 56 324 48 298C66 316 64 344 74 366Z" fill="#ffffff"/>
           <path data-region="alga-dir" d="M332 368C322 342 344 326 336 300C354 320 352 344 366 366ZM356 368C354 346 372 332 368 310C386 328 380 350 392 366Z" fill="#ffffff"/>
@@ -234,7 +234,7 @@ export const FUNDO_DO_MAR: readonly ColoringPageSeed[] = [
           <circle cx="386" cy="180" r="4" fill="#d8ccff"/>
           <path d="M186 388h40M238 388h24" fill="none" stroke="#a8e6cf" stroke-width="7" stroke-linecap="round"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <circle data-region="sol" cx="64" cy="62" r="32" fill="#ffffff"/>
           <path data-region="nuvem" d="M310 76a18 18 0 0 1 14-28 22 22 0 0 1 40 6 15 15 0 0 1 8 28h-52a12 12 0 0 1-10-6Z" fill="#ffffff"/>
           <path data-region="mar" d="M0 326C50 302 108 338 170 322C236 306 292 340 356 320C374 314 388 314 400 318V400H0Z" fill="#ffffff"/>
@@ -281,7 +281,7 @@ export const FUNDO_DO_MAR: readonly ColoringPageSeed[] = [
           <circle cx="378" cy="170" r="4" fill="#d8ccff"/>
           <path d="M100 392h40M170 392h24" fill="none" stroke="#a8e6cf" stroke-width="7" stroke-linecap="round"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <path data-region="areia" d="M0 348q100-18 200-4t200-8v64H0Z" fill="#ffffff"/>
           <path data-region="alga-esq" d="M16 364C2 332 26 308 14 276C6 248 26 226 22 196C44 220 36 248 46 276C58 306 34 334 52 364ZM50 364C40 334 66 314 56 286C74 308 70 338 86 362Z" fill="#ffffff"/>
           <path data-region="alga-dir" d="M322 364C312 336 336 316 326 286C344 308 340 336 358 362ZM352 364C344 334 368 314 358 284C380 306 372 336 390 358Z" fill="#ffffff"/>
@@ -333,7 +333,7 @@ export const FUNDO_DO_MAR: readonly ColoringPageSeed[] = [
           <circle cx="372" cy="122" r="4" fill="#d8ccff"/>
           <path d="M136 390h40M248 392h26" fill="none" stroke="#a8e6cf" stroke-width="7" stroke-linecap="round"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <path data-region="areia" d="M0 350q100-18 200-4t200-8v62H0Z" fill="#ffffff"/>
           <path data-region="alga-esq" d="M14 362C0 330 24 306 12 274C4 246 22 226 18 198C40 222 32 250 42 278C54 308 30 336 48 362ZM46 362C36 332 62 312 52 282C70 304 66 334 82 360Z" fill="#ffffff"/>
           <path data-region="alga-dir" d="M354 342C340 314 366 292 354 262C346 238 364 220 364 196C384 220 376 244 386 270C396 296 374 320 390 340Z" fill="#ffffff"/>
@@ -385,7 +385,7 @@ export const FUNDO_DO_MAR: readonly ColoringPageSeed[] = [
           <circle cx="26" cy="160" r="4" fill="#d8ccff"/>
           <path d="M178 392h40M236 392h28" fill="none" stroke="#a8e6cf" stroke-width="7" stroke-linecap="round"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <path data-region="areia" d="M0 350q100-18 200-4t200-8v62H0Z" fill="#ffffff"/>
           <path data-region="alga-esq" d="M14 322C0 296 22 274 10 246C4 222 20 204 16 180C36 202 30 226 40 252C52 278 28 300 46 322ZM44 322C34 298 58 280 48 256C66 276 62 302 78 320Z" fill="#ffffff"/>
           <path data-region="alga-dir" d="M354 330C340 302 366 280 354 250C346 226 366 208 366 182C386 206 378 232 388 258C396 286 374 308 390 328ZM380 330C376 306 392 290 388 268C396 288 392 310 398 326Z" fill="#ffffff"/>

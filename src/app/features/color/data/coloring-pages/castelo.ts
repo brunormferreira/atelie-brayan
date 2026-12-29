@@ -18,7 +18,7 @@ export const CASTELO: readonly ColoringPageSeed[] = [
           <circle cx="370" cy="164" r="4" fill="#c7f0e3"/>
           <path d="M22 386h52M326 386h44" fill="none" stroke="#c7f0e3" stroke-width="7" stroke-linecap="round"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <circle data-region="sol" cx="58" cy="60" r="34" fill="#ffffff"/>
           <path data-region="colina" d="M0 330Q100 300 200 314T400 330V400H0Z" fill="#ffffff"/>
           <path data-region="bandeira" d="M210 12C228 6 240 18 258 12L258 40C240 46 228 34 210 42Z" fill="#ffffff"/>
@@ -65,7 +65,7 @@ export const CASTELO: readonly ColoringPageSeed[] = [
           <circle cx="292" cy="18" r="4" fill="#d8ccff"/>
           <path d="M22 390h46M330 390h44" fill="none" stroke="#c7f0e3" stroke-width="6" stroke-linecap="round"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <path data-region="lua" d="M72 22C44 36 34 72 54 94C72 114 104 110 120 90C94 96 72 78 70 54C69 42 70 32 72 22Z" fill="#ffffff"/>
           <path data-region="nuvem" d="M146 64C138 46 156 32 176 38C184 16 222 12 236 36C256 30 276 44 274 60C282 66 278 78 266 78H158C148 78 142 72 146 64Z" fill="#ffffff"/>
           <circle data-region="sol" cx="334" cy="54" r="31" fill="#ffffff"/>
@@ -141,7 +141,7 @@ export const CASTELO: readonly ColoringPageSeed[] = [
           <circle cx="26" cy="316" r="4" fill="#d8ccff"/>
           <path d="M30 388h50M322 388h46" fill="none" stroke="#b8d4ff" stroke-width="6" stroke-linecap="round"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <path data-region="capa" d="M140 148C96 188 76 270 86 356C130 344 156 320 168 286L232 286C244 320 270 344 314 356C324 270 304 188 260 148Z" fill="#ffffff"/>
           <path data-region="perna-esq" d="M150 276L144 340H190L194 282Z" fill="#ffffff"/>
           <path data-region="perna-dir" d="M206 282L210 340H256L250 276Z" fill="#ffffff"/>
@@ -195,7 +195,7 @@ export const CASTELO: readonly ColoringPageSeed[] = [
           <circle cx="36" cy="292" r="4" fill="#c7f0e3"/>
           <path d="M48 386h44M292 386h40" fill="none" stroke="#c7f0e3" stroke-width="6" stroke-linecap="round"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <path data-region="colina" d="M0 332Q100 302 200 314T400 332V400H0Z" fill="#ffffff"/>
           <path data-region="cauda" d="M112 256C72 238 42 246 20 268C42 272 56 284 62 300C42 302 26 316 18 340C52 334 90 326 122 304Z" fill="#ffffff"/>
           <g data-region="espinhos" fill="#ffffff">
@@ -252,7 +252,7 @@ export const CASTELO: readonly ColoringPageSeed[] = [
           <circle cx="196" cy="22" r="4" fill="#c7f0e3"/>
           <path d="M200 388h44M24 396h28" fill="none" stroke="#f6c6e2" stroke-width="6" stroke-linecap="round"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <path data-region="nuvem" d="M16 370C8 350 26 334 48 340C56 316 92 312 106 338C126 332 140 346 138 364C146 372 142 386 130 386H26C16 386 12 378 16 370Z" fill="#ffffff"/>
           <path data-region="asa-esq" d="M154 198C118 142 62 126 22 142C44 162 56 188 56 214C34 222 20 242 14 268C50 274 84 276 112 262C128 246 144 222 154 198Z" fill="#ffffff"/>
           <path data-region="asa-dir" d="M246 198C282 142 338 126 378 142C356 162 344 188 344 214C366 222 380 242 386 268C350 274 316 276 288 262C272 246 256 222 246 198Z" fill="#ffffff"/>
@@ -308,7 +308,7 @@ export const CASTELO: readonly ColoringPageSeed[] = [
           <circle cx="24" cy="250" r="4" fill="#d8ccff"/>
           <path d="M158 390h40M278 390h34" fill="none" stroke="#d8ccff" stroke-width="6" stroke-linecap="round"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <path data-region="lua" d="M108 28C80 42 70 78 90 100C108 120 140 116 156 96C130 102 108 84 106 60C105 48 106 38 108 28Z" fill="#ffffff"/>
           <path data-region="nuvem" d="M14 372C6 352 24 336 46 342C54 318 92 314 106 340C126 334 144 348 142 366C150 374 146 388 134 388H24C14 388 10 380 14 372Z" fill="#ffffff"/>
           <path data-region="bota-esq" d="M132 322L130 366Q130 384 146 384H172Q188 384 188 366V322Z" fill="#ffffff"/>
@@ -361,7 +361,7 @@ export const CASTELO: readonly ColoringPageSeed[] = [
           <circle cx="18" cy="184" r="4" fill="#ffe7a3"/>
           <path d="M160 388h80" fill="none" stroke="#ffe7a3" stroke-width="7" stroke-linecap="round"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <path data-region="nuvem" d="M20 82C12 62 32 46 54 52C62 28 100 24 114 50C134 44 154 58 152 76C160 84 156 96 144 96H30C20 96 16 90 20 82Z" fill="#ffffff"/>
           <path data-region="estrela-1" d="M348 38L354 55L372 58L358 69L362 87L348 77L334 87L338 69L324 58L342 55Z" fill="#ffffff"/>
           <path data-region="estrela-2" d="M366 188L371 202L386 205L374 214L377 229L366 220L355 229L358 214L346 205L361 202Z" fill="#ffffff"/>
@@ -414,7 +414,7 @@ export const CASTELO: readonly ColoringPageSeed[] = [
           <circle cx="20" cy="206" r="4" fill="#ffe7a3"/>
           <circle cx="380" cy="228" r="4" fill="#d8ccff"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <path data-region="lua" d="M354 34C326 48 316 84 336 106C354 126 384 122 398 102C372 110 350 92 348 68C347 56 349 44 354 34Z" fill="#ffffff"/>
           <path data-region="nuvem" d="M18 88C10 68 30 52 52 58C60 34 98 30 112 56C132 50 152 64 150 82C158 90 154 102 142 102H28C18 102 14 96 18 88Z" fill="#ffffff"/>
           <path data-region="estrela" d="M48 128L54 144L70 147L58 158L61 174L48 165L35 174L38 158L26 147L42 144Z" fill="#ffffff"/>

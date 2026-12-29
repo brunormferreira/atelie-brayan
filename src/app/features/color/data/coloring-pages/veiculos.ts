@@ -17,7 +17,7 @@ export const VEICULOS: readonly ColoringPageSeed[] = [
           <circle cx="62" cy="42" r="4" fill="#ffe7a3"/>
           <circle cx="300" cy="52" r="4" fill="#ffd1dc"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <circle data-region="sol" cx="336" cy="72" r="32" fill="#ffffff"/>
           <g pointer-events="none" stroke-width="4">
             <path d="M336 26v-8M336 126v-8M290 72h-8M390 72h-8M303 39l-6-6M375 111l-6-6M369 39l6-6M297 111l6-6"/>
@@ -59,7 +59,7 @@ export const VEICULOS: readonly ColoringPageSeed[] = [
           <circle cx="352" cy="124" r="10" fill="#eef6ff" stroke="#33304d" stroke-width="4"/>
           <circle cx="370" cy="100" r="14" fill="#eef6ff" stroke="#33304d" stroke-width="4"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <circle data-region="sol" cx="58" cy="64" r="30" fill="#ffffff"/>
           <g pointer-events="none" stroke-width="4">
             <path d="M58 20v-8M58 116v-8M14 64h-8M110 64h-8M27 33l-6-6M93 101l-6-6M89 33l6-6M23 101l6-6"/>
@@ -101,7 +101,7 @@ export const VEICULOS: readonly ColoringPageSeed[] = [
           <circle cx="110" cy="56" r="5" fill="#ffe7a3"/>
           <circle cx="368" cy="46" r="4" fill="#ffd1dc"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <circle data-region="sol" cx="58" cy="64" r="30" fill="#ffffff"/>
           <g pointer-events="none" stroke-width="4">
             <path d="M58 20v-8M58 116v-8M14 64h-8M110 64h-8M27 33l-6-6M93 101l-6-6M89 33l6-6M23 101l6-6"/>
@@ -146,7 +146,7 @@ export const VEICULOS: readonly ColoringPageSeed[] = [
           <circle cx="188" cy="84" r="3" fill="#c7f0e3"/>
           <circle cx="28" cy="274" r="4" fill="#d8ccff"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <circle data-region="sol" cx="58" cy="64" r="30" fill="#ffffff"/>
           <g pointer-events="none" stroke-width="4">
             <path d="M58 20v-8M58 116v-8M14 64h-8M110 64h-8M27 33l-6-6M93 101l-6-6M89 33l6-6M23 101l6-6"/>
@@ -195,7 +195,7 @@ export const VEICULOS: readonly ColoringPageSeed[] = [
           <circle cx="150" cy="42" r="5" fill="#ffe7a3"/>
           <circle cx="372" cy="48" r="4" fill="#ffd1dc"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <circle data-region="sol" cx="58" cy="64" r="30" fill="#ffffff"/>
           <g pointer-events="none" stroke-width="4">
             <path d="M58 20v-8M58 116v-8M14 64h-8M110 64h-8M27 33l-6-6M93 101l-6-6M89 33l6-6M23 101l6-6"/>
@@ -238,7 +238,7 @@ export const VEICULOS: readonly ColoringPageSeed[] = [
           <circle cx="374" cy="160" r="4" fill="#ffd1dc"/>
           <circle cx="148" cy="58" r="3" fill="#c7f0e3"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <circle data-region="sol" cx="58" cy="64" r="30" fill="#ffffff"/>
           <g pointer-events="none" stroke-width="4">
             <path d="M58 20v-8M58 116v-8M14 64h-8M110 64h-8M27 33l-6-6M93 101l-6-6M89 33l6-6M23 101l6-6"/>
@@ -297,7 +297,7 @@ export const VEICULOS: readonly ColoringPageSeed[] = [
           <circle cx="334" cy="340" r="5" fill="#ffe7a3"/>
           <circle cx="72" cy="318" r="4" fill="#c7f0e3"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <circle data-region="sol" cx="186" cy="62" r="28" fill="#ffffff"/>
           <g pointer-events="none" stroke-width="4">
             <path d="M186 22v-8M186 102v-8M146 62h-8M226 62h-8M158 34l-6-6M214 90l-6-6M214 34l6-6M158 90l6-6"/>
@@ -333,7 +333,7 @@ export const VEICULOS: readonly ColoringPageSeed[] = [
           <circle cx="352" cy="180" r="5" fill="#ffe7a3"/>
           <circle cx="132" cy="54" r="4" fill="#ffd1dc"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <circle data-region="sol" cx="76" cy="78" r="34" fill="#ffffff"/>
           <g pointer-events="none" stroke-width="4">
             <path d="M76 30v-8M76 126v8M28 78h-8M124 78h8M42 44l-6-6M110 112l6 6M110 44l6-6M42 112l-6 6"/>

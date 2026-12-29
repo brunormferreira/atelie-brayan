@@ -19,7 +19,7 @@ export const CLASSICOS: readonly ColoringPageSeed[] = [
           <path d="M26 392c10-34-14-52 2-84 12-24-2-42 8-62" fill="none" stroke="#a8e6cf" stroke-width="10" stroke-linecap="round"/>
           <path d="M374 390c-8-28 12-44 0-70-10-22 4-38-4-58" fill="none" stroke="#a8e6cf" stroke-width="9" stroke-linecap="round"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <circle data-region="bolha-1" cx="304" cy="132" r="22" fill="#ffffff"/>
           <circle data-region="bolha-2" cx="338" cy="88" r="13" fill="#ffffff"/>
           <circle cx="281" cy="72" r="7" fill="#ffffff" pointer-events="none"/>
@@ -58,7 +58,7 @@ export const CLASSICOS: readonly ColoringPageSeed[] = [
           <circle cx="300" cy="58" r="3" fill="#c7f0e3"/>
           <circle cx="88" cy="270" r="3" fill="#d8ccff"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <g data-region="estrela-1" fill="#ffffff">
             <path d="M322 286l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2Z"/>
           </g>
@@ -102,7 +102,7 @@ export const CLASSICOS: readonly ColoringPageSeed[] = [
           <circle cx="352" cy="350" r="4" fill="#ffe7a3"/>
           <circle cx="330" cy="324" r="3" fill="#ffd1dc"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <circle data-region="sol" cx="332" cy="66" r="34" fill="#ffffff"/>
           <g pointer-events="none" stroke-width="4">
             <path d="M332 16v-8M332 124v-8M282 66h-8M390 66h-8M296 30l-6-6M374 108l-6-6M368 30l6-6M290 108l6-6"/>
@@ -149,7 +149,7 @@ export const CLASSICOS: readonly ColoringPageSeed[] = [
           <circle cx="62" cy="352" r="4" fill="#ffd1dc"/>
           <circle cx="338" cy="356" r="4" fill="#ffe7a3"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <path data-region="asa-cima-esq" d="M195 202C166 120 86 80 56 125c-25 40 10 90 65 107 30 9 55 8 74 3Z" fill="#ffffff"/>
           <path data-region="asa-cima-dir" d="M205 202c29-82 109-122 139-77 25 40-10 90-65 107-30 9-55 8-74 3Z" fill="#ffffff"/>
           <path data-region="asa-baixo-esq" d="M193 240c-33 10-88 40-81 85 6 40 53 25 74-10 12-23 14-53 7-75Z" fill="#ffffff"/>
@@ -197,7 +197,7 @@ export const CLASSICOS: readonly ColoringPageSeed[] = [
           <circle cx="300" cy="44" r="3" fill="#c7f0e3"/>
           <path d="M22 374c22-8 42-8 64 0s44 8 70 0" fill="none" stroke="#a8e6cf" stroke-width="7" stroke-linecap="round"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <path data-region="rabo" d="M274 300c64 0 86-55 56-82-20-18-42-6-36 12 6 16 24 14 26 28 3 18-15 22-42 14Z" fill="#ffffff"/>
           <ellipse data-region="corpo" cx="200" cy="302" rx="84" ry="74" fill="#ffffff"/>
           <ellipse data-region="barriga" cx="200" cy="324" rx="44" ry="47" fill="#ffffff"/>
@@ -249,7 +249,7 @@ export const CLASSICOS: readonly ColoringPageSeed[] = [
           <path d="M34 346l4-8 4 8-8-5h8Z" fill="#ff9ecb" stroke="#33304d" stroke-width="3"/>
           <path d="M372 342l4-8 4 8-8-5h8Z" fill="#ffd166" stroke="#33304d" stroke-width="3"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <circle data-region="sol" cx="56" cy="70" r="32" fill="#ffffff"/>
           <g pointer-events="none" stroke-width="4">
             <path d="M56 24v-8M56 124v-8M10 70h-8M110 70h-8M23 37l-6-6M95 109l-6-6M89 37l6-6M17 109l6-6"/>
@@ -291,7 +291,7 @@ export const CLASSICOS: readonly ColoringPageSeed[] = [
           <circle cx="352" cy="46" r="3" fill="#ffd1dc"/>
           <path d="M340 340l5 11 12 1-9 8 2 12-10-6-10 6 2-12-9-8 12-1Z" fill="#fff3c4" stroke="#33304d" stroke-width="3"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <circle data-region="sol" cx="58" cy="64" r="30" fill="#ffffff"/>
           <g pointer-events="none" stroke-width="4">
             <path d="M58 20v-8M58 116v-8M14 64h-8M110 64h-8M27 33l-6-6M93 101l-6-6M89 33l6-6M23 101l6-6"/>
@@ -329,7 +329,7 @@ export const CLASSICOS: readonly ColoringPageSeed[] = [
           <path d="M36 380c6-22 18-32 34-36" fill="none" stroke="#a8e6cf" stroke-width="9" stroke-linecap="round"/>
           <path d="M364 380c-6-22-18-32-34-36" fill="none" stroke="#a8e6cf" stroke-width="9" stroke-linecap="round"/>
         </g>
-        <g fill="none" stroke="#33304d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#33304d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <circle data-region="sol" cx="334" cy="66" r="30" fill="#ffffff"/>
           <g pointer-events="none" stroke-width="4">
             <path d="M334 24v-8M334 108v8M292 66h-8M376 66h8M304 36l-6-6M364 96l6 6M364 36l6-6M304 96l-6 6"/>
