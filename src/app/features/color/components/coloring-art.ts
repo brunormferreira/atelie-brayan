@@ -11,7 +11,7 @@ import {
 } from '@angular/core';
 import { PAINT_COLORS, WHITE } from '../../../core/models/paint-color';
 import { svgToDataUrl } from '../../../core/utils/svg';
-import { ColoringPage } from '../data/coloring-pages';
+import { BACKGROUND_REGION_ID, ColoringPage } from '../data/coloring-pages';
 
 const COLOR_NAMES = new Map(PAINT_COLORS.map((color) => [color.value.toLowerCase(), color.name]));
 
@@ -166,11 +166,16 @@ export class ColoringArt {
           return;
         }
 
+        const isBackground = regionId === BACKGROUND_REGION_ID;
         const fill = fills[regionId];
-        element.setAttribute('fill', fill ?? (regionId === 'fundo' ? paper : WHITE));
+        // The pastel paper is not paintable, so it always keeps the gradient.
+        element.setAttribute('fill', isBackground ? paper : (fill ?? WHITE));
 
-        if (!interactive) {
-          // Previews live inside a link; they must not become nested targets.
+        if (isBackground || !interactive) {
+          // Previews live inside a link; the background is never a paint target.
+          if (isBackground) {
+            element.setAttribute('pointer-events', 'none');
+          }
           element.removeAttribute('tabindex');
           element.removeAttribute('role');
           element.removeAttribute('aria-label');
@@ -202,7 +207,7 @@ export class ColoringArt {
       return;
     }
 
-    const target = (event.target as Element | null)?.closest<SVGElement>('[data-region]');
+    const target = this.regionTarget(event.target);
     if (!target) {
       return;
     }
@@ -215,13 +220,24 @@ export class ColoringArt {
       return;
     }
 
-    const target = (event.target as Element | null)?.closest<SVGElement>('[data-region]');
+    const target = this.regionTarget(event.target);
     if (!target) {
       return;
     }
 
     event.preventDefault();
     this.activate(target);
+  }
+
+  private regionTarget(target: EventTarget | null): SVGElement | null {
+    if (!(target instanceof Element)) {
+      return null;
+    }
+    const region = target.closest<SVGElement>('[data-region]');
+    if (!region || region.getAttribute('data-region') === BACKGROUND_REGION_ID) {
+      return null;
+    }
+    return region;
   }
 
   private activate(target: SVGElement, pointerX?: number, pointerY?: number): void {

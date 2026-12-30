@@ -62,7 +62,7 @@ describe('coloring pages', () => {
     for (const page of dinosaurs) {
       expect(page.regionCount).toBeGreaterThanOrEqual(13);
       expect(page.regionCount).toBeLessThanOrEqual(15);
-      expect(page.regionIds).toContain('fundo');
+      expect(page.regionIds).not.toContain('fundo');
     }
   });
 
@@ -82,7 +82,7 @@ describe('coloring pages', () => {
     for (const page of sea) {
       expect(page.regionCount).toBeGreaterThanOrEqual(13);
       expect(page.regionCount).toBeLessThanOrEqual(15);
-      expect(page.regionIds).toContain('fundo');
+      expect(page.regionIds).not.toContain('fundo');
     }
   });
 
@@ -102,7 +102,7 @@ describe('coloring pages', () => {
     for (const page of unicorns) {
       expect(page.regionCount).toBeGreaterThanOrEqual(13);
       expect(page.regionCount).toBeLessThanOrEqual(15);
-      expect(page.regionIds).toContain('fundo');
+      expect(page.regionIds).not.toContain('fundo');
     }
   });
 
@@ -122,11 +122,11 @@ describe('coloring pages', () => {
     for (const page of castle) {
       expect(page.regionCount).toBeGreaterThanOrEqual(13);
       expect(page.regionCount).toBeLessThanOrEqual(15);
-      expect(page.regionIds).toContain('fundo');
+      expect(page.regionIds).not.toContain('fundo');
     }
   });
 
-  it('ships the farm group with 15 regions per figure', () => {
+  it('ships the farm group with 14 regions per figure', () => {
     const farm = COLORING_PAGES.filter((page) => page.category === 'fazenda');
 
     expect(farm.map((page) => page.id)).toEqual([
@@ -140,12 +140,12 @@ describe('coloring pages', () => {
       'espantalho',
     ]);
     for (const page of farm) {
-      expect(page.regionCount).toBe(15);
-      expect(page.regionIds).toContain('fundo');
+      expect(page.regionCount).toBe(14);
+      expect(page.regionIds).not.toContain('fundo');
     }
   });
 
-  it('ships the space group with 15 regions per figure', () => {
+  it('ships the space group with 14 regions per figure', () => {
     const space = COLORING_PAGES.filter((page) => page.category === 'espaco');
 
     expect(space.map((page) => page.id)).toEqual([
@@ -159,8 +159,8 @@ describe('coloring pages', () => {
       'constelacao',
     ]);
     for (const page of space) {
-      expect(page.regionCount).toBe(15);
-      expect(page.regionIds).toContain('fundo');
+      expect(page.regionCount).toBe(14);
+      expect(page.regionIds).not.toContain('fundo');
     }
   });
 
@@ -171,8 +171,9 @@ describe('coloring pages', () => {
 
       const unique = new Set(page.regionIds);
       expect(unique.size).toBe(page.regionIds.length);
+      // The pastel paper is still in the SVG, but it is not a paintable region.
       expect(page.svg).toContain('data-region="fundo"');
-      expect(page.svg.match(/data-region="/g)?.length).toBe(page.regionCount);
+      expect(page.svg.match(/data-region="/g)?.length).toBe(page.regionCount + 1);
     }
   });
 
