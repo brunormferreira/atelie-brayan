@@ -11,23 +11,13 @@ O plano prioriza **diversão para a criança**, **tranquilidade para os pais** e
 - **Brincar de pensar (MVP):** rota lazy `/atividades`, store global sanitizada, feedback calmo sem placar ou som de erro, **Mostrar o caminho** e botão **Recomeçar as brincadeiras**. Atividades: **Quem combina?**, **Ligue os números**, **Siga a linha**, **Conte e ligue** e **Classificar e guardar**.
 - **Release por tag (v1.6.0–v1.6.2):** deploy direto no `push` de tags `v*` (e `workflow_dispatch`), build e deploy na ref da tag, versão resolvida por `scripts/app-version.mjs` e checks obrigatórios antes de publicar. Validação manual em iPhone e Android físicos feita na v1.6.0; regressões viram bugs pontuais.
 - **Ciclo 1 — v1.7.0:** sexta atividade **Sequências e noções** com 4 desafios (padrão de frutas 🍎 🍌 🍎 🍌 com toque direto, duas opções e dica visual, ordem do menor ao maior, igual/diferente e dentro/fora), tabuleiro próprio com toque/arraste/teclado, status `aria-live` e erro calmo; instrução com ícone e botão **Ouvir** via `SpeechSynthesis` em PT-BR com fallback silencioso; rota `/color` lazy com os SVGs em chunk próprio, home com contagem leve e build inicial em ~326 kB (sem avisos de orçamento); **6 atividades e 25 desafios**, 156 testes unitários, 11 testes de script e 22 E2E nos dois motores. Tag `v1.7.0` publicada após aprovação.
+- **Ciclo 2 — v1.8.0/v1.8.1:** grupos **Fazenda** e **Espaço** (72 figuras em 9 grupos), CI em PR e `main`, Dependabot semanal, proteção da `main`, deploy por tag e polimento visual das figuras (gradiente pastel, contornos, áreas de toque e sóis).
 
 ## 🚀 Próximos ciclos
 
-### Ciclo 2 — v1.8.0: Fazenda e Espaço no colorir + entrega segura
+### Pendências da v1.8.0
 
-**Objetivo:** ampliar o catálogo de colorir com custo baixo, aproveitando os grupos modulares, e proteger a entrega contínua.
-
-- [x] Grupo **Fazenda** com 8 figuras × 15 regiões (celeiro, vaca, porco, galinha, cavalo, ovelha, pato e espantalho)
-- [x] Grupo **Espaço** com 8 figuras × 15 regiões (astronauta, planeta, disco voador, cometa, satélite, alienígena, robô espacial e constelação)
-- [x] Revisão visual e de acessibilidade das figuras (regiões grandes, decorativos fora das regiões, contraste AA)
-- [x] E2E dos grupos novos, README/ROADMAP e testes atualizados (158 testes unitários, 26 E2E nos dois motores)
-- [x] CI em `push` na `main` e pull requests, com permissões mínimas, actions fixadas por SHA e deploy por tag com os mesmos checks
-- [x] Dependabot semanal para npm e GitHub Actions, com grupos de Angular, Playwright e ferramentas
-- [x] Proteção da `main` exigindo pull request e o check `CI`, sem force-push nem exclusão
 - [ ] +4 desafios nos tipos existentes (total 29) e revisão dos rótulos em português
-
-**Pronto quando:** 9 grupos, 72 figuras, 6 atividades e 29 desafios, com E2E nos dois motores e tag `v1.8.0` publicada. Os grupos, o CI, o Dependabot e a proteção da `main` saem na v1.8.0; os +4 desafios ficam para a próxima entrega.
 
 ### Ciclo 3 — v1.9.0: Adesivos criativos
 
