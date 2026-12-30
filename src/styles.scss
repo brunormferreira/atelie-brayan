@@ -526,6 +526,25 @@ ul {
   cursor: default;
 }
 
+/* Sticker layer: authored SVGs sit on top of the figure and are saved with it. */
+.coloring-art [data-sticker-id] {
+  cursor: grab;
+  touch-action: none;
+}
+
+.coloring-art [data-sticker-id]:active {
+  cursor: grabbing;
+}
+
+.coloring-art [data-sticker-id]:focus {
+  outline: none;
+}
+
+.coloring-art [data-sticker-id]:focus-visible,
+.coloring-art [data-sticker-id].is-selected {
+  filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 7px var(--grape-deep));
+}
+
 /* --------------------------------------------------------------------------
    Animations
    -------------------------------------------------------------------------- */

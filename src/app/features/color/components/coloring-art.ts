@@ -12,6 +12,14 @@ import {
 import { PAINT_COLORS, WHITE } from '../../../core/models/paint-color';
 import { svgToDataUrl } from '../../../core/utils/svg';
 import { ColoringPage } from '../data/coloring-pages';
+import {
+  findStickerDesign,
+  PlacedSticker,
+  STICKER_BOX,
+  STICKER_NUDGE,
+  STICKER_ROTATE_STEP,
+  stickerSvg,
+} from '../data/stickers';
 
 const COLOR_NAMES = new Map(PAINT_COLORS.map((color) => [color.value.toLowerCase(), color.name]));
 
@@ -76,6 +84,19 @@ export interface RegionTap {
   readonly y: number;
 }
 
+export interface StickerMove {
+  readonly id: string;
+  readonly x: number;
+  readonly y: number;
+}
+
+export type StickerCommand =
+  | { readonly type: 'nudge'; readonly id: string; readonly dx: number; readonly dy: number }
+  | { readonly type: 'grow'; readonly id: string }
+  | { readonly type: 'shrink'; readonly id: string }
+  | { readonly type: 'rotate'; readonly id: string; readonly degrees: number }
+  | { readonly type: 'remove'; readonly id: string };
+
 /** Turns `barbatana-cima` into a label a screen reader can read out loud. */
 function describeRegion(regionId: string, fill: string | undefined): string {
   const name = regionId.replace(/[-_]+/g, ' ').replace(/^\p{L}/u, (letter) => letter.toUpperCase());
@@ -85,6 +106,14 @@ function describeRegion(regionId: string, fill: string | undefined): string {
   }
 
   return `${name}, ${COLOR_NAMES.get(fill.toLowerCase()) ?? 'colorido'}`;
+}
+
+function stickerTransform(sticker: PlacedSticker): string {
+  return `translate(${sticker.x} ${sticker.y}) rotate(${sticker.rotation}) scale(${sticker.scale})`;
+}
+
+function describeSticker(sticker: PlacedSticker): string {
+  return `Adesivo ${findStickerDesign(sticker.kind)?.name ?? sticker.kind}`;
 }
 
 /**
@@ -103,7 +132,11 @@ function describeRegion(regionId: string, fill: string | undefined): string {
       role="group"
       [attr.aria-label]="'Colorir: ' + page().name"
       (pointerdown)="onPointerDown($event)"
+      (pointermove)="onPointerMove($event)"
+      (pointerup)="onPointerUp($event)"
+      (pointercancel)="onPointerUp($event)"
       (keydown)="onKeyDown($event)"
+      (focusin)="onFocusIn($event)"
     ></div>
   `,
   styles: `
@@ -123,23 +156,48 @@ function describeRegion(regionId: string, fill: string | undefined): string {
 export class ColoringArt {
   readonly page = input.required<ColoringPage>();
   readonly fills = input<Readonly<Record<string, string>>>({});
+  readonly stickers = input<readonly PlacedSticker[]>([]);
+  readonly selectedStickerId = input<string | null>(null);
   readonly interactive = input(true);
+  /** When false, region taps only paint if this is true (stickers mode turns it off). */
+  readonly paintEnabled = input(true);
+  /** Stickers stay visible but only receive pointers/keys while editing them. */
+  readonly stickersInteractive = input(true);
   readonly regionTap = output<RegionTap>();
+  readonly stickerSelect = output<string>();
+  readonly stickerGrab = output<string>();
+  readonly stickerDrag = output<StickerMove>();
+  readonly stickerDrop = output<void>();
+  readonly stickerCommand = output<StickerCommand>();
 
   private readonly host = viewChild<ElementRef<HTMLDivElement>>('host');
   private readonly tapTimers = new Map<SVGElement, ReturnType<typeof setTimeout>>();
+  private readonly stickerNodes = new Map<string, SVGGElement>();
+  private drag: {
+    readonly pointerId: number;
+    readonly stickerId: string;
+    /** Keeps the sticker from jumping under the finger when grabbed off-center. */
+    readonly offsetX: number;
+    readonly offsetY: number;
+  } | null = null;
 
   constructor() {
     inject(DestroyRef).onDestroy(() => {
       this.tapTimers.forEach((timer) => clearTimeout(timer));
       this.tapTimers.clear();
+      this.stickerNodes.clear();
+      this.drag = null;
     });
 
     effect(() => {
       const host = this.host()?.nativeElement;
       const page = this.page();
       const fills = this.fills();
+      const stickers = this.stickers();
+      const selectedStickerId = this.selectedStickerId();
       const interactive = this.interactive();
+      const paintEnabled = this.paintEnabled();
+      const stickersInteractive = this.stickersInteractive();
 
       if (!host) {
         return;
@@ -151,14 +209,18 @@ export class ColoringArt {
         // markup in SafeValue would stringify to its warning text instead.
         host.innerHTML = page.svg;
         host.dataset['pageId'] = page.id;
+        this.stickerNodes.clear();
       }
 
       const svg = host.querySelector('svg');
-      if (svg) {
-        addPaperGradient(svg, page);
+      if (!svg) {
+        return;
       }
 
+      addPaperGradient(svg, page);
+
       const paper = `url(#${paperGradientId(page)})`;
+      const regionsInteractive = interactive && paintEnabled;
 
       host.querySelectorAll<SVGElement>('[data-region]').forEach((element) => {
         const regionId = element.getAttribute('data-region');
@@ -169,7 +231,7 @@ export class ColoringArt {
         const fill = fills[regionId];
         element.setAttribute('fill', fill ?? (regionId === 'fundo' ? paper : WHITE));
 
-        if (!interactive) {
+        if (!regionsInteractive) {
           // Previews live inside a link; they must not become nested targets.
           element.removeAttribute('tabindex');
           element.removeAttribute('role');
@@ -181,6 +243,8 @@ export class ColoringArt {
         element.setAttribute('role', 'button');
         element.setAttribute('aria-label', describeRegion(regionId, fill));
       });
+
+      this.syncStickerLayer(svg, stickers, selectedStickerId, interactive && stickersInteractive);
     });
   }
 
@@ -198,11 +262,50 @@ export class ColoringArt {
   }
 
   protected onPointerDown(event: PointerEvent): void {
-    if (!this.interactive() || event.button > 0) {
+    if (!this.interactive() || event.button > 0 || this.drag) {
       return;
     }
 
-    const target = (event.target as Element | null)?.closest<SVGElement>('[data-region]');
+    const host = this.host()?.nativeElement;
+    if (!host) {
+      return;
+    }
+
+    const stickerElement = this.stickerTarget(event.target, host);
+    if (stickerElement && this.stickersInteractive()) {
+      const stickerId = stickerElement.getAttribute('data-sticker-id');
+      if (!stickerId) {
+        return;
+      }
+
+      event.preventDefault();
+      stickerElement.focus({ preventScroll: true });
+      this.stickerSelect.emit(stickerId);
+      this.stickerGrab.emit(stickerId);
+
+      const pointer = this.artPoint(event.clientX, event.clientY);
+      const sticker = this.stickers().find((item) => item.id === stickerId);
+      this.drag = {
+        pointerId: event.pointerId,
+        stickerId,
+        offsetX: pointer && sticker ? sticker.x - pointer.x : 0,
+        offsetY: pointer && sticker ? sticker.y - pointer.y : 0,
+      };
+      if (typeof host.setPointerCapture === 'function') {
+        try {
+          host.setPointerCapture(event.pointerId);
+        } catch {
+          // Pointer capture is a nice-to-have; dragging still works inside the paper.
+        }
+      }
+      return;
+    }
+
+    if (!this.paintEnabled()) {
+      return;
+    }
+
+    const target = this.regionTarget(event.target);
     if (!target) {
       return;
     }
@@ -210,18 +313,210 @@ export class ColoringArt {
     this.activate(target, event.clientX, event.clientY);
   }
 
-  protected onKeyDown(event: KeyboardEvent): void {
-    if (!this.interactive() || (event.key !== 'Enter' && event.key !== ' ')) {
+  protected onPointerMove(event: PointerEvent): void {
+    const drag = this.drag;
+    if (!drag || event.pointerId !== drag.pointerId) {
       return;
     }
 
-    const target = (event.target as Element | null)?.closest<SVGElement>('[data-region]');
-    if (!target) {
+    const point = this.artPoint(event.clientX, event.clientY);
+    if (!point) {
       return;
     }
 
     event.preventDefault();
-    this.activate(target);
+    this.stickerDrag.emit({
+      id: drag.stickerId,
+      x: point.x + drag.offsetX,
+      y: point.y + drag.offsetY,
+    });
+  }
+
+  protected onPointerUp(event: PointerEvent): void {
+    const drag = this.drag;
+    if (!drag || event.pointerId !== drag.pointerId) {
+      return;
+    }
+
+    this.drag = null;
+    const host = this.host()?.nativeElement;
+    if (host && typeof host.releasePointerCapture === 'function') {
+      try {
+        if (!host.hasPointerCapture || host.hasPointerCapture(event.pointerId)) {
+          host.releasePointerCapture(event.pointerId);
+        }
+      } catch {
+        // The capture may already have been released by the browser.
+      }
+    }
+    this.stickerDrop.emit();
+  }
+
+  protected onFocusIn(event: FocusEvent): void {
+    if (!this.interactive() || !this.stickersInteractive()) {
+      return;
+    }
+
+    const host = this.host()?.nativeElement;
+    const target = event.target;
+    if (!host || !(target instanceof Element)) {
+      return;
+    }
+
+    const stickerElement = this.stickerTarget(target, host);
+    const stickerId = stickerElement?.getAttribute('data-sticker-id');
+    if (stickerId) {
+      this.stickerSelect.emit(stickerId);
+    }
+  }
+
+  protected onKeyDown(event: KeyboardEvent): void {
+    if (!this.interactive()) {
+      return;
+    }
+
+    const host = this.host()?.nativeElement;
+    const target = event.target;
+    if (!host || !(target instanceof Element)) {
+      return;
+    }
+
+    if (this.stickersInteractive()) {
+      const stickerId = this.stickerTarget(target, host)?.getAttribute('data-sticker-id');
+      if (stickerId) {
+        const command = stickerCommandForKey(event, stickerId);
+        if (command) {
+          event.preventDefault();
+          this.stickerCommand.emit(command);
+        }
+        return;
+      }
+    }
+
+    if (!this.paintEnabled() || (event.key !== 'Enter' && event.key !== ' ')) {
+      return;
+    }
+
+    const region = this.regionTarget(target);
+    if (!region) {
+      return;
+    }
+
+    event.preventDefault();
+    this.activate(region);
+  }
+
+  private syncStickerLayer(
+    svg: SVGSVGElement,
+    stickers: readonly PlacedSticker[],
+    selectedStickerId: string | null,
+    editable: boolean,
+  ): void {
+    let layer = svg.querySelector<SVGGElement>('g[data-sticker-layer]');
+    if (!layer) {
+      if (stickers.length === 0) {
+        this.stickerNodes.clear();
+        return;
+      }
+      layer = document.createElementNS(SVG_NS, 'g');
+      layer.setAttribute('data-sticker-layer', '');
+      svg.appendChild(layer);
+      this.stickerNodes.clear();
+    }
+
+    const wanted = new Set(stickers.map((sticker) => sticker.id));
+    for (const [id, node] of this.stickerNodes) {
+      if (!wanted.has(id)) {
+        node.remove();
+        this.stickerNodes.delete(id);
+      }
+    }
+
+    for (const sticker of stickers) {
+      let node = this.stickerNodes.get(sticker.id);
+      if (!node) {
+        node = this.createStickerNode(sticker);
+        layer.appendChild(node);
+        this.stickerNodes.set(sticker.id, node);
+      }
+
+      node.setAttribute('transform', stickerTransform(sticker));
+      node.setAttribute('color', sticker.color);
+      node.style.color = sticker.color;
+      node.setAttribute('pointer-events', editable ? 'auto' : 'none');
+      const hit = node.querySelector<SVGCircleElement>('.sticker-hit');
+      hit?.setAttribute('pointer-events', editable ? 'all' : 'none');
+
+      node.classList.toggle('is-selected', editable && sticker.id === selectedStickerId);
+
+      if (editable) {
+        node.setAttribute('tabindex', '0');
+        node.setAttribute('role', 'button');
+        node.setAttribute('aria-label', describeSticker(sticker));
+      } else {
+        node.removeAttribute('tabindex');
+        node.removeAttribute('role');
+        node.removeAttribute('aria-label');
+      }
+    }
+  }
+
+  private createStickerNode(sticker: PlacedSticker): SVGGElement {
+    const group = document.createElementNS(SVG_NS, 'g');
+    group.setAttribute('data-sticker-id', sticker.id);
+    group.setAttribute('data-sticker-kind', sticker.kind);
+
+    const hit = document.createElementNS(SVG_NS, 'circle');
+    hit.setAttribute('class', 'sticker-hit');
+    hit.setAttribute('cx', '0');
+    hit.setAttribute('cy', '0');
+    hit.setAttribute('r', '54');
+    hit.setAttribute('fill', WHITE);
+    hit.setAttribute('fill-opacity', '0');
+    hit.setAttribute('pointer-events', 'all');
+    group.appendChild(hit);
+
+    const holder = document.createElement('div');
+    holder.innerHTML = stickerSvg(sticker.kind);
+    const art = holder.firstElementChild;
+    if (art) {
+      art.setAttribute('x', '-50');
+      art.setAttribute('y', '-50');
+      art.setAttribute('width', '100');
+      art.setAttribute('height', '100');
+      art.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+      group.appendChild(art);
+    }
+
+    return group;
+  }
+
+  private stickerTarget(target: EventTarget | null, host: HTMLElement): SVGElement | null {
+    if (!(target instanceof Element) || !host.contains(target)) {
+      return null;
+    }
+    return target.closest<SVGElement>('[data-sticker-id]');
+  }
+
+  private regionTarget(target: EventTarget | null): SVGElement | null {
+    if (!(target instanceof Element)) {
+      return null;
+    }
+    return target.closest<SVGElement>('[data-region]');
+  }
+
+  private artPoint(clientX: number, clientY: number): { x: number; y: number } | null {
+    const host = this.host()?.nativeElement;
+    const svg = host?.querySelector('svg');
+    const rect = (svg ?? host)?.getBoundingClientRect();
+    if (!rect || rect.width <= 0 || rect.height <= 0) {
+      return null;
+    }
+
+    return {
+      x: ((clientX - rect.left) / rect.width) * STICKER_BOX,
+      y: ((clientY - rect.top) / rect.height) * STICKER_BOX,
+    };
   }
 
   private activate(target: SVGElement, pointerX?: number, pointerY?: number): void {
@@ -252,5 +547,36 @@ export class ColoringArt {
     target.classList.add('is-tapped');
 
     this.regionTap.emit({ regionId, x, y });
+  }
+}
+
+function stickerCommandForKey(event: KeyboardEvent, id: string): StickerCommand | null {
+  switch (event.key) {
+    case 'ArrowLeft':
+      return { type: 'nudge', id, dx: -STICKER_NUDGE, dy: 0 };
+    case 'ArrowRight':
+      return { type: 'nudge', id, dx: STICKER_NUDGE, dy: 0 };
+    case 'ArrowUp':
+      return { type: 'nudge', id, dx: 0, dy: -STICKER_NUDGE };
+    case 'ArrowDown':
+      return { type: 'nudge', id, dx: 0, dy: STICKER_NUDGE };
+    case '+':
+    case '=':
+      return { type: 'grow', id };
+    case '-':
+    case '_':
+      return { type: 'shrink', id };
+    case 'r':
+    case 'R':
+      return {
+        type: 'rotate',
+        id,
+        degrees: event.shiftKey ? -STICKER_ROTATE_STEP : STICKER_ROTATE_STEP,
+      };
+    case 'Delete':
+    case 'Backspace':
+      return { type: 'remove', id };
+    default:
+      return null;
   }
 }

@@ -33,6 +33,17 @@
 
       <button
         type="button"
+        class="icon-btn icon-btn--sm icon-btn--mint"
+        aria-label="Refazer"
+        title="Refazer"
+        [disabled]="!store.canRedo()"
+        (click)="redo()"
+      >
+        <app-icon name="redo" />
+      </button>
+
+      <button
+        type="button"
         class="icon-btn icon-btn--sm icon-btn--grape"
         aria-label="Colorir tudo com mágica"
         title="Colorir tudo com mágica"
@@ -47,7 +58,7 @@
         class="icon-btn icon-btn--sm icon-btn--coral"
         aria-label="Recomeçar a figura"
         title="Recomeçar a figura"
-        [disabled]="store.paintedCount() === 0"
+        [disabled]="!store.hasContent()"
         (click)="requestClear()"
       >
         <app-icon name="trash" />
@@ -58,7 +69,7 @@
         class="icon-btn icon-btn--sm icon-btn--sun"
         aria-label="Salvar na galeria"
         title="Salvar na galeria"
-        [disabled]="store.paintedCount() === 0 || saving()"
+        [disabled]="!store.hasContent() || saving()"
         (click)="save()"
       >
         <app-icon name="save" />
@@ -67,6 +78,8 @@
       <app-sound-toggle [compact]="true" />
     </div>
   </header>
+
+  <p class="sr-only" role="status" aria-live="polite">{{ announcement() }}</p>
 
   @if (store.page(); as page) {
     <div class="color-page__body">
@@ -92,9 +105,76 @@
           <app-coloring-art
             [page]="page"
             [fills]="store.currentFills()"
+            [stickers]="store.currentStickers()"
+            [selectedStickerId]="store.selectedStickerId()"
+            [paintEnabled]="!stickerMode()"
+            [stickersInteractive]="stickerMode()"
             (regionTap)="onRegion($event)"
+            (stickerSelect)="onStickerSelect($event)"
+            (stickerGrab)="onStickerGrab($event)"
+            (stickerDrag)="onStickerDrag($event)"
+            (stickerDrop)="onStickerDrop()"
+            (stickerCommand)="onStickerCommand($event)"
           />
         </div>
+
+        @if (stickerMode()) {
+          @if (store.selectedSticker(); as sticker) {
+            <div class="sticker-tools" role="toolbar" aria-label="Ajustar adesivo selecionado">
+              <button
+                type="button"
+                class="sticker-tool"
+                aria-label="Diminuir adesivo"
+                title="Diminuir"
+                [disabled]="!canShrinkSelected()"
+                (click)="shrinkSelected()"
+              >
+                <app-icon name="minus" />
+              </button>
+              <button
+                type="button"
+                class="sticker-tool"
+                aria-label="Aumentar adesivo"
+                title="Aumentar"
+                [disabled]="!canGrowSelected()"
+                (click)="growSelected()"
+              >
+                <app-icon name="plus" />
+              </button>
+              <button
+                type="button"
+                class="sticker-tool"
+                aria-label="Girar adesivo"
+                title="Girar"
+                (click)="rotateSelected()"
+              >
+                <app-icon name="rotate" />
+              </button>
+              <button
+                type="button"
+                class="sticker-tool sticker-tool--color"
+                aria-label="Trocar cor do adesivo"
+                title="Trocar cor"
+                (click)="cycleSelectedColor()"
+              >
+                <span
+                  class="sticker-tool__swatch"
+                  [style.--swatch]="sticker.color"
+                  aria-hidden="true"
+                ></span>
+              </button>
+              <button
+                type="button"
+                class="sticker-tool sticker-tool--danger"
+                aria-label="Tirar adesivo"
+                title="Tirar"
+                (click)="removeSelected()"
+              >
+                <app-icon name="trash" />
+              </button>
+            </div>
+          }
+        }
 
         @if (celebrating()) {
           <div class="color-cheer" aria-hidden="true">
@@ -115,36 +195,83 @@
       </div>
 
       <div class="color-dock">
-        <app-color-palette
-          [colors]="colors"
-          [selected]="store.paletteColor()"
-          (pick)="chooseColor($event)"
-        />
+        @if (stickerMode()) {
+          <div class="sticker-tray" role="group" aria-label="Escolha um adesivo para colar">
+            @for (design of stickerDesigns; track design.kind) {
+              <button
+                type="button"
+                class="sticker-option"
+                [attr.aria-label]="'Colar ' + design.name"
+                [title]="design.name"
+                (click)="addSticker(design.kind)"
+              >
+                <app-sticker-icon [kind]="design.kind" />
+                <span>{{ design.name }}</span>
+              </button>
+            }
+          </div>
+        } @else {
+          <app-color-palette
+            [colors]="colors"
+            [selected]="store.paletteColor()"
+            (pick)="chooseColor($event)"
+          />
+        }
 
         <div class="color-dock__row">
-          <button
-            type="button"
-            class="eraser-chip"
-            [class.eraser-chip--active]="store.erasing()"
-            [attr.aria-pressed]="store.erasing()"
-            (click)="toggleEraser()"
-          >
-            <app-icon name="eraser" />
-            <span>Borracha</span>
-          </button>
+          @if (stickerMode()) {
+            <button
+              type="button"
+              class="eraser-chip"
+              aria-label="Voltar para as cores"
+              (click)="openColors()"
+            >
+              <app-icon name="palette" />
+              <span>Cores</span>
+            </button>
 
-          <p class="color-dock__hint">
-            {{
-              store.erasing() ? 'Toque em uma parte para apagar' : 'Toque nas partes para colorir'
-            }}
-          </p>
+            <p class="color-dock__hint">
+              {{ store.selectedSticker() ? 'Arraste para mover' : 'Toque para colar' }}
+            </p>
 
-          <span
-            class="color-dock__current"
-            [style.--current]="store.paletteColor()"
-            [attr.aria-label]="'Cor atual: ' + store.paletteColorName()"
-            role="img"
-          ></span>
+            <span class="sticker-count" [attr.aria-label]="stickerCountLabel()" role="img">
+              <app-icon name="sparkles" aria-hidden="true" />
+              <span aria-hidden="true">{{ store.stickerCount() }}</span>
+            </span>
+          } @else {
+            <button
+              type="button"
+              class="eraser-chip"
+              [class.eraser-chip--active]="store.erasing()"
+              [attr.aria-pressed]="store.erasing()"
+              (click)="toggleEraser()"
+            >
+              <app-icon name="eraser" />
+              <span>Borracha</span>
+            </button>
+
+            <p class="color-dock__hint">
+              {{ store.erasing() ? 'Toque para apagar' : 'Toque para colorir' }}
+            </p>
+
+            <button
+              type="button"
+              class="eraser-chip eraser-chip--stickers"
+              aria-label="Abrir adesivos"
+              title="Adesivos"
+              (click)="openStickers()"
+            >
+              <app-icon name="sparkles" />
+              <span>Adesivos</span>
+            </button>
+
+            <span
+              class="color-dock__current"
+              [style.--current]="store.paletteColor()"
+              [attr.aria-label]="'Cor atual: ' + store.paletteColorName()"
+              role="img"
+            ></span>
+          }
         </div>
       </div>
     </div>

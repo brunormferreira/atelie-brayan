@@ -26,6 +26,9 @@ export type IconName =
   | 'info'
   | 'star'
   | 'smile'
+  | 'plus'
+  | 'minus'
+  | 'rotate'
   | 'external';
 
 /**
@@ -169,6 +172,17 @@ export type IconName =
           <circle cx="12" cy="12" r="8.6" />
           <path d="M8.2 14c1 1.5 2.3 2.2 3.8 2.2s2.8-.7 3.8-2.2" />
           <path d="M9.2 9.4h.01M14.8 9.4h.01" />
+        }
+        @case ('plus') {
+          <path d="M12 5v14" />
+          <path d="M5 12h14" />
+        }
+        @case ('minus') {
+          <path d="M5 12h14" />
+        }
+        @case ('rotate') {
+          <path d="M20 5v5h-5" />
+          <path d="M19.4 13a8 8 0 1 1-2.2-6.4L20 10" />
         }
         @case ('external') {
           <path d="M14 4h6v6" />
