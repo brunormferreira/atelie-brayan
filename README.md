@@ -139,8 +139,10 @@ A versão é gerada automaticamente antes de `start`, `build`, `watch`, `test` e
 - **Fontes self-hosted:** `public/fonts/fonts.css`
 - **Cache offline do PWA:** `ngsw-config.json`
 
-## 🗺️ Roadmap e créditos
+## 🗺️ Roadmap, contribuição e licença
 
-O plano de evolução (adesivos, dados dos pais, histórias e mais) está em [`docs/ROADMAP.md`](docs/ROADMAP.md).
+O plano de evolução está em [`docs/ROADMAP.md`](docs/ROADMAP.md), as mudanças por versão em [`CHANGELOG.md`](CHANGELOG.md) e o guia para contribuir em [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
-Feito com carinho para o **Brayan**. Ilustrações em SVG desenhadas à mão para este projeto, tipografia [Baloo 2](https://fonts.google.com/specimen/Baloo+2) + [Nunito](https://fonts.google.com/specimen/Nunito) self-hosted (licenças OFL em `public/fonts/`) e todo o som sintetizado no navegador.
+O código e as ilustrações autorais deste repositório estão sob a licença [MIT](LICENSE). As fontes Baloo 2 e Nunito seguem a SIL Open Font License (arquivos em `public/fonts/`).
+
+Feito com carinho para o **Brayan**. Ilustrações em SVG desenhadas à mão para este projeto, tipografia [Baloo 2](https://fonts.google.com/specimen/Baloo+2) + [Nunito](https://fonts.google.com/specimen/Nunito) self-hosted e todo o som sintetizado no navegador.
