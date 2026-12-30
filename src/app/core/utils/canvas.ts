@@ -7,7 +7,7 @@ export interface CanvasExportOptions {
 
 /**
  * Exports a canvas as a compressed data URL, capped to `maxSize` on the longest
- * edge so gallery saves never blow up localStorage.
+ * edge so gallery images stay lightweight.
  */
 export function canvasToDataUrl(
   canvas: HTMLCanvasElement,

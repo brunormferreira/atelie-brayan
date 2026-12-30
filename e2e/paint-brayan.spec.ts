@@ -66,6 +66,47 @@ test.describe('Pinta, Brayan!', () => {
     expect(errors).toEqual([]);
   });
 
+  test('migra desenhos antigos do localStorage e guarda mais de 12 obras', async ({ page }) => {
+    const errors: string[] = [];
+    page.on('console', (message) => {
+      if (message.type() === 'error') {
+        errors.push(message.text());
+      }
+    });
+    page.on('pageerror', (error) => errors.push(error.message));
+
+    await page.goto('/');
+    await expect(page.getByRole('heading', { name: 'Pinta, Brayan!' })).toBeVisible();
+
+    const newest = Date.now();
+    await page.evaluate((createdAt) => {
+      const image =
+        'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/wAALCAABAAEBAREA/8QAFAABAAAAAAAAAAAAAAAAAAAACf/EABQQAQAAAAAAAAAAAAAAAAAAAAD/2gAIAQEAAD8AKp//2Q==';
+      const artworks = Array.from({ length: 13 }, (_, index) => ({
+        id: `art_legacy_${index + 1}`,
+        kind: 'drawing',
+        image,
+        title: `Obra antiga ${index + 1}`,
+        createdAt: createdAt - index,
+      }));
+      localStorage.setItem('pinta-brayan:v1:gallery:items', JSON.stringify(artworks));
+    }, newest);
+
+    await page.reload();
+    await expect(page.locator('.adventure--grape .adventure__count')).toHaveText('13');
+    await page.goto('/#/gallery');
+    await expect(page.locator('.art-card')).toHaveCount(13);
+    await expect(page.locator('.art-card__copy strong').first()).toHaveText('Obra antiga 1');
+    await expect
+      .poll(() => page.evaluate(() => localStorage.getItem('pinta-brayan:v1:gallery:items')))
+      .toBeNull();
+
+    await page.reload();
+    await expect(page.locator('.art-card')).toHaveCount(13);
+
+    expect(errors).toEqual([]);
+  });
+
   test('colore, guarda o progresso, completa com mágica e salva na galeria', async ({ page }) => {
     const errors: string[] = [];
     page.on('console', (message) => {

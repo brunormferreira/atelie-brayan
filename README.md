@@ -15,7 +15,7 @@ Feito com **Angular 22**, **signals** e muito carinho para o Brayan, de 3 anos. 
 - **Quadro livre** — pincel, arco-íris, 10 carimbos, borracha e três tamanhos de traço. O desenho é salvo sozinho, com desfazer/refazer e até 240 traços. **Limpar** anima uma varredura arco-íris que continua desfazível; a lixeira do topo pergunta antes.
 - **Livro de colorir** — 72 figuras autorais em SVG, em nove grupos de 8: **Clássicos**, **Veículos**, **Super-heróis**, **Dinossauros**, **Fundo do mar**, **Unicórnios**, **Castelo**, **Fazenda** e **Espaço**. Cada figura tem 13 a 15 partes grandes pintáveis, com progresso por figura e por grupo, borracha, desfazer e o botão mágico que pinta tudo.
 - **Brincar de pensar** — seis atividades e 25 desafios inspirados em Montessori: **Quem combina?**, **Ligue os números**, **Siga a linha**, **Conte e ligue**, **Classificar e guardar** e **Sequências e noções**. Sem placar, cronômetro ou som de erro; a tentativa que não combina volta com calma. Tem alternativa por teclado e botão **Ouvir** em PT-BR quando o aparelho tem voz disponível.
-- **Galeria** — guarda até 12 obras em JPEG no próprio aparelho, com visualização em tela cheia, download e exclusão com confirmação.
+- **Galeria** — guarda suas obras em JPEG no IndexedDB do próprio aparelho, sem o limite de 12, com visualização em tela cheia, download e exclusão com confirmação. Obras antigas do `localStorage` são migradas sozinhas.
 - **Modo pais e offline** — o painel dos pais explica o app, controla o som, oferece instalação e atualização e permite apagar todos os dados locais. O PWA funciona sem internet, avisa quando há versão nova e aplica a atualização sozinho quando ninguém está mexendo na tela.
 - **Acessibilidade** — textos com pelo menos 12px, contraste AA, alvos de toque de pelo menos 44px, áreas seguras do iOS, foco visível, `prefers-reduced-motion` e navegação por teclado.
 - **Sons e voz** — efeitos gerados na hora com Web Audio API, sem arquivos de áudio. A leitura das instruções usa apenas o `SpeechSynthesis` do navegador.
@@ -46,7 +46,7 @@ src/app/
 │   ├── parents-panel/     # painel "Para os pais"
 │   ├── pwa/               # instalação, atualização, online/offline
 │   ├── state/             # preferências globais (som)
-│   ├── storage/           # wrapper seguro de localStorage
+│   ├── storage/           # wrapper de localStorage + IndexedDB da galeria
 │   └── utils/             # canvas, SVG, foco, download, id, erros de chunk
 ├── features/
 │   ├── home/              # vitrine com as quatro aventuras
@@ -59,7 +59,7 @@ src/app/
 
 - **Rotas lazy e bundle inicial leve:** o catálogo de colorir e o `ColoringStore` só carregam em `/color`; as atividades também são lazy. A home usa a contagem leve `COLORING_PAGE_COUNT` e o primeiro carregamento fica bem abaixo do orçamento de 500 kB.
 - **Colorir orientado a dados:** cada figura SVG usa `data-region` e `fill="#ffffff"`; a store guarda só `{ região: cor }`. Adicionar figura ou grupo é editar os dados, sem mexer nas rotas nem nos preenchimentos salvos.
-- **Persistência local tolerante a falhas:** desenhos, progresso e preferências ficam no `localStorage` com o prefixo `pinta-brayan:v1:`. Um wrapper seguro ignora modo privado, cota cheia ou storage desabilitado.
+- **Persistência local tolerante a falhas:** a galeria fica no IndexedDB do aparelho, sem limite fixo de 12 obras; obras antigas do `localStorage` são migradas automaticamente. Progresso, rascunho e preferências usam o `localStorage` com o prefixo `pinta-brayan:v1:`, e o `localStorage` volta a ser o fallback da galeria se o IndexedDB não estiver disponível. Modo privado, cota cheia ou storage desabilitado nunca quebram o app.
 - **Hash routing e recursos locais:** `/#/color/peixe` funciona no GitHub Pages sem rewrite. Fontes Baloo 2 e Nunito são self-hosted e os sons são sintetizados no navegador.
 - **PWA previsível:** o service worker roda só no build de produção, guarda o shell, os chunks lazy, as fontes e os ícones. Uma rota `/offline` com o mascote aparece se um chunk falhar. Ativar atualização preserva desenhos e progresso.
 - **Atividades declarativas:** o catálogo descreve atividade e desafios; os tabuleiros só apresentam e interagem. O tracejo usa Pointer Events com captura de ponteiro e tolerância proporcional ao tabuleiro.
@@ -81,14 +81,14 @@ Abra <http://localhost:4200>. O servidor recarrega automaticamente ao editar.
 
 ## 🧪 Testes e qualidade
 
-| Comando                | O que cobre                                                                                                                                                  |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `npm test`             | Vitest em modo watch.                                                                                                                                        |
-| `npm run test:ci`      | 158 testes unitários: stores, armazenamento seguro, serviços, catálogo de 72 figuras, 6 atividades e 25 desafios, tabuleiros, PWA e painel dos pais.         |
-| `npm run test:scripts` | 11 testes do script que resolve a versão pelas tags.                                                                                                         |
-| `npm run e2e`          | 26 testes Playwright (13 fluxos × Chromium e WebKit): desenhar, colorir por grupos, brincar de pensar, PWA offline, atualização, tela de emergência e reset. |
-| `npm run lint`         | Angular ESLint, incluindo acessibilidade nos templates.                                                                                                      |
-| `npm run format:check` | Confere a formatação com Prettier.                                                                                                                           |
+| Comando                | O que cobre                                                                                                                                                                    |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `npm test`             | Vitest em modo watch.                                                                                                                                                          |
+| `npm run test:ci`      | 167 testes unitários: stores, IndexedDB e localStorage, serviços, catálogo de 72 figuras, 6 atividades e 25 desafios, tabuleiros, PWA e painel dos pais.                       |
+| `npm run test:scripts` | 11 testes do script que resolve a versão pelas tags.                                                                                                                           |
+| `npm run e2e`          | 28 testes Playwright (14 fluxos × Chromium e WebKit): desenhar, migrar a galeria, colorir por grupos, brincar de pensar, PWA offline, atualização, tela de emergência e reset. |
+| `npm run lint`         | Angular ESLint, incluindo acessibilidade nos templates.                                                                                                                        |
+| `npm run format:check` | Confere a formatação com Prettier.                                                                                                                                             |
 
 Os testes E2E usam o build de produção servido por `e2e/serve.mjs`, porque o service worker só é registrado fora do modo de desenvolvimento.
 
@@ -124,8 +124,8 @@ A versão é gerada automaticamente antes de `start`, `build`, `watch`, `test` e
 ## 🔒 Privacidade
 
 - Sem login, anúncios, analytics, backend ou recursos externos. O analytics do Angular CLI não está habilitado.
-- Desenhos, progresso e preferências ficam apenas no `localStorage` do navegador. A fala opcional não é gravada nem enviada.
-- **Apagar todos os dados do app** limpa o `localStorage`, desregistra o service worker e apaga o Cache Storage antes de recarregar. Sem internet, o app só volta a abrir quando a conexão retornar.
+- As obras da galeria ficam no IndexedDB do navegador; progresso, rascunho e preferências ficam no `localStorage`. A fala opcional não é gravada nem enviada.
+- **Apagar todos os dados do app** limpa o `localStorage`, apaga o banco IndexedDB da galeria, desregistra o service worker e apaga o Cache Storage antes de recarregar. Sem internet, o app só volta a abrir quando a conexão retornar.
 
 ## 🛠️ Personalizando
 
