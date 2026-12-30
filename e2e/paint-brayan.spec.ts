@@ -195,19 +195,19 @@ test.describe('Pinta, Brayan!', () => {
     await expect(page.getByRole('heading', { name: 'Tiranossauro' })).toBeVisible();
 
     const progress = page.locator('.color-caption__progress');
-    await expect(progress).toContainText('0 de 15');
+    await expect(progress).toContainText('0 de 14');
 
     const tail = page.locator('.coloring-art [data-region="cauda"]');
     await tail.click();
     await expect(tail).toHaveAttribute('fill', '#ff5d6c');
-    await expect(progress).toContainText('1 de 15');
+    await expect(progress).toContainText('1 de 14');
 
     await page.getByRole('button', { name: 'Azul', exact: true }).click();
     const head = page.locator('.coloring-art [data-region="cabeca"]');
     await head.focus();
     await page.keyboard.press('Enter');
     await expect(head).toHaveAttribute('fill', '#4d9bff');
-    await expect(progress).toContainText('2 de 15');
+    await expect(progress).toContainText('2 de 14');
 
     await page.reload();
     await expect(page.locator('.coloring-art [data-region="cauda"]')).toHaveAttribute(
@@ -222,7 +222,7 @@ test.describe('Pinta, Brayan!', () => {
     await page.goto('/#/color');
     await page.locator('.group-tab').filter({ hasText: 'Dinossauros' }).click();
     const card = page.locator('.figure-card').filter({ hasText: 'Tiranossauro' });
-    await expect(card.locator('.figure-card__progress')).toHaveText('2/15');
+    await expect(card.locator('.figure-card__progress')).toHaveText('2/14');
 
     await card.click();
     await page.getByRole('button', { name: 'Colorir tudo com mágica' }).click();
@@ -261,19 +261,19 @@ test.describe('Pinta, Brayan!', () => {
     await expect(page.getByRole('heading', { name: 'Polvo' })).toBeVisible();
 
     const progress = page.locator('.color-caption__progress');
-    await expect(progress).toContainText('0 de 15');
+    await expect(progress).toContainText('0 de 14');
 
     const arm = page.locator('.coloring-art [data-region="braco-3"]');
     await arm.click();
     await expect(arm).toHaveAttribute('fill', '#ff5d6c');
-    await expect(progress).toContainText('1 de 15');
+    await expect(progress).toContainText('1 de 14');
 
     await page.getByRole('button', { name: 'Azul', exact: true }).click();
     const head = page.locator('.coloring-art [data-region="cabeca"]');
     await head.focus();
     await page.keyboard.press('Enter');
     await expect(head).toHaveAttribute('fill', '#4d9bff');
-    await expect(progress).toContainText('2 de 15');
+    await expect(progress).toContainText('2 de 14');
 
     await page.reload();
     await expect(page.locator('.coloring-art [data-region="braco-3"]')).toHaveAttribute(
@@ -288,7 +288,7 @@ test.describe('Pinta, Brayan!', () => {
     await page.goto('/#/color');
     await page.locator('.group-tab').filter({ hasText: 'Fundo do mar' }).click();
     const card = page.locator('.figure-card').filter({ hasText: 'Polvo' });
-    await expect(card.locator('.figure-card__progress')).toHaveText('2/15');
+    await expect(card.locator('.figure-card__progress')).toHaveText('2/14');
 
     await card.click();
     await page.getByRole('button', { name: 'Colorir tudo com mágica' }).click();
@@ -327,19 +327,19 @@ test.describe('Pinta, Brayan!', () => {
     await expect(page.getByRole('heading', { name: 'Unicórnio', exact: true })).toBeVisible();
 
     const progress = page.locator('.color-caption__progress');
-    await expect(progress).toContainText('0 de 15');
+    await expect(progress).toContainText('0 de 14');
 
     const horn = page.locator('.coloring-art [data-region="chifre"]');
     await horn.click();
     await expect(horn).toHaveAttribute('fill', '#ff5d6c');
-    await expect(progress).toContainText('1 de 15');
+    await expect(progress).toContainText('1 de 14');
 
     await page.getByRole('button', { name: 'Azul', exact: true }).click();
     const body = page.locator('.coloring-art [data-region="corpo"]');
     await body.focus();
     await page.keyboard.press('Enter');
     await expect(body).toHaveAttribute('fill', '#4d9bff');
-    await expect(progress).toContainText('2 de 15');
+    await expect(progress).toContainText('2 de 14');
 
     await page.reload();
     await expect(page.locator('.coloring-art [data-region="chifre"]')).toHaveAttribute(
@@ -354,7 +354,7 @@ test.describe('Pinta, Brayan!', () => {
     await page.goto('/#/color');
     await page.locator('.group-tab').filter({ hasText: 'Unicórnios' }).click();
     const card = page.locator('.figure-card').filter({ hasText: 'Unicórnio' }).first();
-    await expect(card.locator('.figure-card__progress')).toHaveText('2/15');
+    await expect(card.locator('.figure-card__progress')).toHaveText('2/14');
 
     await card.click();
     await page.getByRole('button', { name: 'Colorir tudo com mágica' }).click();
@@ -391,19 +391,19 @@ test.describe('Pinta, Brayan!', () => {
     await expect(page.getByRole('heading', { name: 'Castelo', exact: true })).toBeVisible();
 
     const progress = page.locator('.color-caption__progress');
-    await expect(progress).toContainText('0 de 15');
+    await expect(progress).toContainText('0 de 14');
 
     const flag = page.locator('.coloring-art [data-region="bandeira"]');
     await flag.click();
     await expect(flag).toHaveAttribute('fill', '#ff5d6c');
-    await expect(progress).toContainText('1 de 15');
+    await expect(progress).toContainText('1 de 14');
 
     await page.getByRole('button', { name: 'Azul', exact: true }).click();
     const gate = page.locator('.coloring-art [data-region="portao"]');
     await gate.focus();
     await page.keyboard.press('Enter');
     await expect(gate).toHaveAttribute('fill', '#4d9bff');
-    await expect(progress).toContainText('2 de 15');
+    await expect(progress).toContainText('2 de 14');
 
     await page.reload();
     await expect(page.locator('.coloring-art [data-region="bandeira"]')).toHaveAttribute(
@@ -418,7 +418,7 @@ test.describe('Pinta, Brayan!', () => {
     await page.goto('/#/color');
     await page.locator('.group-tab').filter({ hasText: 'Castelo' }).click();
     const card = page.locator('.figure-card').filter({ hasText: 'Castelo' }).first();
-    await expect(card.locator('.figure-card__progress')).toHaveText('2/15');
+    await expect(card.locator('.figure-card__progress')).toHaveText('2/14');
 
     await card.click();
     await page.getByRole('button', { name: 'Colorir tudo com mágica' }).click();
@@ -455,19 +455,19 @@ test.describe('Pinta, Brayan!', () => {
     await expect(page.getByRole('heading', { name: 'Celeiro' })).toBeVisible();
 
     const progress = page.locator('.color-caption__progress');
-    await expect(progress).toContainText('0 de 15');
+    await expect(progress).toContainText('0 de 14');
 
     const hay = page.locator('.coloring-art [data-region="fardo"]');
     await hay.click();
     await expect(hay).toHaveAttribute('fill', '#ff5d6c');
-    await expect(progress).toContainText('1 de 15');
+    await expect(progress).toContainText('1 de 14');
 
     await page.getByRole('button', { name: 'Azul', exact: true }).click();
     const roof = page.locator('.coloring-art [data-region="celeiro-telhado"]');
     await roof.focus();
     await page.keyboard.press('Enter');
     await expect(roof).toHaveAttribute('fill', '#4d9bff');
-    await expect(progress).toContainText('2 de 15');
+    await expect(progress).toContainText('2 de 14');
 
     await page.reload();
     await expect(page.locator('.coloring-art [data-region="fardo"]')).toHaveAttribute(
@@ -482,7 +482,7 @@ test.describe('Pinta, Brayan!', () => {
     await page.goto('/#/color');
     await page.locator('.group-tab').filter({ hasText: 'Fazenda' }).click();
     const card = page.locator('.figure-card').filter({ hasText: 'Celeiro' });
-    await expect(card.locator('.figure-card__progress')).toHaveText('2/15');
+    await expect(card.locator('.figure-card__progress')).toHaveText('2/14');
 
     await card.click();
     await page.getByRole('button', { name: 'Colorir tudo com mágica' }).click();
@@ -519,19 +519,19 @@ test.describe('Pinta, Brayan!', () => {
     await expect(page.getByRole('heading', { name: 'Astronauta' })).toBeVisible();
 
     const progress = page.locator('.color-caption__progress');
-    await expect(progress).toContainText('0 de 15');
+    await expect(progress).toContainText('0 de 14');
 
     const planet = page.locator('.coloring-art [data-region="planeta"]');
     await planet.click();
     await expect(planet).toHaveAttribute('fill', '#ff5d6c');
-    await expect(progress).toContainText('1 de 15');
+    await expect(progress).toContainText('1 de 14');
 
     await page.getByRole('button', { name: 'Azul', exact: true }).click();
     const suit = page.locator('.coloring-art [data-region="traje"]');
     await suit.focus();
     await page.keyboard.press('Enter');
     await expect(suit).toHaveAttribute('fill', '#4d9bff');
-    await expect(progress).toContainText('2 de 15');
+    await expect(progress).toContainText('2 de 14');
 
     await page.reload();
     await expect(page.locator('.coloring-art [data-region="planeta"]')).toHaveAttribute(
@@ -546,7 +546,7 @@ test.describe('Pinta, Brayan!', () => {
     await page.goto('/#/color');
     await page.locator('.group-tab').filter({ hasText: 'Espaço' }).click();
     const card = page.locator('.figure-card').filter({ hasText: 'Astronauta' });
-    await expect(card.locator('.figure-card__progress')).toHaveText('2/15');
+    await expect(card.locator('.figure-card__progress')).toHaveText('2/14');
 
     await card.click();
     await page.getByRole('button', { name: 'Colorir tudo com mágica' }).click();

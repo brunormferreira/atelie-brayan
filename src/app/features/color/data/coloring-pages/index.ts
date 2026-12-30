@@ -1,5 +1,10 @@
 import { COLORING_CATEGORIES } from '../coloring-categories';
-import { ColoringCategoryId, ColoringPage, ColoringPageSeed } from '../coloring-page.model';
+import {
+  BACKGROUND_REGION_ID,
+  ColoringCategoryId,
+  ColoringPage,
+  ColoringPageSeed,
+} from '../coloring-page.model';
 import { CASTELO } from './castelo';
 import { CLASSICOS } from './classicos';
 import { DINOSSAUROS } from './dinossauros';
@@ -29,8 +34,11 @@ const PAGES_BY_CATEGORY: Readonly<Record<ColoringCategoryId, readonly ColoringPa
   espaco: ESPACO,
 };
 
+/** Only the drawing itself is paintable; the pastel paper stays decorative. */
 function extractRegions(svg: string): readonly string[] {
-  return Array.from(svg.matchAll(/data-region="([^"]+)"/g), (match) => match[1]);
+  return Array.from(svg.matchAll(/data-region="([^"]+)"/g), (match) => match[1]).filter(
+    (regionId) => regionId !== BACKGROUND_REGION_ID,
+  );
 }
 
 export const COLORING_PAGES: readonly ColoringPage[] = COLORING_CATEGORIES.flatMap((category) =>

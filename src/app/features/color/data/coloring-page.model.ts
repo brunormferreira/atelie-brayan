@@ -9,6 +9,9 @@ export type ColoringCategoryId =
   | 'fazenda'
   | 'espaco';
 
+/** Region id of the decorative paper background. It is never painted. */
+export const BACKGROUND_REGION_ID = 'fundo';
+
 export interface ColoringCategory {
   readonly id: ColoringCategoryId;
   readonly name: string;
