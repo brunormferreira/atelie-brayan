@@ -2,6 +2,24 @@
 
 Todas as mudanças relevantes do projeto são registradas aqui. O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o versionamento segue o [SemVer](https://semver.org/lang/pt-BR/).
 
+## [1.9.0] — em preparação
+
+### Adicionado
+
+- Galeria persistida em IndexedDB, sem limite fixo de 12 obras e com descarte progressivo das mais antigas quando a cota do navegador enche.
+- Migração automática das obras existentes no `localStorage` para o IndexedDB, com validação dos registros e remoção da chave antiga só depois de concluir.
+- Fallback seguro para o `localStorage` quando o IndexedDB não está disponível.
+
+### Alterado
+
+- Salvar e apagar obras na galeria agora é assíncrono, com estado de carregamento acessível na galeria e mensagem calma quando uma exclusão falha.
+- O reset do painel dos pais também apaga o banco IndexedDB da galeria.
+- Cobertura ampliada para 167 testes unitários e 28 E2E nos dois motores.
+
+### Documentação
+
+- README, guia de contribuição e roadmap atualizados com a persistência em IndexedDB, privacidade e contagens de testes.
+
 ## [1.8.1] — 2026-12-29
 
 ### Adicionado

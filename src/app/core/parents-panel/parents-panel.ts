@@ -13,6 +13,7 @@ import { DialogService } from '../dialog/dialog.service';
 import { FeedbackService } from '../feedback/feedback.service';
 import { PAGE_RELOAD, PwaService } from '../pwa/pwa.service';
 import { SettingsStore } from '../state/settings.store';
+import { GalleryDatabase } from '../storage/gallery-database';
 import { StorageService } from '../storage/storage.service';
 import { focusInside, trapTabKey } from '../utils/focus';
 import { Icon } from '../../shared/icon/icon';
@@ -531,6 +532,7 @@ export class ParentsPanel {
   private readonly dialog = inject(DialogService);
   private readonly feedback = inject(FeedbackService);
   private readonly storage = inject(StorageService);
+  private readonly galleryDatabase = inject(GalleryDatabase);
   private readonly reload = inject(PAGE_RELOAD);
 
   private readonly panel = viewChild<ElementRef<HTMLElement>>('panel');
@@ -613,7 +615,7 @@ export class ParentsPanel {
     }
 
     this.storage.clearAppData();
-    await this.pwa.clearOfflineData();
+    await Promise.allSettled([this.galleryDatabase.deleteDatabase(), this.pwa.clearOfflineData()]);
     this.reload();
   }
 }

@@ -181,7 +181,7 @@ export class ColoringPage {
       return;
     }
 
-    const result = this.gallery.save({
+    const result = await this.gallery.save({
       kind: 'coloring',
       image,
       title: this.store.page()?.name ?? 'Minha figura',

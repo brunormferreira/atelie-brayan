@@ -19,7 +19,19 @@ O plano prioriza **diversão para a criança**, **tranquilidade para os pais** e
 
 - [ ] +4 desafios nos tipos existentes (total 29) e revisão dos rótulos em português
 
-### Ciclo 3 — v1.9.0: Adesivos criativos
+### Ciclo 3 — v1.9.0: Galeria em IndexedDB
+
+**Status:** implementado na `main`, aguardando os checks finais e a tag `v1.9.0`.
+
+- [x] Migrar a galeria do `localStorage` para IndexedDB, removendo o limite fixo de 12 obras
+- [x] Migrar automaticamente as obras antigas e remover a chave antiga só depois de concluir
+- [x] Fallback seguro para `localStorage` e descarte progressivo das obras mais antigas quando a cota enche
+- [x] Reset do painel dos pais apagando também o banco IndexedDB
+- [x] Testes unitários e E2E de migração, persistência acima de 12 obras e reset
+
+**Pronto quando:** tag `v1.9.0` publicada com deploy validado.
+
+### Ciclo 4 — v1.10.0: Adesivos criativos
 
 **Objetivo:** dar agência criativa sem exigir coordenação motora fina.
 
@@ -28,20 +40,18 @@ O plano prioriza **diversão para a criança**, **tranquilidade para os pais** e
 - [ ] Exportação e galeria incluindo os adesivos, com teclado e `prefers-reduced-motion`
 - [ ] Testes unitários e E2E de adicionar, mover, desfazer e salvar
 
-**Pronto quando:** adesivos funcionando offline, acessíveis e com tag `v1.9.0` publicada.
+**Pronto quando:** adesivos funcionando offline, acessíveis e com tag `v1.10.0` publicada.
 
 ## 📋 Backlog priorizado
 
 1. **Pais e dados:** exportar/importar todas as obras em JSON, indicador de espaço usado, migração versionada dos dados locais e "modo pais" com toque longo.
-2. **Galeria:** migrar de `localStorage` para IndexedDB com miniaturas, removendo o limite de 12 obras e o peso do JPEG.
-3. **Colorir:** figuras sazonais (Natal, Páscoa, festa junina), selo de "novidade" no seletor e revisão do orçamento de estilos.
-4. **Histórias e voz:** histórias curtas para colorir com narração em português via `SpeechSynthesis`, reutilizando o serviço de fala.
-5. **Ideias de médio/longo prazo:** desenho multitoque, imprimir a obra em A4, fundos/texturas, temas sazonais na home, coleção discreta de conquistas, sincronização opcional por arquivo, modo local para dois jogadores, PT/EN/ES e figuras em formato aberto de SVG.
-6. **Ferramentas:** script `npm run icons` para regenerar os ícones PNG do manifest a partir do `favicon.svg`.
+2. **Colorir:** figuras sazonais (Natal, Páscoa, festa junina), selo de "novidade" no seletor e revisão do orçamento de estilos.
+3. **Histórias e voz:** histórias curtas para colorir com narração em português via `SpeechSynthesis`, reutilizando o serviço de fala.
+4. **Ideias de médio/longo prazo:** desenho multitoque, imprimir a obra em A4, fundos/texturas, temas sazonais na home, coleção discreta de conquistas, sincronização opcional por arquivo, modo local para dois jogadores, PT/EN/ES e figuras em formato aberto de SVG.
+5. **Ferramentas:** script `npm run icons` para regenerar os ícones PNG do manifest a partir do `favicon.svg`.
 
 ## 🧹 Dívidas técnicas conhecidas
 
-- A galeria usa JPEG em `localStorage` e tem limite de 12 obras; IndexedDB resolve o crescimento.
 - Os ícones PNG do manifest são gerados manualmente a partir de `favicon.svg`.
 - O orçamento de estilos por componente precisou subir para as telas ricas; revisar se algum SCSS pode virar utilitário global.
 - O `ColoringArt` aplica `fill` de forma imperativa por design; se a complexidade crescer, avaliar um renderer com `@for`.

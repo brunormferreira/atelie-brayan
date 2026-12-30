@@ -199,9 +199,34 @@ test.describe('Reset completo pelo painel dos pais', () => {
       }
     });
 
-    await page.evaluate(() => {
+    await page.evaluate(async () => {
       localStorage.setItem('pinta-brayan:v1:teste', 'apagar');
       localStorage.setItem('outro-app', 'manter');
+
+      await new Promise<void>((resolve, reject) => {
+        const request = indexedDB.open('pinta-brayan-gallery', 1);
+        request.onupgradeneeded = () => {
+          const store = request.result.createObjectStore('artworks', { keyPath: 'id' });
+          store.createIndex('createdAt', 'createdAt');
+        };
+        request.onsuccess = () => {
+          const db = request.result;
+          const transaction = db.transaction('artworks', 'readwrite');
+          transaction.objectStore('artworks').put({
+            id: 'art_reset',
+            kind: 'drawing',
+            image: 'data:image/jpeg;base64,abc',
+            title: 'Obra para apagar',
+            createdAt: Date.now(),
+          });
+          transaction.oncomplete = () => {
+            db.close();
+            resolve();
+          };
+          transaction.onerror = () => reject(transaction.error);
+        };
+        request.onerror = () => reject(request.error);
+      });
     });
 
     await page.locator('.parent-link').click();
@@ -221,12 +246,31 @@ test.describe('Reset completo pelo painel dos pais', () => {
       .poll(() =>
         page.evaluate(async () => {
           const registrations = await navigator.serviceWorker.getRegistrations();
+          const galleryItems = await new Promise<number>((resolve, reject) => {
+            const request = indexedDB.open('pinta-brayan-gallery', 1);
+            request.onupgradeneeded = () => {
+              const store = request.result.createObjectStore('artworks', { keyPath: 'id' });
+              store.createIndex('createdAt', 'createdAt');
+            };
+            request.onsuccess = () => {
+              const db = request.result;
+              const transaction = db.transaction('artworks', 'readonly');
+              const count = transaction.objectStore('artworks').count();
+              count.onsuccess = () => {
+                db.close();
+                resolve(count.result);
+              };
+              count.onerror = () => reject(count.error);
+            };
+            request.onerror = () => reject(request.error);
+          });
           return {
             appData: localStorage.getItem('pinta-brayan:v1:teste'),
             unrelated: localStorage.getItem('outro-app'),
             registrations: registrations.length,
             caches: (await caches.keys()).length,
             controller: Boolean(navigator.serviceWorker.controller),
+            galleryItems,
           };
         }),
       )
@@ -236,6 +280,7 @@ test.describe('Reset completo pelo painel dos pais', () => {
         registrations: 0,
         caches: 0,
         controller: false,
+        galleryItems: 0,
       });
   });
 });

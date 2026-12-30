@@ -53,7 +53,7 @@ npm run e2e
 
 ## Regras do projeto
 
-- **Privacidade:** sem backend, login, anúncios, analytics ou recursos externos. Dados ficam apenas no `localStorage` do aparelho, com o prefixo `pinta-brayan:v1:`.
+- **Privacidade:** sem backend, login, anúncios, analytics ou recursos externos. As obras da galeria ficam no IndexedDB do aparelho e os demais dados no `localStorage` com o prefixo `pinta-brayan:v1:`. O reset do painel dos pais apaga os dois.
 - **Acessibilidade:** textos com pelo menos 12px, contraste AA, alvos de toque com pelo menos 44×44 CSS px, áreas seguras, foco visível, navegação por teclado e respeito a `prefers-reduced-motion`.
 - **Colorir:** cada figura é um SVG inline com regiões `data-region` únicas e `fill="#ffffff"`; detalhes decorativos ficam em `pointer-events="none"` e cada figura tem de 13 a 15 regiões grandes.
 - **Atividades:** sem placar, cronômetro ou som de erro; peças grandes, toque/arraste quando fizer sentido, alternativa por teclado e status `aria-live`.

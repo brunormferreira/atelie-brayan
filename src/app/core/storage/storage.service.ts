@@ -30,7 +30,7 @@ export class StorageService {
       localStorage.setItem(PREFIX + key, JSON.stringify(value));
       return { ok: true };
     } catch (error) {
-      return { ok: false, reason: isQuotaError(error) ? 'quota' : 'unavailable' };
+      return { ok: false, reason: storageFailureReason(error) };
     }
   }
 
@@ -59,6 +59,10 @@ export class StorageService {
       // Ignore storage failures.
     }
   }
+}
+
+export function storageFailureReason(error: unknown): StorageFailureReason {
+  return isQuotaError(error) ? 'quota' : 'unavailable';
 }
 
 function isQuotaError(error: unknown): boolean {

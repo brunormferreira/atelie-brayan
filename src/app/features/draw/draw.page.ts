@@ -18,7 +18,7 @@ import { PaintCanvas } from './components/paint-canvas';
 import { PaintDock } from './components/paint-dock';
 import { StudioStore } from './state/studio.store';
 
-/** Capture is synchronous, so keep the button locked briefly after saving. */
+/** Keep the button locked briefly after saving so a double tap can't save twice. */
 const SAVE_COOLDOWN = 700;
 
 @Component({
@@ -119,7 +119,7 @@ export class DrawPage {
     this.feedback.showToast('Quadro limpinho!', '🧽');
   }
 
-  protected save(): void {
+  protected async save(): Promise<void> {
     if (this.saving() || this.clearing()) {
       return;
     }
@@ -140,7 +140,7 @@ export class DrawPage {
       return;
     }
 
-    const result = this.gallery.save({
+    const result = await this.gallery.save({
       kind: 'drawing',
       image,
       title: 'Meu quadro',

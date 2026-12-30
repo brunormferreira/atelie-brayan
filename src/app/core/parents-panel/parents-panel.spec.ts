@@ -4,6 +4,7 @@ import { Subject } from 'rxjs';
 import { DialogService } from '../dialog/dialog.service';
 import { PAGE_RELOAD, PwaService } from '../pwa/pwa.service';
 import { SettingsStore } from '../state/settings.store';
+import { GalleryDatabase } from '../storage/gallery-database';
 import { ParentsPanel } from './parents-panel';
 
 const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
@@ -105,6 +106,8 @@ describe('ParentsPanel', () => {
   it('clears local and offline data only after confirmation and waits before reloading', async () => {
     const dialog = TestBed.inject(DialogService);
     const pwa = TestBed.inject(PwaService);
+    const galleryDatabase = TestBed.inject(GalleryDatabase);
+    const deleteDatabase = vi.spyOn(galleryDatabase, 'deleteDatabase').mockResolvedValue(undefined);
     let finishCleanup: () => void = () => undefined;
     const clearOffline = vi
       .spyOn(pwa, 'clearOfflineData')
@@ -120,6 +123,7 @@ describe('ParentsPanel', () => {
     dialog.resolve(false);
     await flush();
     expect(clearOffline).not.toHaveBeenCalled();
+    expect(deleteDatabase).not.toHaveBeenCalled();
     expect(reload).not.toHaveBeenCalled();
     expect(localStorage.getItem('pinta-brayan:v1:drawing')).not.toBeNull();
 
@@ -131,6 +135,7 @@ describe('ParentsPanel', () => {
     expect(localStorage.getItem('pinta-brayan:v1:drawing')).toBeNull();
     expect(localStorage.getItem('outro-app')).toBe('fica');
     expect(clearOffline).toHaveBeenCalledOnce();
+    expect(deleteDatabase).toHaveBeenCalledOnce();
     expect(reload).not.toHaveBeenCalled();
 
     finishCleanup();

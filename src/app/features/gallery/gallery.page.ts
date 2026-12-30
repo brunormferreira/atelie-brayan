@@ -115,7 +115,12 @@ export class GalleryPage {
       return;
     }
 
-    this.gallery.remove(artwork.id);
+    if (!(await this.gallery.remove(artwork.id))) {
+      this.audio.play('error');
+      this.feedback.showToast('Não consegui apagar agora. Tente de novo.', '😕');
+      return;
+    }
+
     if (this.selected()?.id === artwork.id) {
       this.selected.set(null);
     }
